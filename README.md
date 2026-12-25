@@ -28,9 +28,11 @@
 
 ## Repository layout
 - `code/` — all experiment scripts (NumPy/SciPy only; seeds fixed)
+- `lean/` — Lean 4 formal layer (`JasmineQEC`): GF(2) kernel, Hamming(7,4,3), proof-carrying syndrome checker, CSS/Steane over `ZMod 2` (see `lean/README.md` for scope)
 - `results/` — JSON results + figures (lift heatmaps, burst vs null, calibration, rule comparisons)
-- `docs/` — research proposal (md + pdf), simple & comprehensive blogs, study checklist (definitions/equations)
+- `docs/` — research proposal (md + pdf), simple & comprehensive blogs, study checklist (definitions/equations), consistency analysis vs the upstream Lean library
 - `NEXT_PLAN.md` — prioritised next steps
+- `CITATION.cff`, `LICENSE` (Apache-2.0) — citation metadata for paper referral
 
 ## Run
 ```bash
@@ -41,5 +43,15 @@ python3 code/burst_fix_experiment.py
 ```
 Key methodology note: **normalised Min-Sum α=0.875 is essential** — unnormalised BP (α=1) inflates BB144 block failure ~30× at p=0.03 (`code/alpha_test.py`).
 
+## Formal layer (Lean 4)
+
+`lean/` (library `JasmineQEC`, Lean/Mathlib v4.35.0 pinned) contains the verified GF(2) algebra beneath the Python decoders: Bool-list GF(2) kernel, Hamming(7,4,3) with kernel-checked single-error correction (T2/T3), a proof-carrying syndrome checker (`verifyCandidate`, sound + complete, T4) that any BP/OSD/clustering heuristic can be wrapped by, and CSS codes over `ZMod 2` with the Steane [[7,1,3]] instance (orthogonality proved). Build and audit:
+
+```bash
+cd lean && lake exe cache get && lake build && lake env lean CheckAxioms.lean
+```
+
+Scope limits are stated in `lean/README.md`: BB codes, the logical quotient layer, decoders, noise, and all statistical findings are **not** formalized there — the Lean results are algebraic/checker properties only, and code distances `[[72,12,6]]`/`[[144,12,12]]` are literature-cited (Bravyi et al.), not computed or proved in either codebase. Consistency with the upstream `google-deepmind/formal-quantum-computation` library is analysed in `docs/Consistency_vs_formal-quantum-computation.md`.
+
 ## Status & limitations
-Phenomenological noise only so far; own BP+GE/OSD-0 implementations (not yet `ldpc` reference decoders); logical basis is a greedy weight-reduced basis (Bravyi canonical basis pending). Circuit-level Stim DEMs are the next step — see `NEXT_PLAN.md`.
+Phenomenological noise only so far; own BP+GE/OSD-0 implementations (not yet `ldpc` reference decoders); logical basis is a greedy weight-reduced basis (Bravyi canonical basis pending). Circuit-level Stim DEMs are the next step — see `NEXT_PLAN.md`. The Python tables above are empirical (fixed seeds; rerun-exact against committed `results/`), not theorems — the Lean layer proves only the GF(2)/checker/CSS properties listed under `lean/`.

@@ -1,0 +1,24 @@
+cff-version: 1.2.0
+message: "If you use this software, please cite it as below."
+title: "Jasmine: Joint Logical Decisions in Bivariate Bicycle Blocks"
+abstract: >-
+  Reproducible research code for joint logical decoding of bivariate
+  bicycle (BB) codes [[72,12,6]] and [[144,12,12]]: batched syndrome
+  belief propagation, physical/per-logical/joint decision rules,
+  inter-logical failure bursts, posterior calibration, and a formally
+  verified GF(2)/CSS kernel in Lean 4 (lean/).
+type: software
+authors:
+  - family-names: Khan
+    given-names: Sarfaraj
+version: 0.1.0
+date-released: 2026-12-25
+license: Apache-2.0
+url: "https://github.com/sarfaraj8927/Jasmine-"
+keywords:
+  - quantum error correction
+  - bivariate bicycle codes
+  - qLDPC decoding
+  - belief propagation
+  - Lean 4
+  - formal verification

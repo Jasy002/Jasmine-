@@ -14,7 +14,7 @@ import matplotlib.pyplot as plt
 from scipy import stats
 
 BASE = os.path.dirname(os.path.abspath(__file__))
-OUT = os.path.join(BASE, "results_joint")
+OUT = os.path.join(os.path.dirname(BASE), "results")
 os.makedirs(OUT, exist_ok=True)
 rng = np.random.default_rng(20261224)
 

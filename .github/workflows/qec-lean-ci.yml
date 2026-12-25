@@ -1,0 +1,47 @@
+name: QEC Lean CI
+
+# Dedicated CI for the Lean formal layer in lean/ (JasmineQEC).
+# Path-filtered so Python-only changes do not pay for a Lean/Mathlib build.
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "lean/**"
+      - ".github/workflows/qec-lean-ci.yml"
+  pull_request:
+    paths:
+      - "lean/**"
+      - ".github/workflows/qec-lean-ci.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+
+      - name: Build JasmineQEC (warnings as errors)
+        uses: leanprover/lean-action@ba3fdfe5c4476c925da13bf11a005ddb47e47aee # v1.7.1
+        with:
+          lake-package-directory: lean
+          use-mathlib-cache: "true"
+          use-github-cache: "false"
+          build-args: "--wfail"
+          test: "false"
+          lint: "false"
+
+      - name: Audit axioms of headline theorems (no sorryAx)
+        working-directory: lean
+        run: |
+          lake env lean CheckAxioms.lean > axioms.txt 2>&1
+          cat axioms.txt
+          if grep -q "sorryAx" axioms.txt; then
+            echo "ERROR: sorryAx found in axiom dependencies"
+            exit 1
+          fi
+          echo "OK: no sorryAx"
