@@ -55,7 +55,7 @@ pdflatex -interaction=nonstopmode main.tex
 # or, where Perl is available: latexmk -pdf main.tex
 ```
 
-Output: `main.pdf` (57 pages incl. 85 references and 10 figures, included
+Output: `main.pdf` (57 pages incl. 85 references and 11 figures, included
 in this repository; figures regenerable via `make_figs.py`).
 Front matter is roman-numbered; chapters arabic. Intermediate
 build files are git-ignored in this directory.
