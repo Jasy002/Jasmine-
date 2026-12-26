@@ -36,6 +36,7 @@ lake env lean CheckAxioms.lean   # headline theorems must not use sorryAx
 | `JasmineQEC/Hamming.lean` | Classical (7,4,3) Hamming code: parity-check `Hmat`, generator `Gmat` from the GF(2) nullspace of `H`, syndrome lookup decoder. | **T2** `HG_transpose_zero`: `H * Gᵀ = 0` · **T3** `hamming_single_error_correct`: all 16 codewords × all weight-≤1 errors (128 cases) decode correctly |
 | `JasmineQEC/Checker.lean` | Proof-carrying checker `verifyCandidate H e s := decide (H *ᵥ e = s)`. | **T4a** `verifyCandidate_sound` · **T4b** `verifyCandidate_complete` · pipeline corollary `filtered_output_consistent` |
 | `JasmineQEC/CSSCode.lean` | CSS codes over `ZMod 2` in Mathlib form: `CSSCode {n, mX, mZ, HX, HZ, orth : HX * HZᵀ = 0}`, sector syndromes (`syndromeX = HZ *ᵥ ·`, `syndromeZ = HX *ᵥ ·`), Hamming parity matrix, Steane `[[7,1,3]]` instance (orthogonality by `decide`). `BitAssignment n := Fin n → ZMod 2` is inlined, identical to the upstream library definition. | Steane `orth` (k=1, d=3 are naming, not theorems) |
+| `JasmineQEC/BB.lean` | Bivariate bicycle codes: convolution matrices `matf f` on a torus group (commuting, since twisted convolution commutes), BB72 instance `bb72` with `A = x³+y+y²`, `B = y³+x+x²` transported to `Fin 36 × Fin 72`, entrywise equality with the Fin-arithmetic specification implemented by Python `build_bb` (`hx72_eq_spec`/`hz72_eq_spec`), and row weights = 6. | `orth72` (algebraic, no `decide` at n=72), spec parity (2592-entry `fin_cases`), row weights |
 
 `CheckAxioms.lean` prints the axioms depended on by T2–T4 and the
 Steane instance; CI fails if `sorryAx` appears. There are no `sorry`s
@@ -43,9 +44,10 @@ in this library (warnings are errors under `lake build --wfail`).
 
 ## Scope and limitations (read before citing)
 
-- **No BB codes yet.** The bivariate-bicycle instances `[[72,12,6]]` /
-  `[[144,12,12]]` of the Python study are not formalized here; adding
-  them as `CSSCode` instances is future work (see `../NEXT_PLAN.md`).
+- **BB144 not yet formalized** (BB72 is: `bb72` instance above).
+  Ranks/`k`, distances, and the BB144 instance remain future work
+  (see `../NEXT_PLAN.md`); the general convolution lemmas are already
+  stated group-generically for reuse.
 - **No logical-quotient layer.** `CSSCode` has no kernel/representative/
   dual machinery and no rank/`k`/distance theorems. The Steane
   parameters `[[7,1,3]]` are a name, not proved statements.

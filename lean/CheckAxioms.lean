@@ -32,3 +32,7 @@ CI fails if `sorryAx` appears in the output.
 #print axioms JasmineQEC.Checker.verifyCandidate_complete
 #print axioms JasmineQEC.Checker.filtered_output_consistent
 #print axioms JasmineQEC.steane
+#print axioms JasmineQEC.BB.bb72
+#print axioms JasmineQEC.BB.hx72_eq_spec
+#print axioms JasmineQEC.BB.hz72_eq_spec
+#print axioms JasmineQEC.BB.hx72_row_weight

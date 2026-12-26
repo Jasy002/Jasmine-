@@ -74,11 +74,14 @@ Cor.\ (filtered pipelines) & \texttt{Checker.filtered\_output\_consistent} & Thm
 Thm.~\ref{thm:hammingGH} & \texttt{Hamming.HG\_transpose\_zero} & \texttt{decide}; propext\\
 Thm.~\ref{thm:hammingcorrect} & \texttt{Hamming.hamming\_single\_error\_correct} & \texttt{decide} (128 cases); propext\\
 Prop.~\ref{prop:steane} & \texttt{steane.orth} (field of \texttt{steane}) & \texttt{decide}; standard 3 axioms\\
+Thm.~\ref{thm:bborth} (BB72) & \texttt{BB.bb72}, \texttt{BB.orth72} & algebraic convolution commutation; standard 3 axioms\\
+Entrywise Python parity & \texttt{BB.hx72\_eq\_spec}, \texttt{hz72\_eq\_spec} & fin\_cases (2592 entries); standard 3 axioms\\
+Row weights $=6$ & \texttt{BB.hx72\_row\_weight} (+HZ) & fin\_cases per row; standard 3 axioms\\
 \bottomrule
 \end{tabular}}
 \end{table}
 
-The library has four modules. \texttt{JasmineQEC.GF2} is a
+The library has five modules. \texttt{JasmineQEC.GF2} is a
 Mathlib-free Bool kernel ($\F_2$ parity, row dot products, matrix
 multiplication, transpose) on which the Hamming and checker proofs
 compute. \texttt{JasmineQEC.Hamming} and
@@ -89,6 +92,11 @@ over $\mathrm{ZMod}\,2$ with sector syndromes, following the
 conventions of the upstream Google DeepMind Lean library
 \cite{fengying2021,shirobokov2026} (binary assignments
 $\mathrm{Fin}\,n\to\mathrm{ZMod}\,2$, inlined identically).
+\texttt{JasmineQEC.BB} adds the BB72 instance itself: convolution
+matrices on the torus group commute (proved for a general finite
+additive commutative group), giving \texttt{orth72} algebraically
+--- no \texttt{decide} at $n=72$ --- and entrywise equality with the
+specification formula that Python \texttt{build\_bb} implements.
 Provenance and the namespace adaptation from the upstream fork are
 recorded in \texttt{lean/README.md}; Appendix~\ref{app:leanindex}
 indexes every declaration.
@@ -105,7 +113,10 @@ output (Lean v4.35.0):
 'JasmineQEC.Checker.verifyCandidate_complete' depends on axioms: [propext]
 'JasmineQEC.Checker.filtered_output_consistent' does not depend on any axioms
 'JasmineQEC.steane' depends on axioms: [propext, Classical.choice, Quot.sound]
+'JasmineQEC.BB.bb72' depends on axioms: [propext, Classical.choice, Quot.sound]
+'JasmineQEC.BB.hx72_eq_spec' depends on axioms: [propext, Classical.choice, Quot.sound]
 \end{verbatim}}
+(The HZ-spec and row-weight declarations audit identically.)
 No \texttt{sorryAx} (and no \texttt{native\_decide} axiom) appears;
 \texttt{grep} finds no \texttt{sorry}/\texttt{admit} in the library.
 CI builds with warnings as errors (\texttt{lake build --wfail}) and
@@ -117,8 +128,10 @@ fails the audit step if \texttt{sorryAx} appears
 
 The following are \emph{not} formalised, and no claim in
 Chapters~\ref{chap:bursts}--\ref{chap:spacetime} depends on Lean:
-(i) BB72/BB144 instances (no circulant construction, no rank/$k$
-theorems in Lean); (ii) the logical quotient layer
+(i) the BB144 instance and rank/$k$ theorems (BB72 \emph{is}
+formalised: \texttt{BB.bb72} with algebraic orthogonality, entrywise
+Python-spec parity and row weights; $k=12$ and distances remain
+names, not Lean theorems, for BB72 as for Steane); (ii) the logical quotient layer
 (representatives/duals of \S\ref{chap:foundations} exist only as
 Python constructions with conventional proofs here);
 (iii) code distances (Steane $d=3$ and BB $d=6,12$ alike);
