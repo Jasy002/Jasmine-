@@ -28,9 +28,9 @@ s_Z = H_Z e_X,\qquad s_X = H_X e_Z .
 \label{eq:sector}
 \end{equation}
 A \emph{sector} is one of these two independent binary problems; the
-Python implementation (`Sector` class) always stores, for a sector,
+Python implementation (\texttt{Sector} class) always stores, for a sector,
 the detecting matrix $P$ and the opposite-sector matrix as
-``Other'', i.e.\ `secX = Sector(HZ, HX)` and `secZ = Sector(HX, HZ)` ---
+``Other'', i.e.\ \texttt{secX = Sector(HZ, HX)} and \texttt{secZ = Sector(HX, HZ)} ---
 exactly the convention of \eqref{eq:sector}.
 \end{definition}
 
@@ -298,7 +298,7 @@ physical errors in the class --- degeneracy made quantitative.
 \begin{definition}[Normalised Min-Sum BP + GE fill]
 \label{def:bp}
 Syndrome BP passes log-likelihood messages on the Tanner graph of
-$P$ \cite{kschischang2001,loeliger2004,forney2001} with channel LLR $L_0=\log\frac{1-p}{p}$, variable-to-check
+$P$ \citep{kschischang2001,loeliger2004,forney2001} with channel LLR $L_0=\log\frac{1-p}{p}$, variable-to-check
 messages $L_{i\to a}=L_i+\sum_{a'\ne a}L_{a'\to i}$, and normalised
 Min-Sum check messages
 $L_{a\to i}=\alpha\cdot\mathrm{parity\_sign}\cdot

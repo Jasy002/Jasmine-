@@ -7,7 +7,7 @@ Quantum error correction protects quantum information by encoding it
 redundantly across many physical qubits. Among the most promising
 modern code families are quantum low-density parity-check (qLDPC)
 codes, and in particular the \emph{bivariate bicycle} (BB) codes of
-Bravyi \emph{et al.}~\cite{bravyi2024}: CSS codes whose checks have
+\citet{bravyi2024}: CSS codes whose checks have
 weight six, whose Tanner graphs have thickness two, and which encode
 $k=12$ logical qubits into blocks of $n=72$ ([[72,12,6]], the ``gross''
 code) or $n=144$ ([[144,12,12]]) physical data qubits with high
@@ -93,101 +93,97 @@ and the statistical and formal methods used to evaluate them.
 
 \paragraph{Classical coding and the quantum codes.} Error correction
 began with Shannon's theory and the Hamming and Golay codes
-\cite{shannon1948,hamming1950,golay1949}, systematised in the classical
+\citep{shannon1948,hamming1950,golay1949}, systematised in the classical
 texts of Peterson and Weldon, Berlekamp, MacWilliams and Sloane, and
 Huffman and Pless
-\cite{peterson1972,berlekamp1984,macwilliams1977,huffmanpless2003}.
+\citep{peterson1972,berlekamp1984,macwilliams1977,huffmanpless2003}.
 Shor's scheme and the Calderbank--Shor and Steane codes made quantum
-correction concrete \cite{shor1995,calderbankshor1996,steane1996};
+correction concrete \citep{shor1995,calderbankshor1996,steane1996};
 Gottesman's thesis developed the stabilizer formalism
-\cite{gottesman1997}, the quantum Hamming bound and optimal-code
-theory \cite{gottesman1996hamming,bennett1996mixed,calderbankrains1998}.
+\citep{gottesman1997}, the quantum Hamming bound and optimal-code
+theory \citep{gottesman1996hamming,bennett1996mixed,calderbankrains1998}.
 
 \paragraph{Fault tolerance and topological/surface codes.} Fault
 tolerance with constant error rates was established by Aharonov and
 Ben-Or and in Kitaev's imperfect-gates analysis
-\cite{aharonovbenor1997,kitaev1997imperfect}; universal fault-tolerant
+\citep{aharonovbenor1997,kitaev1997imperfect}; universal fault-tolerant
 computation by teleportation and single-qubit operations followed
-\cite{gotteschuang1999}, with resilient syndrome extraction analysed
-by Knill \emph{et al.} \cite{knill1998} and thresholds estimated by
-Wang \emph{et al.} \cite{wang2003}. Topological protection ---
+\citep{gotteschuang1999}, with resilient syndrome extraction analysed
+by \citet{knill1998} and thresholds estimated by
+\citet{wang2003}. Topological protection ---
 Kitaev's anyon model, the toric-code memory of Dennis \emph{et al.},
 topological distillation and cluster-state fault tolerance
-\cite{kitaev2003,denniskitaev2002,bombin2006,raussendorf2007,
+\citep{kitaev2003,denniskitaev2002,bombin2006,raussendorf2007,
 bravykitaev2002} --- led to the surface-code programme surveyed by
-Preskill \cite{preskill2018} and anticipated in Deutsch's quantum
-networks \cite{deutsch1995}.
+\citet{preskill2018} and anticipated in Deutsch's quantum
+networks \citep{deutsch1995}.
 
 \paragraph{Texts, thresholds, and experiments.} The standard texts
 are Nielsen and Chuang, Lidar and Brun (eds.), Wilde, and Watrous;
 Terhal's review covers quantum memories
-\cite{nielsen2010,lidarbrun2013,wilde2013,watrous2018,terhal2015}.
-Fowler \emph{et al.}'s surface-code roadmap \cite{fowler2012} and the
-routes-to-fault-tolerance analyses \cite{campbell2017,chamberland2020}
+\citep{nielsen2010,lidarbrun2013,wilde2013,watrous2018,terhal2015}.
+The surface-code roadmap of \citet{fowler2012} and the
+routes-to-fault-tolerance analyses of \citet{campbell2017} and
+\citet{chamberland2020}
 frame the overhead problem that qLDPC codes address. Experimentally,
 repeated correction in a distance-three surface code (Krinner
 \emph{et al.}) and Google Quantum AI's scaling experiments --- error
 suppression by scaling a logical qubit, and below-threshold operation
 on Willow --- establish the empirical threshold concept this thesis
 complements at the level of joint logical statistics
-\cite{krinner2022,google2023suppressing,google2025below}.
+\citep{krinner2022,google2023suppressing,google2025below}.
 
-\paragraph{LDPC and bivariate bicycle codes.} Classical LDPC codes
-originate with Gallager and are treated in MacKay's and
-Richardson and Urbanke's texts
-\cite{gallager1963,mackay2003,richardsonurbanke2008}. Sparse-graph
-quantum codes were proposed by MacKay, Mitchison and McFadden
-\cite{mackaymitchison2004}; generalised bicycle codes by Kovalev and
-Pryadko \cite{kovalevpryadko2013a,kovalevpryadko2013b}, balanced
-hypergraph-product families by Tillich and Leverrier
-\cite{tillichleverrier2014}, degenerate/asymptotically good qLDPC
-families by Panteleev and Kalachev
-\cite{panteleevkalachev2021,panteleevkalachev2022}, and spatial
-coupling by Delfosse and Zemor \cite{delfossezemor2016}. BB codes are
-Bravyi \emph{et al.}~\cite{bravyi2024}, with the bicycle architecture
-developed by Yoder \emph{et al.}~\cite{yoder2025tour} and neutral-atom
-biased-erasure variants by Bravyi \emph{et al.}~\cite{bravyi2023prx};
-Roffe's introduction is a readable map of the code zoo \cite{roff2019}.
+\paragraph{LDPC and bivariate bicycle codes.} Classical LDPC codes originate with \citet{gallager1963} and are
+treated in the texts of \citet{mackay2003} and
+\citet{richardsonurbanke2008}. Sparse-graph quantum codes were
+proposed by \citet{mackaymitchison2004}; generalised bicycle codes
+by \citet{kovalevpryadko2013b} and \citet{kovalevpryadko2013a},
+balanced hypergraph-product families by \citet{tillichleverrier2014},
+degenerate/asymptotically good qLDPC families by
+\citet{panteleevkalachev2021} and \citet{panteleevkalachev2022}, and
+spatial coupling by \citet{delfossezemor2016}. BB codes are due to
+\citet{bravyi2024}, with the bicycle architecture developed by
+\citet{yoder2025tour} and neutral-atom biased-erasure variants by
+\citet{bravyi2023prx}; for a readable map of the code zoo, see
+\citet{roff2019}.
 
 \paragraph{Decoders: BP, OSD, soft information, simulators.} Belief
 propagation descends from Pearl's probabilistic reasoning, the
 sum-product/factor-graph formulation of Kschischang, Frey and
 Loeliger, Loeliger's tutorial, Forney's normal graphs, and
 Wainwright and Jordan's graphical-models monograph
-\cite{pearl1988,kschischang2001,loeliger2004,forney2001,wainwright2008}.
-Ordered-statistics decoding is due to Fossorier and Lin
-\cite{fossorierlin1995}; soft-information decoding for qLDPC codes
-was revived by Pattison \emph{et al.} \cite{pattison2021} and
-localised by Hillmann \emph{et al.} \cite{hillmann2025}, alongside
-near-linear-time topological decoders \cite{delfossenickerson2021}.
+\citep{pearl1988,kschischang2001,loeliger2004,forney2001,wainwright2008}.
+Ordered-statistics decoding is due to \citet{fossorierlin1995};
+soft-information decoding for qLDPC codes was revived by
+\citet{pattison2021} and localised by \citet{hillmann2025}, alongside
+near-linear-time topological decoders \citep{delfossenickerson2021}.
 Simulation and matching infrastructure used for the circuit-level
-programme of Chapter~\ref{chap:conclusion} is Stim \cite{gidney2021}
-with PyMatching \cite{higgott2022}, and the \texttt{ldpc} Python
-library \cite{roffe2022ldpc}.
+programme of Chapter~\ref{chap:conclusion} is Stim \citep{gidney2021}
+with PyMatching \citep{higgott2022}, and the \texttt{ldpc} Python
+library \citep{roffe2022ldpc}.
 
 \paragraph{Statistics and calibration.} The inferential tools used
 here are classical: Fisher's and Neyman--Pearson's foundations
-\cite{fisher1925,neymanpearson1933}, Wilson intervals
-\cite{wilson1927}, the bootstrap \cite{efron1993}, and multiple-testing
+\citep{fisher1925,neymanpearson1933}, Wilson intervals
+\citep{wilson1927}, the bootstrap \citep{efron1993}, and multiple-testing
 control by Benjamini--Hochberg and Holm
-\cite{benjamini1995,holm1979}; paired comparisons use McNemar's test
-\cite{mcnemar1947}. Forecast evaluation rests on Brier's score and
-proper scoring rules \cite{brier1950,gneiting2007}, probability
+\citep{benjamini1995,holm1979}; paired comparisons use McNemar's test
+\citep{mcnemar1947}. Forecast evaluation rests on Brier's score and
+proper scoring rules \citep{brier1950,gneiting2007}, probability
 calibration methods of Platt, Zadrozny and Elkan, and
 Niculescu-Mizil and Caruana, modern calibration analysis by Guo
 \emph{et al.}, and ROC/AUC methodology of Hanley and McNeil and
-DeLong \emph{et al.} \cite{platt1999,zadrozny2002,niculescu2005,
+DeLong \emph{et al.} \citep{platt1999,zadrozny2002,niculescu2005,
 guo2017,hanleymcneil1982,delong1988}. Entropy and mutual information
-follow Cover and Thomas \cite{coverthomas2006}.
+follow Cover and Thomas \citep{coverthomas2006}.
 
-\paragraph{Formal verification.} Theorem proving foundations are
-represented by Isabelle/HOL and Coq texts
-\cite{nipkow2002,bertot2004}; this thesis uses Lean~4 (de Moura and
-Ullrich) and Mathlib \cite{demoura2021,mathlib2020}. Quantum Hoare
-logic with classical variables is due to Feng and Ying
-\cite{fengying2021}, and the upstream Lean quantum-computation
-library formalising verified quantum programs with AI is
-Shirobokov \emph{et al.} \cite{shirobokov2026}, on whose conventions
+\paragraph{Formal verification.} Theorem proving foundations are represented by the Isabelle/HOL and
+Coq texts \citep{nipkow2002,bertot2004}; this thesis uses Lean~4
+(de Moura and Ullrich) and Mathlib \citep{demoura2021,mathlib2020}.
+Quantum Hoare logic with classical variables is due to
+\citet{fengying2021}, and the upstream Lean quantum-computation
+library formalising verified quantum programs with AI is that of
+\citet{shirobokov2026}, on whose conventions
 Chapter~\ref{chap:lean} builds.
 
 \section{Scope and honesty of claims}
@@ -204,7 +200,7 @@ calibration curves) are statistical statements about the stated
 simulation model at the stated operating points; they are not
 theorems, and the Lean formalisation does not claim them. In
 particular, code distances $6$ and $12$ in [[72,12,6]] /
-[[144,12,12]] are inherited from Bravyi \emph{et al.}~\cite{bravyi2024};
+[[144,12,12]] are inherited from \citet{bravyi2024};
 this dissertation verifies $n$, $k$, orthogonality, check weight and
 girth properties, but does not compute distances.
 

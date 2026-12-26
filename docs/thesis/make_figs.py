@@ -63,7 +63,7 @@ for idx, lab in [(0, "p=0.03"), (1, "p=0.05")]:
     conf = [b[0] for b in bins]; acc = [b[1] for b in bins]; n = [b[2] for b in bins]
     ax.scatter(conf, acc, s=np.sqrt(np.array(n))/3, alpha=0.75, label=lab)
 ax.set_xlabel("mean predicted probability (confidence)")
-ax.set_ylabel("empirical accuracy"); ax.set_title("BB144 reliability diagram (marker size $\propto\sqrt{n}$)")
+ax.set_ylabel("empirical accuracy"); ax.set_title(r"BB144 reliability diagram (marker size $\propto\sqrt{n}$)")
 ax.set_xlim(0, 1); ax.set_ylim(0, 1); ax.legend()
 fig.tight_layout(); fig.savefig(os.path.join(OUT, "fig_calibration.pdf")); plt.close(fig)
 

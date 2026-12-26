@@ -92,9 +92,9 @@ compute. \texttt{JasmineQEC.Hamming} and
 a \texttt{CSSCode} structure $\{n,m_X,m_Z,H_X,H_Z,\mathrm{orth}\}$
 over $\mathrm{ZMod}\,2$ with sector syndromes, following the
 conventions of the upstream Google DeepMind Lean library
-\cite{fengying2021,shirobokov2026} (binary assignments
+\citep{fengying2021,shirobokov2026} (binary assignments
 $\mathrm{Fin}\,n\to\mathrm{ZMod}\,2$, inlined identically)
-\cite{demoura2021,mathlib2020}.
+\citep{demoura2021,mathlib2020}.
 \texttt{JasmineQEC.BB} adds the BB instances themselves (BB72 and
 BB144): convolution matrices on the torus group commute (proved for
 a general finite additive commutative group), giving \texttt{orth72}
@@ -115,17 +115,29 @@ The audit file \texttt{lean/CheckAxioms.lean} prints, for each
 headline declaration, the axioms it depends on. Locally verified
 output (Lean v4.35.0):
 {\footnotesize\begin{verbatim}
-'JasmineQEC.Hamming.HG_transpose_zero' depends on axioms: [propext]
-'JasmineQEC.Hamming.hamming_single_error_correct' depends on axioms: [propext]
-'JasmineQEC.Checker.verifyCandidate_sound' does not depend on any axioms
-'JasmineQEC.Checker.verifyCandidate_complete' depends on axioms: [propext]
-'JasmineQEC.Checker.filtered_output_consistent' does not depend on any axioms
-'JasmineQEC.steane' depends on axioms: [propext, Classical.choice, Quot.sound]
-'JasmineQEC.BB.bb72' depends on axioms: [propext, Classical.choice, Quot.sound]
-'JasmineQEC.BB.hx72_eq_spec' depends on axioms: [propext, Classical.choice, Quot.sound]
-'JasmineQEC.Bridge.mulVec_bridge' depends on axioms: [propext, Classical.choice, Quot.sound]
-'JasmineQEC.BB.bb144' depends on axioms: [propext, Classical.choice, Quot.sound]
+'JasmineQEC.Hamming.HG_transpose_zero'
+  depends on axioms: [propext]
+'JasmineQEC.Hamming.hamming_single_error_correct'
+  depends on axioms: [propext]
+'JasmineQEC.Checker.verifyCandidate_sound'
+  does not depend on any axioms
+'JasmineQEC.Checker.verifyCandidate_complete'
+  depends on axioms: [propext]
+'JasmineQEC.Checker.filtered_output_consistent'
+  does not depend on any axioms
+'JasmineQEC.steane'
+  depends on axioms: [propext, Classical.choice, Quot.sound]
+'JasmineQEC.BB.bb72'
+  depends on axioms: [propext, Classical.choice, Quot.sound]
+'JasmineQEC.BB.hx72_eq_spec'
+  depends on axioms: [propext, Classical.choice, Quot.sound]
+'JasmineQEC.Bridge.mulVec_bridge'
+  depends on axioms: [propext, Classical.choice, Quot.sound]
+'JasmineQEC.BB.bb144'
+  depends on axioms: [propext, Classical.choice, Quot.sound]
 \end{verbatim}}
+{\footnotesize\noindent (Each declaration and its dependency list are shown
+on two lines for the page width; the audit output is otherwise verbatim.)\par}
 (The HZ-spec and row-weight declarations audit identically.)
 No \texttt{sorryAx} (and no \texttt{native\_decide} axiom) appears;
 \texttt{grep} finds no \texttt{sorry}/\texttt{admit} in the library.

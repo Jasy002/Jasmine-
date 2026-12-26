@@ -1,25 +1,28 @@
 % Joint Logical Decisions in Bivariate Bicycle Blocks
-% M.Tech dissertation manuscript -- Vidyasagar University format,
-% MIT-standard structure. See README.md in this directory for the
-% list of administrative placeholders to complete before submission.
+% M.Tech dissertation manuscript -- Vidyasagar University format.
+% See README.md in this directory for the official sources, structure,
+% and the administrative details to verify before submission.
 \documentclass[12pt,a4paper,oneside]{report}
 
-\usepackage[utf8]{inputenc}
-\usepackage[T1]{fontenc}
-\usepackage{lmodern}
+% ---- Times-style typography (VU Regulations: 12 pt Times New Roman) ----
 \usepackage{amsmath,amssymb,amsthm,mathtools}
-\usepackage[margin=1in,left=1.5in,right=1in]{geometry}
+\usepackage{newtxtext,newtxmath}
+\usepackage[a4paper,left=1.5in,right=1in,top=1in,bottom=1in]{geometry}
 \usepackage{setspace}
 \usepackage{booktabs}
+\usepackage{longtable}
 \usepackage{graphicx}
 \usepackage{tikz}
 \usepackage{xcolor}
 \usepackage{enumitem}
 \usepackage{titlesec}
-\usepackage{fancyhdr}
 \usepackage[font=small,labelfont=bf]{caption}
 \usepackage{microtype}
-\usepackage[colorlinks=true,linkcolor=black,citecolor=black,urlcolor=blue]{hyperref}
+\usepackage[authoryear,round]{natbib}
+\usepackage[colorlinks=true,linkcolor=black,citecolor=black,urlcolor=black,
+            pdfborder={0 0 0},bookmarksnumbered=true,
+            pdftitle={Joint Logical Decisions in Bivariate Bicycle Blocks},
+            pdfauthor={Jasmine Sultana}]{hyperref}
 \usepackage[nameinlink,noabbrev]{cleveref}
 
 % ---- theorem environments (every Theorem/Lemma/Proposition is proved) ----
@@ -35,21 +38,25 @@
 \newtheorem{remark}[theorem]{Remark}
 \newtheorem{finding}[theorem]{Empirical Finding}
 
-% ---- chapter headings (MIT-clean, report class) ----
+% ---- official chapter headings: "CHAPTER X" + title, centred ----
 \titleformat{\chapter}[display]
-  {\normalfont\huge\bfseries}{\chaptertitlename\ \thechapter}{20pt}{\Huge}
-\titlespacing*{\chapter}{0pt}{30pt}{40pt}
+  {\normalfont\centering\large\bfseries}
+  {\MakeUppercase{\chaptertitlename}\ \thechapter}
+  {10pt}
+  {\Large\bfseries}
+\titlespacing*{\chapter}{0pt}{10pt}{28pt}
 
-% ---- running heads / page numbers ----
-\pagestyle{fancy}
-\fancyhf{}
-\fancyhead[L]{\small\nouppercase{\leftmark}}
-\fancyhead[R]{\small\thepage}
-\renewcommand{\headrulewidth}{0.4pt}
-\fancypagestyle{plain}{\fancyhf{}\fancyhead[R]{\small\thepage}\renewcommand{\headrulewidth}{0pt}}
+% ---- front-matter and back-matter headings ----
+\renewcommand{\contentsname}{CONTENTS}
+\renewcommand{\listtablename}{LIST OF TABLES}
+\renewcommand{\listfigurename}{LIST OF FIGURES}
+\renewcommand{\bibname}{BIBLIOGRAPHY}
+
+% ---- page numbers centred at the bottom, no running heads ----
+\pagestyle{plain}
 
 \setlist{nosep,leftmargin=*}
-\setlength{\parskip}{6pt}
+\setlength{\parskip}{0pt}
 \setlength{\parindent}{18pt}
 
 \newcommand{\F}{\mathbb{F}}
@@ -59,154 +66,108 @@
 \newcommand{\supp}{\operatorname{supp}}
 \newcommand{\rank}{\operatorname{rank}}
 \newcommand{\rowspan}{\operatorname{rowspan}}
-% report class lacks \frontmatter/\mainmatter: define them
-\newcommand{\frontmatter}{\pagenumbering{roman}}
-\newcommand{\mainmatter}{\pagenumbering{arabic}\setcounter{page}{1}}
-\setlength{\headheight}{13.6pt}
+
+% Unnumbered chapter that also appears in the contents.
+\newcommand{\unnumberedchapter}[2]{%
+  \chapter*{#1}%
+  \phantomsection
+  \addcontentsline{toc}{chapter}{#2}%
+}
+
 \setlength{\emergencystretch}{3em}
 
 \begin{document}
 
 % ======================= FRONT MATTER =======================
-\frontmatter
+\pagenumbering{roman}
+\pagestyle{plain}
 \onehalfspacing
 
 % ---- Title page (Vidyasagar University) ----
 \begin{titlepage}
 \thispagestyle{empty}
+\singlespacing
 \begin{center}
-\vspace*{0.4cm}
-{\rule{\textwidth}{1.6pt}\par}
-\vspace{2pt}
-{\rule{\textwidth}{0.5pt}\par}
-\vspace{1.0cm}
-{\small\textsc{Midnapore, 721102 \textperiodcentered{} West Bengal, India}\par}
-\vspace{0.5cm}
-{\LARGE\textsc{Vidyasagar University}\par}
-\vspace{0.5cm}
-{\rule{0.55\textwidth}{0.6pt}\par}
-\vspace{1.3cm}
-{\small\itshape A Dissertation Submitted in Partial Fulfilment of the Requirements\par}
-\vspace{0.15cm}
-{\small\itshape for the Award of the Degree of\par}
-\vspace{0.4cm}
-{\Large\bfseries Master of Technology\par}
-\vspace{1.5cm}
-{\huge\bfseries Joint Logical Decisions in\\[8pt] Bivariate Bicycle Blocks\par}
-\vspace{0.6cm}
-{\rule{0.35\textwidth}{0.6pt}\par}
-\vspace{0.5cm}
-{\large Failure Bursts, Decision Rules, Calibration,\\ and a Formally Verified $\F_2$ Layer\par}
-\vspace{1.7cm}
-{\normalsize\textsc{Presented by}\par}
-\vspace{0.3cm}
-{\Large\bfseries Jasmine Sultana\par}
-\vspace{0.35cm}
-{\large Roll No.: VU/PG/100/25/40/05-IIIS-0010\par}
-{\large Registration No.: 0000966 of 2023-2024\par}
-\vspace{1.1cm}
-{\normalsize\textsc{Under the Supervision of}\par}
-\vspace{0.3cm}
-{\large Dr Soamdeep Singha\par}
-\vspace*{\fill}
-{\large M.Tech. in Computer Science with Artificial Intelligence (AI)\par}
-\vspace{0.3cm}
-{\large December 2026\par}
-\vspace{0.5cm}
-{\rule{\textwidth}{0.5pt}\par}
-\vspace{2pt}
-{\rule{\textwidth}{1.6pt}\par}
+\vspace*{0.2cm}
+\includegraphics[height=2.15cm]{figs/vu_logo.jpg}\\[6pt]
+{\Large\bfseries VIDYASAGAR UNIVERSITY}\\[2pt]
+{\small Midnapore -- 721102, West Bengal, India}\\[6pt]
+{\color{black!60}\rule{0.55\textwidth}{0.5pt}}\\[0.45cm]
+{\small A Dissertation Submitted to Vidyasagar University}\\[1pt]
+{\small in Partial Fulfilment of the Requirements for the Award of the Degree of}\\[7pt]
+{\large\bfseries Master of Technology}\\[1pt]
+{\normalsize in}\\[1pt]
+{\large Computer Science with Artificial Intelligence}\\[0.65cm]
+{\Large\bfseries Joint Logical Decisions in\\[4pt] Bivariate Bicycle Blocks}\\[7pt]
+{\large Failure Bursts, Decision Rules, Calibration,\\[1pt]
+and a Formally Verified $\F_2$ Layer}\\[0.7cm]
+{\small\itshape Submitted by}\\[4pt]
+{\large\bfseries Jasmine Sultana}\\[3pt]
+{\small Roll No.: VU/PG/100/25/40/05-IIIS-0010}\\[1pt]
+{\small Registration No.: 0000966 of 2023--2024}\\[0.55cm]
+{\small\itshape Under the Supervision of}\\[4pt]
+{\normalsize\bfseries Dr. Soamdeep Singha}\\[0.1cm]
+{\small Assistant Professor, Department of Computer Science}\\[0.45cm]
+{\normalsize\bfseries DEPARTMENT OF COMPUTER SCIENCE}\\[1pt]
+{\normalsize VIDYASAGAR UNIVERSITY, MIDNAPORE}\\[0.5cm]
+{\normalsize December 2026}
 \end{center}
 \end{titlepage}
+\setcounter{page}{2}% title page is counted as page i (unnumbered)
 
 % ---- Certificate (supervisor) ----
-\chapter*{Certificate}
-\addcontentsline{toc}{chapter}{Certificate}
+\unnumberedchapter{CERTIFICATE}{Certificate}
 
 \noindent This is to certify that the dissertation entitled
 \textbf{``Joint Logical Decisions in Bivariate Bicycle Blocks: Failure
 Bursts, Decision Rules, Calibration, and a Formally Verified $\F_2$ Layer''}
-submitted by \textbf{Jasmine Sultana} in partial fulfilment of the
-requirements for the award of the degree of Master of Technology is a
-record of bonafide research work carried out by the candidate under my
-supervision and guidance. The work embodied in this dissertation has
-not been submitted earlier for the award of any degree or diploma at
-this or any other university.
+submitted by \textbf{Jasmine Sultana} (Roll No.\
+VU/PG/100/25/40/05-IIIS-0010; Registration No.\ 0000966 of 2023--2024),
+in partial fulfilment of the requirements for the award of the degree of
+\textbf{Master of Technology in Computer Science with Artificial
+Intelligence}, is a record of bonafide research work carried out by her
+under my supervision and guidance in the Department of Computer Science,
+Vidyasagar University. The results embodied in this dissertation have
+not been submitted earlier, in whole or in part, for the award of any
+degree or diploma of this or any other university or institution.
+
+\vspace{1.4cm}
+\noindent\begingroup\small\setlength{\tabcolsep}{2pt}
+\begin{tabular}{@{}p{5.0cm}p{5.0cm}p{3.6cm}@{}}
+\\[0.7cm]
+\dotfill & \dotfill & \dotfill\\[2pt]
+Dr.\ Soamdeep Singha & Prof.\ (Dr.) Biswapati Jana & External Examiner\\
+Assistant Professor & Head of the Department & \\[2pt]
+Department of\newline Computer Science & Department of\newline Computer Science & \\
+Vidyasagar University & Vidyasagar University & \\
+\end{tabular}
+\endgroup
 
 \vspace{1.2cm}
-\begin{center}
-\begin{tabular}{p{6cm}p{6cm}}
-\hrulefill & \hrulefill\\
-(Signature of Supervisor) & (Signature of Head of the Department)\\
-Dr Soamdeep Singha & {[Name, Designation --- to be completed]}\\
-Vidyasagar University & Vidyasagar University
-\end{tabular}
-\end{center}
+\noindent Place: Midnapore \hfill Date: December 2026
 
-% ---- Declaration by the author ----
-\chapter*{Declaration}
-\addcontentsline{toc}{chapter}{Declaration}
-
-\noindent I, \textbf{Jasmine Sultana}, solemnly declare that the
-dissertation entitled \textbf{``Joint Logical Decisions in Bivariate
-Bicycle Blocks: Failure Bursts, Decision Rules, Calibration, and a
-Formally Verified $\F_2$ Layer''} is a record of my own research work,
-carried out at Vidyasagar University under supervision, except where
-the work of others is duly acknowledged by references. I further
-declare that this dissertation has not been submitted in part or full
-for the award of any degree or diploma in any other university or
-institution. All sources of information and data used in this work
-have been cited and acknowledged. The accompanying software
-(`sarfaraj8927/Jasmine-`, Apache-2.0) was developed with implementation
-support as acknowledged in this dissertation; third-party libraries
-are noted in Appendix~\ref{app:repro}.
-
-\vspace{1.5cm}
-\noindent Place: Midnapore \hfill Signature: \hrulefill\\
-Date: December 2026 \hfill (Jasmine Sultana)
-
-% ---- Acknowledgements ----
-\chapter*{Acknowledgements}
-\addcontentsline{toc}{chapter}{Acknowledgements}
-
-\noindent I thank my supervisor, Dr Soamdeep Singha, for guidance and
-encouragement throughout this research. I thank the faculty and staff
-of the department, Vidyasagar University, for providing the academic
-environment in which this work was carried out. I thank Sarfaraj Khan
-for developing the research software pipeline and the Lean
-formalisation (`lean/`) used in this work, whose sources are archived
-with this dissertation (Appendix~\ref{app:repro}). I thank the authors
-of the open libraries used here --- NumPy,
-SciPy, Lean~4, Mathlib, and the `formal-quantum-computation` Lean
-library of Google DeepMind, on whose conventions the formal layer in
-Chapter~\ref{chap:lean} builds --- for making reproducible formal and
-numerical work possible. Finally, I thank my family for their constant
-support.
-
-% ---- Abstract (MIT-style: problem, method, results, limits) ----
-\chapter*{Abstract}
-\addcontentsline{toc}{chapter}{Abstract}
+% ---- Abstract (problem, method, results, limits) ----
+\unnumberedchapter{ABSTRACT}{Abstract}
 
 \noindent Bivariate bicycle (BB) codes pack twelve logical qubits into
-single blocks ([[72,12,6]] and [[144,12,12]]), yet decoders for them are
-almost universally scored by one bit of information: whether the block
-survived. This dissertation studies the twelve logicals \emph{jointly}.
-Four questions are addressed. \textbf{(RQ1)} Do logical failures occur
-in bursts, and what causes them? \textbf{(RQ2)} Which final decision
-rule --- physical-MAP candidate (Rule~A), per-logical marginal
-(Rule~B), or joint logical-class MAP (Rule~C) --- should be used, under
-which loss? \textbf{(RQ3)} Are per-logical posteriors calibrated
-enough to route extra decoding effort (ordered-statistics decoding,
-OSD) per shot or per logical? \textbf{(RQ4)} Does any of this survive
-repeated syndrome rounds with measurement errors?
+each block ([[72,12,6]] and [[144,12,12]]), yet decoders are almost
+always scored by one bit: whether the block survived. This dissertation
+studies the twelve logicals \emph{jointly} through four questions.
+\textbf{(RQ1)} Do logical failures occur in bursts, and what causes
+them? \textbf{(RQ2)} Which final decision rule --- physical-MAP
+candidate (Rule~A), per-logical marginal (Rule~B), or joint
+logical-class MAP (Rule~C) --- should be used, under which loss?
+\textbf{(RQ3)} Are per-logical posteriors calibrated enough to route
+extra decoding effort (ordered-statistics decoding, OSD) per shot or
+per logical? \textbf{(RQ4)} Does any of this survive repeated syndrome
+rounds with measurement errors?
 
-Method: an own, reproducible implementation of normalised Min-Sum
-belief propagation ($\alpha=0.875$) with Gaussian-elimination fill and
-OSD-0, run over 3{,}000 trials per sector per error rate under
-phenomenological per-sector bit-flip noise. All mathematical claims
-are stated as theorems and proved conventionally in the text; all
-statistical claims are labelled empirical findings with fixed seeds
-and exact rerun verification.
+Method: a reproducible implementation of normalised Min-Sum belief
+propagation ($\alpha=0.875$) with Gaussian-elimination fill and OSD-0,
+run over 3{,}000 trials per sector per error rate under
+phenomenological per-sector bit-flip noise. Mathematical claims are
+proved conventionally in the text; statistical claims are labelled
+empirical findings with fixed seeds and exact rerun verification.
 
 Findings: logical failures burst strongly (BB144 at $p=0.03$: mean
 lift 78; $\Prob(\ge2$ failures$)=1.28\%$ versus $0.21\%$ under an
@@ -227,24 +188,76 @@ With measurement errors over repeated rounds, block failure rises
 sharply while burst structure persists.
 
 Finally, the GF(2) algebra beneath the experiments is formalised in
-Lean~4 (`lean/`, library \texttt{JasmineQEC}): a Bool GF(2) kernel,
+Lean~4 (\texttt{lean/}, library \texttt{JasmineQEC}): a Bool GF(2) kernel,
 Hamming(7,4,3) with kernel-checked correction, a proof-carrying
 syndrome checker (sound and complete), and CSS codes over
 $\mathrm{ZMod}\,2$ with the Steane code. Chapter~\ref{chap:lean} maps
-each Lean theorem to its conventional proof and states precisely what
-is \emph{not} formalised (BB codes, decoders, noise, statistics).
+each Lean theorem to its conventional proof and states what is
+\emph{not} formalised (BB codes, decoders, noise, statistics).
 
-\vspace{6pt}
+\vspace{2pt}
 \noindent\textbf{Keywords:} quantum error correction; bivariate
-bicycle codes; qLDPC decoding; belief propagation; joint logical
-decoding; calibration; burst failures; formal verification; Lean~4.
+bicycle codes; qLDPC decoding; belief propagation; burst failures;
+calibration; Lean~4.
 
-% ---- Contents / lists ----
+% ---- Declaration by the author ----
+\unnumberedchapter{DECLARATION}{Declaration}
+
+\noindent I, \textbf{Jasmine Sultana}, solemnly declare that the
+dissertation entitled \textbf{``Joint Logical Decisions in Bivariate
+Bicycle Blocks: Failure Bursts, Decision Rules, Calibration, and a
+Formally Verified $\F_2$ Layer''} is a record of my own research work,
+carried out at Vidyasagar University under the supervision of Dr.\
+Soamdeep Singha, except where the work of others is duly acknowledged
+by references. I further declare that this dissertation has not been
+submitted in part or full for the award of any degree or diploma in
+any other university or institution. All sources of information and
+data used in this work have been cited and acknowledged. The
+accompanying software (\texttt{sarfaraj8927/Jasmine-}, Apache-2.0) was
+developed with implementation support as acknowledged in this
+dissertation; third-party libraries are noted in
+Appendix~\ref{app:repro}.
+
+\vspace{1.5cm}
+\noindent Place: Midnapore \hfill Signature: \hrulefill\\[2pt]
+Date: December 2026 \hfill (Jasmine Sultana)
+
+% ---- Acknowledgements ----
+\unnumberedchapter{ACKNOWLEDGEMENT}{Acknowledgement}
+
+\noindent I thank my supervisor, Dr.\ Soamdeep Singha, for guidance and
+encouragement throughout this research. I thank the faculty and staff
+of the Department of Computer Science, Vidyasagar University, for
+providing the academic environment in which this work was carried out.
+I thank Sarfaraj Khan for developing the research software pipeline
+and the Lean formalisation (\texttt{lean/}) used in this work, whose
+sources are archived with this dissertation (Appendix~\ref{app:repro}).
+I thank the authors of the open libraries used here --- NumPy,
+SciPy, Lean~4, Mathlib, and the \texttt{formal-quantum-computation} Lean
+library of Google DeepMind, on whose conventions the formal layer in
+Chapter~\ref{chap:lean} builds --- for making reproducible formal and
+numerical work possible. Finally, I thank my family for their constant
+support.
+
+% ---- Contents and lists (VU order: tables before figures) ----
 \tableofcontents
-\listoffigures
+
+\clearpage
+\phantomsection
+\addcontentsline{toc}{chapter}{List of Tables}
 \listoftables
 
-\mainmatter
+\clearpage
+\phantomsection
+\addcontentsline{toc}{chapter}{List of Figures}
+\listoffigures
+
+\input{chapters/abbreviations}
+
+% ======================= MAIN MATTER =======================
+\clearpage
+\pagenumbering{arabic}
+\pagestyle{plain}
 \onehalfspacing
 
 \input{chapters/ch1}
@@ -256,12 +269,20 @@ decoding; calibration; burst failures; formal verification; Lean~4.
 \input{chapters/ch7}
 \input{chapters/ch8}
 
+% ---- Summary (after the conclusion, before appendices) ----
+\input{chapters/summary}
+
+% ---- Appendices ----
 \appendix
 \input{chapters/appA}
 \input{chapters/appB}
 \input{chapters/appC}
 
-\bibliographystyle{unsrt}
+% ---- Bibliography (author--year, APA-like) ----
+\clearpage
+\phantomsection
+\addcontentsline{toc}{chapter}{Bibliography}
+\bibliographystyle{apalike}
 \bibliography{refs}
 
 \end{document}

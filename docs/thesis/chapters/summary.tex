@@ -1,0 +1,87 @@
+\unnumberedchapter{SUMMARY}{Summary}
+
+This dissertation studied how the twelve logical qubits of bivariate
+bicycle (BB) codes fail together, which final decision rule should
+use the decoder's information, whether per-logical posteriors are
+calibrated well enough to route additional decoding effort, and
+whether the resulting phenomena survive repeated rounds with faulty
+syndrome measurements. The work used a reproducible implementation
+of normalised Min-Sum belief propagation (BP; $\alpha=0.875$) with
+Gaussian-elimination fill, OSD-0, and OSD-list aggregation, applied
+to the [[72,12,6]] (BB72) and [[144,12,12]] (BB144) codes under
+phenomenological per-sector bit-flip noise. The main study used
+3{,}000 trials per sector per operating point with fixed seeds and
+exact rerun verification; each claim is labelled as a conventional
+theorem, an exact finite computation, or an empirical finding.
+
+\textbf{Logical failures burst.} At $p=0.03$ on BB144 the mean
+pairwise lift is $78.6$ and the probability of two or more logical
+failures is $1.28\%$, against $0.21\%$ under the independence null;
+a failed sector averages about $4.6$ wrong logicals. The
+decomposition identifies the mechanism: $96.9\%$ of BB144
+double-failure events at $p=0.03$ (and $95.2\%$ at $p=0.05$) arise
+from the $1.9\%$ (respectively $10.4\%$) of shots where BP does not
+converge. Converged-only counts at $75{,}000$ sector-shots confirm
+that unconvergence mainly multiplies how often failure occurs, while
+conditional on failure even converged shots often fail on several
+logicals at once. An overlap-based predictor failed its held-out
+transfer gate and was dropped. The burst conclusion survives random
+$\mathrm{GL}(12,\F)$ mixing of logical labels and a held-out seed,
+whereas per-logical magnitudes are scoped to the chosen basis.
+Rescuing only unconverged shots with OSD recovers $50.7\%$ / $33.8\%$
+of GE failures at $p=0.03$ / $0.05$, but the unconverged-origin share
+of double failures remains $92$--$100\%$: escalation reduces damage
+without abolishing bursts.
+
+\textbf{Decision rules are loss-specific.} Rule~B (per-logical
+marginal) is Bayes-optimal for Hamming loss (expected number wrong,
+Ew), and Rule~C (joint logical-class MAP) is Bayes-optimal for block
+loss; both statements are proved conventionally in the text.
+Rule~A (physical MAP) need not equal Rule~C because it ignores
+degeneracy. Empirically, with BP-approximated posteriors in the good
+regime, Rule~B does not beat Rule~A on Ew: the marginal
+approximation, not the optimality theorem, is binding. Rule~C's
+degeneracy gain is established at $10\times$ scale (6{,}000
+shots/point): block failure falls significantly at every point
+(McNemar $p\le1.5\times10^{-5}$; pooled $p\approx1.6\times10^{-42}$),
+candidate-budget curves are monotone, and the one-candidate point
+reproduces Rule~A exactly. The absolute gains are small, so improving
+hard-shot posteriors remains the larger lever.
+
+\textbf{Posteriors support selective escalation.} On BB144 the
+per-logical posteriors have ECE $0.002$, $0.004$, and $0.009$ with
+AUC $0.993$, $0.966$, and $0.900$ at $p=0.03$, $0.05$, and $0.07$
+respectively (BB72 calibrates less well at $p=0.03$: ECE $0.011$,
+AUC $0.795$). Escalating to full OSD-0 only on BP-unconverged shots
+matches the always-OSD policy at $p=0.03$ and $p=0.05$ while acting on
+just $1.8\%$ and $10.1\%$ of shots --- the same minority identified
+by the burst decomposition. A genuinely local logical-level solver
+was not achieved: the subset variant's subproblems averaged about
+95 of 144 variables. A sound and complete syndrome-checker theorem
+underlies the filtered decoding pipelines used throughout.
+
+\textbf{Repeated noisy rounds preserve the phenomenon.} In a
+space--time phenomenological proxy over $R=4$--$6$ rounds, block
+failure rises sharply relative to the single-round code-capacity
+numbers (BB144: $0.0775$ and $0.2683$ at $p_d=p_m=0.01$ and $0.02$),
+BP convergence falls to $0.917$ and $0.720$, and burst structure
+persists (mean lift $13.8$ at $0.01$). This is explicitly a proxy,
+not a circuit-level result.
+
+\textbf{Formal layer.} The GF(2) algebra beneath the pipeline is
+formalised in Lean~4 in the \texttt{JasmineQEC} library: a Bool GF(2)
+kernel, Hamming(7,4,3) correction verified by finite kernel
+computation, a proof-carrying syndrome checker proved sound and
+complete, CSS codes over $\mathrm{ZMod}\,2$ with the Steane
+instance, and the BB72/BB144 orthogonality instances with a bridge to
+sector syndromes. The axiom audit finds no \texttt{sorryAx}; BB
+decoders, noise, statistics, ranks, and distances are explicitly not
+claimed as Lean theorems.
+
+The overall recommendation is to evaluate BB decoders on joint
+logical statistics rather than block failure alone, to report both
+block loss and Ew under the matching decision rule, and to exploit
+BP non-convergence as the trigger for selective escalation. The
+priority for future work is validation under circuit-level detector
+error models (Stim DEMs), where hook errors and correlated fault
+mechanisms can change both the rates and the burst mechanism.

@@ -7,7 +7,7 @@ All scripts live in \texttt{code/} (NumPy/SciPy/Matplotlib only),
 seeds fixed (\texttt{20261224} main; \texttt{777} holdout). From the
 repository root:
 
-\begin{verbatim}
+{\footnotesize\begin{verbatim}
 pip install numpy scipy matplotlib
 python3 code/bb_check.py                    # n,k,ranks,orth,weights
 python3 code/bb_joint_research.py           # main study (~3 min)
@@ -21,7 +21,7 @@ python3 code/rulec_scale.py        # Rule C at 10x scale (~7 min)
 python3 code/converged_overlap.py  # A2 adaptive counts + A3 holdout (~16 min)
 python3 docs/thesis/make_figs.py   # thesis figures from results/*.json
 python3 code/space_time_phenomenological.py
-\end{verbatim}
+\end{verbatim}}
 
 Outputs are written to the top-level \texttt{results/} directory
 (JSON + figures). Verification performed for this thesis: every
@@ -38,15 +38,16 @@ verified exact.
 
 \section{Lean formalisation}
 
-From \texttt{lean/} (versions pinned in \texttt{lean-toolchain} and
-\texttt{lakefile.toml}; \texttt{lake-manifest.json} committed):
+The \texttt{lean/} build uses the pinned versions in
+\texttt{lean-toolchain} and \texttt{lakefile.toml}, with
+\texttt{lake-manifest.json} committed:
 
-\begin{verbatim}
+{\footnotesize\begin{verbatim}
 lake exe cache get
 lake build
 lake build --wfail
 lake env lean CheckAxioms.lean   # must print no sorryAx
-\end{verbatim}
+\end{verbatim}}
 
 Local verification environment for this thesis: Lean 4.35.0
 (x86\_64 Windows), Mathlib cache for v4.35.0. Build note (Windows
@@ -61,6 +62,7 @@ the axiom-audit step in \texttt{.github/workflows/qec-lean-ci.yml}
 
 \section{Provenance}
 
+\begin{sloppypar}
 Python studies: repository \texttt{sarfaraj8927/Jasmine-} (initial
 commit \texttt{8e4d8aa}). Lean layer: adapted from branch
 \texttt{qec-gf2-logical-decoding} of the fork
@@ -68,6 +70,8 @@ commit \texttt{8e4d8aa}). Lean layer: adapted from branch
 Google DeepMind's \texttt{formal-quantum-computation}), commits
 \texttt{e952029..9ffb43d} on top of upstream snapshot \texttt{489edc7};
 namespace renamed \texttt{QuantumComputation.QEC} $\to$
-\texttt{JasmineQEC}, \texttt{BitAssignment} inlined identically from
-upstream \texttt{QuantumComputation.Maths.Basis}. Licence Apache-2.0
-throughout (\texttt{LICENSE}, \texttt{CITATION.cff}).
+\texttt{JasmineQEC}, with \texttt{BitAssignment} inlined identically
+from upstream
+\texttt{QuantumComputation.Maths.Basis}.
+Licence Apache-2.0 throughout (\texttt{LICENSE}, \texttt{CITATION.cff}).
+\end{sloppypar}
