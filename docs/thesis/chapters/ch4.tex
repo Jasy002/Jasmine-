@@ -120,6 +120,24 @@ BB144 & A        & 0.109 & 0.553 & ---\\
 \end{tabular}
 \end{table}
 
+\begin{table}[ht]
+\centering
+\caption{Rule C v2 at $10\times$ scale (6{,}000 shots/point,
+3{,}000/sector, OSD-list 21 candidates, reduced basis; seed-equivalence
+to the 600-shot study verified exactly). McNemar is exact paired
+binomial on block failure, A vs C$_{\mathrm{joint}}$.}
+\label{tab:rulecscale}
+\begin{tabular}{llllll}
+\toprule
+$p$ & A block / Ew & C$_{\mathrm{joint}}$ block / Ew & $b$ & $c$ & McNemar $p$\\
+\midrule
+0.03 & 0.0165 / 0.086 & 0.0137 / 0.071 & 17 & 0 & $1.5\times10^{-5}$\\
+0.05 & 0.0990 / 0.510 & 0.0877 / 0.455 & 69 & 1 & $1.2\times10^{-19}$\\
+0.07 & 0.3462 / 1.919 & 0.3332 / 1.835 & 83 & 5 & $2.7\times10^{-19}$\\
+\bottomrule
+\end{tabular}
+\end{table}
+
 \begin{finding}[Decision-rule comparison]
 (i) In the good regime ($p\le0.05$) Rule~B does \emph{not} beat
 Rule~A on expected wrong, despite Theorem~\ref{thm:ruleB}: the BP
@@ -128,21 +146,27 @@ binding constraint (Table~\ref{tab:main}: Ew B $\ge$ Ew A at every
 point except where they tie). (ii) Sampled/list Rule~C gives a small
 consistent block/Ew gain on BB144 at $p=0.05$ (0.109$\to$0.094,
 Table~\ref{tab:ruleC}), as Proposition~\ref{prop:ruleAvsC} leads one
-to expect from degeneracy. (iii) At larger scale with OSD-list
-aggregation (Rule C v2), the gain remains a trend but is
-underpowered: McNemar discordant pairs $b=5,c=1$ at $p=0.05$
-($p=0.219$) and $b=5,c=0$ at $p=0.07$ ($p=0.0625$); $p=0.03$ is
-count-starved ($p=1.0$). No claim of significant Rule-C superiority
-is made at current trial counts; the correctly scoped claim is
-``consistent direction, matched-budget, awaiting 10$\times$ trials''
-(Chapter~\ref{chap:conclusion}).
+to expect from degeneracy. (iii) At $10\times$ scale with OSD-list
+aggregation (Rule C v2, Table~\ref{tab:rulecscale}) the gain is
+statistically established at every point (pooled $b=169,c=6$,
+$p\approx1.6\times10^{-42}$), having been underpowered at 600
+shots/point ($p=0.219$ at $p=0.05$). Candidate-budget curves are
+monotone at all points (e.g.\ $p=0.05$ block:
+$0.0990$ at 1 candidate $\to0.0942$ at 4 $\to0.0922$ at 6
+$\to0.0895$ at 11 $\to0.0877$ at 21), and the 1-candidate point
+reproduces Rule~A exactly, as it must. Rule~B remains not
+significantly different from A on block failure (McNemar
+$p=0.28/0.37/0.22$) with worse expected-wrong throughout ---
+the approximation, not Theorem~\ref{thm:ruleB}, is binding.
 \end{finding}
 
 \section{Answer to RQ2}
 
 Use the rule matching the loss: exact Rule~C for block success,
 exact Rule~B for expected-wrong. With BP-approximated posteriors at
-$p\le0.05$, Rule~A is as good as Rule~B and Rule~C's degeneracy gain
-is real but small and not yet statistically established. Reporting
+$p\le0.05$, Rule~A is as good as Rule~B, while Rule~C's degeneracy
+gain is small in absolute terms but statistically established at
+$10\times$ scale under this noise model (Table~\ref{tab:rulecscale}).
+Reporting
 only block failure (Rule~A's native metric) hides exactly the Ew
 differences that distinguish B from A.

@@ -8,7 +8,7 @@
 3. **Overlap predictor held-out test:** fit lift ~ overlap on BB72, predict BB144 (and reverse); report out-of-sample r. *Gate: predictor survives transfer or is dropped to "weak/no predictor" claim.*
 
 ## Phase B — Decision-rule validation at scale (now, NumPy)
-4. **Rule C v2 at 10× trials:** OSD-list joint aggregation, multi-p (0.03/0.05/0.07), paired McNemar per p + pooled, candidate-count vs accuracy curves. *Gate: Cjoint/Cmarg beats A on its declared loss with p<0.05 at ≥2 points, at matched candidate budget.*
+4. **Rule C v2 at 10× trials:** OSD-list joint aggregation, multi-p (0.03/0.05/0.07), paired McNemar per p + pooled, candidate-count vs accuracy curves. *Gate: Cjoint/Cmarg beats A on its declared loss with p<0.05 at ≥2 points, at matched candidate budget.* **DONE 2026-12-26 (`code/rulec_scale.py`, 3,000/sector, seed 7771; 300/sector equivalence run reproduces original Step 3 exactly): gate passed at all 3 points — Cjoint McNemar p=1.5e-05 / 1.2e-19 / 2.7e-19, pooled p≈1.6e-42; budget curves monotone, B0≡A exactly. Results: `results/results_rulec_scale.json`; thesis Ch.4 updated.**
 5. **True per-logical selective solver v2:** replace support-union clusters (currently ~95/144 vars — barely local) with LSD-style region growing seeded by uncertain logicals; measure subproblem size + accuracy. *Gate: mean subproblem ≤40% of global at ≥90% of OSD gain, or honest negative result.*
 6. **Exact small-k ground truth:** small HGP/surface control where coset posterior is enumerable — validate Rule C estimator calibration against exact.
 

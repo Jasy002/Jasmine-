@@ -13,7 +13,7 @@ RQ & Answer (short) & Type & Chapter\\
 \midrule
 RQ1 & Bursts yes; caused by BP non-convergence (96.9\% of doubles) & Empirical & 3\\
 RQ2 & Exact C for block loss, exact B for Hamming loss (proved); & Thm + Empirical & 4\\
-    & BP-approximated B $\le$ A in practice; C gain underpowered & &\\
+    & BP-approximated B $\le$ A in practice; C gain significant at $10\times$ & &\\
 RQ3 & Calibrated on BB144 (ECE $\le$0.004, AUC $\ge$0.97); shot-level & Empirical & 5\\
     & escalation recovers full OSD at 1.8--10\% escalation & &\\
 RQ4 & Bursts persist under repeated noisy rounds (proxy only) & Empirical (scoped) & 6\\
@@ -37,7 +37,8 @@ BP+GE/OSD implementations rather than reference \texttt{ldpc}
 decoders with matched latency accounting; logical basis is a greedy
 weight-reduced basis pending Bravyi's canonical basis (per-logical
 magnitudes are basis-scoped, cf.\ Proposition~\ref{prop:basisinv});
-Rule~C v2 is underpowered at current counts; the logical-level
+Rule~C v2 is established at $10\times$ phenomenological scale but
+not yet under circuit-level noise; the logical-level
 solver is not yet local; BB distances are literature-cited, not
 computed; the Lean layer covers Hamming/Steane/checker algebra only
 (Chapter~\ref{chap:lean}).
@@ -49,9 +50,11 @@ computed; the Lean layer covers Hamming/Steane/checker algebra only
 pipelines for BB144 memory circuits: rerun decomposition, lift/burst,
 and A/B/C headlines; attribute bursts to hook hyperedges (fault
 mechanisms flipping $\ge2$ logical observables).
-\item \textbf{Rule C at scale.} OSD-list joint aggregation at
-10$\times$ trials, multi-$p$, paired McNemar per point and pooled,
-at matched candidate budget; candidate-count vs.\ accuracy curves.
+\item \textbf{Rule C beyond phenomenological scale.} The
+$10\times$ phenomenological study is complete (Table~\ref{tab:rulecscale});
+remaining is Rule~C under circuit-level DEM posteriors (item~1) and
+at larger candidate budgets, where the monotone budget curves of
+Chapter~\ref{chap:rules} can be extrapolated.
 \item \textbf{Canonical basis closure.} Rerun headline per-logical
 statistics in Bravyi's published [[144,12,12]] basis; converged-only
 correlation tables with raw counts ($\ge30$ converged double events

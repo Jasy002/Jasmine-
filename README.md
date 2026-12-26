@@ -22,7 +22,7 @@
 - **Failures burst:** BB144 @p=0.03 — mean lift 78, P(≥2 logical failures) 1.28% vs 0.21% independent null; a failed sector averages ~5 wrong logicals.
 - **Cause decomposed:** 96.9% of double-failure events come from the 1.9% of shots where BP doesn't converge. Bursts are mostly common-cause decoder failures, not code geometry (overlap predictor r≈0.2 on BB144).
 - **Fixing hard shots helps but doesn't eliminate bursts:** OSD-0 on unconverged shots rescues 51% (@p=0.03) / 34% (@p=0.05) of GE-failed shots; share of doubles from unconverged-origin shots stays 92–100%.
-- **Decision rules:** per-logical marginal (B) does *not* beat the physical candidate (A) on expected-wrong in the good regime; joint sampled Rule C gave a small consistent gain (BB144 @p=0.05: block 0.109→0.094 on subset).
+- **Decision rules:** per-logical marginal (B) does *not* beat the physical candidate (A) on expected-wrong in the good regime (McNemar n.s.); joint OSD-list Rule C gain is now statistically established at 10× scale (6,000 shots/point: BB144 @p=0.05 block 0.099→0.088, pooled McNemar p≈1.6e-42; `code/rulec_scale.py`).
 - **Calibration:** per-logical posteriors are honest (ECE 0.002–0.004 at low p, failure-prediction AUC ≈0.97).
 - **Repeated rounds hurt:** with measurement errors (R=4–6), block failure rises sharply vs code-capacity; burst structure persists.
 

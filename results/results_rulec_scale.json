@@ -1,0 +1,214 @@
+{
+  "protocol": {
+    "trials_per_sector": 3000,
+    "ps": [
+      0.03,
+      0.05,
+      0.07
+    ],
+    "seed": 7771,
+    "Lflips": 10,
+    "budgets": {
+      "B0_base": 1,
+      "B3": 4,
+      "B5": 6,
+      "B10": 11,
+      "B10pairs21": 21
+    },
+    "basis": "greedy reduced reps (as canonical Step3)"
+  },
+  "per_p": {
+    "p=0.03": {
+      "n_shots": 6000,
+      "p": 0.03,
+      "A": {
+        "block": 0.0165,
+        "Ewrong": 0.08583333333333333
+      },
+      "B": {
+        "block": 0.017666666666666667,
+        "Ewrong": 0.09116666666666666
+      },
+      "Cjoint": {
+        "block": 0.013666666666666667,
+        "Ewrong": 0.07133333333333333
+      },
+      "Cmarg": {
+        "block": 0.013666666666666667,
+        "Ewrong": 0.07116666666666667
+      },
+      "mcnemar_A_vs_B": {
+        "A_fail_other_ok": 12,
+        "A_ok_other_fail": 19,
+        "p_value": 0.28104151505976915
+      },
+      "mcnemar_A_vs_Cjoint": {
+        "A_fail_other_ok": 17,
+        "A_ok_other_fail": 0,
+        "p_value": 1.52587890625e-05
+      },
+      "mcnemar_A_vs_Cmarg": {
+        "A_fail_other_ok": 17,
+        "A_ok_other_fail": 0,
+        "p_value": 1.52587890625e-05
+      },
+      "budgets_Cjoint": {
+        "B0_base": {
+          "n_candidates": 1,
+          "block": 0.0165,
+          "Ewrong": 0.08583333333333333
+        },
+        "B3": {
+          "n_candidates": 4,
+          "block": 0.015333333333333332,
+          "Ewrong": 0.07566666666666666
+        },
+        "B5": {
+          "n_candidates": 6,
+          "block": 0.014833333333333334,
+          "Ewrong": 0.07383333333333333
+        },
+        "B10": {
+          "n_candidates": 11,
+          "block": 0.014166666666666666,
+          "Ewrong": 0.07233333333333333
+        },
+        "B10pairs21": {
+          "n_candidates": 21,
+          "block": 0.013666666666666667,
+          "Ewrong": 0.07133333333333333
+        }
+      }
+    },
+    "p=0.05": {
+      "n_shots": 6000,
+      "p": 0.05,
+      "A": {
+        "block": 0.099,
+        "Ewrong": 0.5096666666666667
+      },
+      "B": {
+        "block": 0.1005,
+        "Ewrong": 0.5408333333333334
+      },
+      "Cjoint": {
+        "block": 0.08766666666666667,
+        "Ewrong": 0.4548333333333333
+      },
+      "Cmarg": {
+        "block": 0.08766666666666667,
+        "Ewrong": 0.45566666666666666
+      },
+      "mcnemar_A_vs_B": {
+        "A_fail_other_ok": 36,
+        "A_ok_other_fail": 45,
+        "p_value": 0.37417441760470777
+      },
+      "mcnemar_A_vs_Cjoint": {
+        "A_fail_other_ok": 69,
+        "A_ok_other_fail": 1,
+        "p_value": 1.2027867851011065e-19
+      },
+      "mcnemar_A_vs_Cmarg": {
+        "A_fail_other_ok": 69,
+        "A_ok_other_fail": 1,
+        "p_value": 1.2027867851011065e-19
+      },
+      "budgets_Cjoint": {
+        "B0_base": {
+          "n_candidates": 1,
+          "block": 0.099,
+          "Ewrong": 0.5096666666666667
+        },
+        "B3": {
+          "n_candidates": 4,
+          "block": 0.09416666666666666,
+          "Ewrong": 0.49016666666666664
+        },
+        "B5": {
+          "n_candidates": 6,
+          "block": 0.09216666666666666,
+          "Ewrong": 0.4806666666666667
+        },
+        "B10": {
+          "n_candidates": 11,
+          "block": 0.0895,
+          "Ewrong": 0.4573333333333333
+        },
+        "B10pairs21": {
+          "n_candidates": 21,
+          "block": 0.08766666666666667,
+          "Ewrong": 0.4548333333333333
+        }
+      }
+    },
+    "p=0.07": {
+      "n_shots": 6000,
+      "p": 0.07,
+      "A": {
+        "block": 0.3461666666666667,
+        "Ewrong": 1.919
+      },
+      "B": {
+        "block": 0.34833333333333333,
+        "Ewrong": 1.9536666666666667
+      },
+      "Cjoint": {
+        "block": 0.33316666666666667,
+        "Ewrong": 1.8346666666666667
+      },
+      "Cmarg": {
+        "block": 0.333,
+        "Ewrong": 1.8396666666666666
+      },
+      "mcnemar_A_vs_B": {
+        "A_fail_other_ok": 42,
+        "A_ok_other_fail": 55,
+        "p_value": 0.22287765458337647
+      },
+      "mcnemar_A_vs_Cjoint": {
+        "A_fail_other_ok": 83,
+        "A_ok_other_fail": 5,
+        "p_value": 2.6897131479179897e-19
+      },
+      "mcnemar_A_vs_Cmarg": {
+        "A_fail_other_ok": 84,
+        "A_ok_other_fail": 5,
+        "p_value": 1.4238763300826186e-19
+      },
+      "budgets_Cjoint": {
+        "B0_base": {
+          "n_candidates": 1,
+          "block": 0.3461666666666667,
+          "Ewrong": 1.919
+        },
+        "B3": {
+          "n_candidates": 4,
+          "block": 0.3388333333333333,
+          "Ewrong": 1.8721666666666668
+        },
+        "B5": {
+          "n_candidates": 6,
+          "block": 0.33716666666666667,
+          "Ewrong": 1.8548333333333333
+        },
+        "B10": {
+          "n_candidates": 11,
+          "block": 0.3353333333333333,
+          "Ewrong": 1.8383333333333334
+        },
+        "B10pairs21": {
+          "n_candidates": 21,
+          "block": 0.33316666666666667,
+          "Ewrong": 1.8346666666666667
+        }
+      }
+    }
+  },
+  "pooled_mcnemar_A_vs_Cjoint": {
+    "A_fail_C_ok": 169,
+    "A_ok_C_fail": 6,
+    "p_value": 1.5832948922859786e-42
+  },
+  "seconds_total": 383.5
+}
