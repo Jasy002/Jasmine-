@@ -20,16 +20,27 @@ Vidyasagar University.
 
 ## Placeholders to complete before submission
 
-These are marked in `main.tex` and must be replaced with the official
-wording/details from the department (do not submit with brackets):
+Candidate details (Jasmine Sultana; Roll VU/PG/100/25/40/05-IIIS-0010;
+Registration 0000966 of 2023-2024; M.Tech. Computer Science with
+Artificial Intelligence) and supervisor (Dr Soamdeep Singha) are taken
+from the candidate's Vidyasagar University admit card / supervisor
+information provided 2026-12-26. Examination identifiers from the
+admit card (USIN, ABC ID) are intentionally omitted from the thesis.
+Still to complete from the department (do not submit with brackets):
 
-- Department / School name on the title page
-- Supervisor name, designation, and department (Certificate page)
 - Head of Department name/designation (Certificate page)
-- Supervisor name in Acknowledgements
 - Any university-prescribed certificate/declaration wording that
   supersedes the generic text used here (obtain the current template
   from the department / Controller of Examinations)
+
+## Scientific scope of this manuscript
+
+This PDF reflects only work verified and committed up to the
+Bridge/BB144 bundle (6000-shot Rule C scale study, converged-count
+and overlap-holdout analyses, Lean GF(2)/Hamming/checker/CSS/Steane/
+BB72/BB144/Bridge layers with axiom audits). Rank-certificate Lean
+work (`lean/JasmineQEC/Rank72.lean`, in progress, build not yet
+green) is deliberately **not** claimed in this manuscript.
 
 ## Build
 
