@@ -112,9 +112,34 @@ $\approx4.6$--$5.1$ wrong logicals. We conclude that bursts in this
 regime are predominantly \emph{common-cause decoder failures}: when
 BP fails to converge, the GE-filled candidate is far from the true
 error in many coordinates at once, flipping several logicals
-simultaneously. Code-geometry predictors are weak by comparison:
-the correlation between lift and logical-support overlap is only
-$r\approx0.2$ on BB144.
+simultaneously.
+
+\medskip
+\noindent\textbf{Converged-only counts at scale (A2).} Reaching 30
+converged double-events on BB144 at $p=0.03$ required 75{,}000
+sector-shots (15 blocks; 40 converged doubles by $p=0.05$ in 10{,}000
+shots). The unconverged share of doubles is unchanged at scale
+(96.7\% at $p=0.03$, 96.3\% at $p=0.04$, 95.6\% at $p=0.05$). Raw
+counts add a sharper conditional statement: of the only 35 failed
+converged BB144 shots at $p=0.03$, 32 (91\%) are multi-logical
+(92\% at $p=0.04$, 91\% at $p=0.05$; BB72 likewise 93\% at $p=0.03$).
+Converged-subset lift \emph{values} (mean $\approx2446$ at
+$p=0.03$) are ill-conditioned at converged per-logical rates
+$\sim2\times10^{-4}$ and are reported only with these counts:
+conditional on failure, failures burst with or without convergence;
+unconvergence mainly multiplies how often failure occurs.
+
+\medskip
+\noindent\textbf{Overlap predictor holdout (A3, gate failed).} Fitting
+$\mathrm{lift}\sim a+b\cdot o_{ij}$ ($o_{ij}$ = same-sector rep-support
+overlap, $p=0.05$, 132 sector-pairs/code) gives within-code Pearson
+$r=0.61$ (BB72) but $r=0.30$ with Spearman $0.07$ on BB144.
+Held-out transfer fails in both directions: $R^2=-16.6$
+(BB72$\to$BB144) and $R^2=-70.6$ (BB144$\to$BB72) --- the fit does not
+even transfer calibration, and rank prediction into BB144 is
+$\approx$zero. Per the predeclared gate the overlap predictor is
+\emph{dropped} to a weak/no-predictor claim; geometry does not
+explain bursts here.
 \end{finding}
 
 Two corroborations. First, applying OSD-0/OSD-list rescue
