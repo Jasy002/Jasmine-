@@ -1,0 +1,349 @@
+\chapter{Foundations: GF(2) Algebra, BB Codes, and the Decoder Pipeline}
+\label{chap:foundations}
+
+\section{Linear algebra over GF(2)}
+
+All code arithmetic is over the binary field $\F=\F_2=\{0,1\}$, where
+addition is XOR and $1+1=0$. For a binary matrix $H\in\F^{m\times n}$
+and error vector $e\in\F^{n}$, the \emph{syndrome} is $s=He$; its
+$i$-th component is the parity (XOR) of $\{j: H_{ij}=e_j=1\}$.
+$\ker H=\{e:He=0\}$ is the space of undetectable patterns;
+$\rowspan H$ is the span of the rows. We write $\rank H$ for matrix
+rank over $\F$.
+
+\begin{definition}[CSS code]
+\label{def:css}
+A CSS code on $n$ qubits is a pair of parity-check matrices
+$H_X\in\F^{m_X\times n}$, $H_Z\in\F^{m_Z\times n}$ satisfying the
+orthonormality (commutation) condition
+\begin{equation}
+H_X H_Z^{\mathsf T}=0 .
+\label{eq:orth}
+\end{equation}
+X-type checks are the rows of $H_X$ and Z-type checks the rows of
+$H_Z$. An X-sector error $e_X$ is detected by Z checks and a Z-sector
+error $e_Z$ by X checks:
+\begin{equation}
+s_Z = H_Z e_X,\qquad s_X = H_X e_Z .
+\label{eq:sector}
+\end{equation}
+A \emph{sector} is one of these two independent binary problems; the
+Python implementation (`Sector` class) always stores, for a sector,
+the detecting matrix $P$ and the opposite-sector matrix as
+``Other'', i.e.\ `secX = Sector(HZ, HX)` and `secZ = Sector(HX, HZ)` ---
+exactly the convention of \eqref{eq:sector}.
+\end{definition}
+
+\begin{theorem}[CSS orthogonality is commutation]
+\label{thm:orth}
+Condition \eqref{eq:orth} holds if and only if every X-check row
+commutes (in the binary symplectic sense) with every Z-check row.
+\end{theorem}
+
+\begin{proof}
+Identify an $n$-qubit Pauli (up to phase) by binary vectors
+$(x\mid z)\in\F^{2n}$ for its $X$-part and $Z$-part. Two Paulis
+commute iff their symplectic product
+$\langle (x\mid z),(x'\mid z')\rangle_s = x\cdot z' + z\cdot x'$
+vanishes in $\F$. An X-check row $r$ of $H_X$ is $(r\mid 0)$ and a
+Z-check row $t$ of $H_Z$ is $(0\mid t)$, so their product is
+$r\cdot t$. Hence all X/Z check pairs commute iff $r\cdot t=0$ for
+all rows $r,t$, i.e.\ iff every entry of $H_XH_Z^{\mathsf T}=0$.
+\end{proof}
+
+\begin{theorem}[Syndrome linearity and sector decomposition]
+\label{thm:syndrome}
+(i) The syndrome map $e\mapsto He$ is $\F$-linear, so the syndrome of
+a sum of errors is the sum of syndromes. (ii) For a CSS code the full
+syndrome map $(e_X,e_Z)\mapsto(H_Ze_X,\,H_Xe_Z)$ is the direct sum of
+the two sector maps; in particular a decoder may treat the sectors
+independently given separate priors.
+\end{theorem}
+
+\begin{proof}
+(i) Matrix multiplication distributes over addition and scalar
+multiplication in any ring, hence over $\F$.
+(ii) By Definition~\ref{def:css} the output components $H_Ze_X$
+depend only on $e_X$ and $H_Xe_Z$ only on $e_Z$, and the map is
+block-diagonal in $(e_X,e_Z)$, which is the direct-sum claim.
+Independence of the \emph{decoding problems} follows when the prior
+also factorises over sectors, as it does for per-sector bit-flip
+noise in Chapter~\ref{chap:bursts}.
+\end{proof}
+
+\section{Bivariate bicycle codes}
+
+Let $x,y$ be commuting cyclic shifts on a $l\times m$ torus
+($x^l=y^m=1$). For $A(x,y),B(x,y)\in\F[x,y]/(x^l-1,y^m-1)$ define
+circulant matrices $A,B$ as the Kronecker sums of cyclic-shift
+matrices of their monomials; concretely the implementation uses
+$A=x^3+y+y^2$ and $B=y^3+x+x^2$ (monomials $(3,0),(0,1),(0,2)$ and
+$(0,3),(1,0),(2,0)$) and
+\begin{equation}
+H_X=[\,A\ \ B\,],\qquad H_Z=[\,B^{\mathsf T}\ \ A^{\mathsf T}\,]
+\in \F^{lm\times 2lm}.
+\label{eq:bb}
+\end{equation}
+BB72 is $(l,m)=(6,6)$ ($n=72$); BB144 is $(l,m)=(12,6)$ ($n=144$).
+
+\begin{theorem}[BB codes are CSS codes]
+\label{thm:bborth}
+For $A,B$ as above, $H_XH_Z^{\mathsf T}=0$ over $\F$.
+\end{theorem}
+
+\begin{proof}
+Block multiplication of \eqref{eq:bb} gives
+$H_XH_Z^{\mathsf T}=[A\ B]\begin{bmatrix}B\\ A\end{bmatrix}=AB+BA$.
+Cyclic-shift matrices in $x$ and in $y$ commute with each other
+(they act on different tensor factors of the Kronecker product, and
+powers of a single shift commute), so every polynomial in $x,y$ ---
+in particular $A$ and $B$ --- commutes with every other:
+$AB=BA$. Characteristic two therefore gives
+$AB+BA=2AB=0$ in $\F$, as claimed.
+\end{proof}
+
+\begin{proposition}[BB parameters, exact finite verification]
+\label{prop:bbranks}
+For BB72: $\rank H_X=\rank H_Z=30$. For BB144: $\rank H_X=\rank
+H_Z=66$. All rows of $H_X,H_Z$ have weight $6$, and the Tanner graphs
+contain no 4-cycles.
+\end{proposition}
+
+\begin{proof}
+This is a finite computation over $\F$, verifiable by hand-checkable
+Gaussian elimination (reduced row echelon form over $\F_2$) on the
+explicit $60\times72$ / $132\times144$ matrices:
+oscillation-free exact integer arithmetic (no floating point is
+involved) yields pivot counts $30/30$ and $66/66$, row weights read
+off directly, and $\sum_{i<j}\binom{(H^{\mathsf T}H)_{ij}}{2}=0$
+counts shared neighbours, i.e.\ no pair of variable nodes shares two
+checks, i.e.\ no 4-cycles. The accompanying program
+\texttt{code/bb\_check.py} performs exactly this computation and
+prints these values; Appendix~\ref{app:repro} records how to rerun it.
+\end{proof}
+
+\begin{theorem}[Dimension of a CSS code]
+\label{thm:dim}
+Let $H_X,H_Z$ satisfy \eqref{eq:orth} on $n$ qubits. The number of
+logical qubits is $k=n-\rank H_X-\rank H_Z$.
+\end{theorem}
+
+\begin{proof}
+Work in the X-sector. Logical X-operators are
+$\ker H_Z / \rowspan H_X$: patterns undetectable by Z-checks, modulo
+the X-stabilisers that act trivially on the codespace. The inclusion
+$\rowspan H_X\subseteq\ker H_Z$ holds because a row $r$ of $H_X$
+satisfies $H_Zr^{\mathsf T}=(rH_Z^{\mathsf T})^{\mathsf T}=0$ by
+\eqref{eq:orth}. By rank--nullity $\dim\ker H_Z=n-\rank H_Z$, and
+$\dim\rowspan H_X=\rank H_X$, so the quotient has dimension
+$n-\rank H_Z-\rank H_X$. The Z-sector quotient
+$\ker H_X/\rowspan H_Z$ has the same dimension by symmetry, and the
+two quotients are canonically paired (Theorem~\ref{thm:dual}), giving
+$k$ logical qubits with $X$- and $Z$-logical bases labelled by the
+same index set.
+\end{proof}
+
+\begin{corollary}
+BB72 and BB144 each encode $k=12$ logical qubits.
+\end{corollary}
+
+\begin{proof}
+BB72: $72-30-30=12$. BB144: $144-66-66=12$, using
+Proposition~\ref{prop:bbranks} in Theorem~\ref{thm:dim}.
+\end{proof}
+
+\section{Logical representatives and duals}
+
+\begin{definition}[Representatives and duals]
+\label{def:reps}
+Fix a sector with detecting matrix $P$ and opposite matrix $Q$.
+\emph{Logical representatives} are vectors
+$r_1,\dots,r_k\in\ker P$ whose classes form a basis of
+$\ker P/\rowspan Q$. \emph{Dual vectors} $d_1,\dots,d_k$ satisfy
+\begin{equation}
+d_j\cdot r_i=\delta_{ji}\quad\text{over }\F ,
+\label{eq:dual}
+\end{equation}
+so $c_j=d_j\cdot e$ reads the $j$-th logical bit (logical class) of
+any error $e$ in the sector: \eqref{eq:dual} is equation (E10) of the
+study checklist, $\mathrm{logical}_j(\hat e)=\bigoplus_{i\in\supp d_j}\hat e_i$.
+\end{definition}
+
+\begin{lemma}[Greedy representatives exist]
+\label{lem:reps}
+The following algorithm produces representatives: take a basis of
+$\ker P$; discard vectors lying in $\rowspan Q$ (tested by echelon
+reduction over $\F$); greedily keep a vector iff it is independent of
+$\rowspan Q$ and of those already kept.
+\end{lemma}
+
+\begin{proof}
+Let $\pi:\ker P\to\ker P/\rowspan Q$ be the quotient map. The
+algorithm keeps a subset $S$ of ker-basis vectors whose images
+$\pi(r)$ are linearly independent in the quotient (independence of
+$r$ from $\rowspan Q$ and previous keeps is exactly independence of
+$\pi(r)$ from previous images, by definition of the quotient), and
+maximal with this property: every discarded ker-basis vector has its
+image in the span of $\pi(S)$ (either it lies in $\rowspan Q$, so
+$\pi=0$, or echelon reduction expresses it through kept vectors).
+Hence $\pi(S)$ is a basis of the quotient.
+\end{proof}
+
+\begin{theorem}[Dual pairing is nonsingular]
+\label{thm:dual}
+Let $r^X_1,\dots,r^X_k$ and $r^Z_1,\dots,r^Z_k$ be representatives for
+the X- and Z-sectors of a CSS code. The pairing matrix
+$M_{ij}=r^X_i\cdot r^Z_j$ over $\F$ is invertible; consequently dual
+vectors satisfying \eqref{eq:dual} exist and are unique modulo the
+opposite sector's stabiliser row space.
+\end{theorem}
+
+\begin{proof}
+Suppose $v\in\F^k$ with $v^{\mathsf T}M=0$, and put
+$u=\sum_i v_i r^X_i\in\ker H_Z$. For every $j$,
+$u\cdot r^Z_j=\sum_i v_iM_{ij}=0$. Every vector of $\ker H_X$ is a
+combination of $\rowspan H_Z$ rows and the $r^Z_j$ (a basis adapted
+to the quotient, Lemma~\ref{lem:reps}); $u$ is orthogonal to each
+$r^Z_j$ by assumption and to each row $t$ of $H_Z$ because
+$t\cdot u=(H_Zu)_{\text{row}}=0$ as $u\in\ker H_Z$. Hence $u$ is
+orthogonal to all of $\ker H_X$. The orthogonal complement (dot
+product) of $\ker H_X$ in $\F^n$ is $\rowspan H_X$ (standard:
+$(\ker A)^\perp=\mathrm{im}\,A^{\mathsf T}$), so
+$u\in\rowspan H_X$. But the $r^X_i$ are independent modulo
+$\rowspan H_X$ (Lemma~\ref{lem:reps}), so $v=0$. Thus $M^{\mathsf T}$
+is injective, hence invertible. Setting $D=M^{-1}$ (suitable
+transpose) applied to the opposite representatives gives vectors
+satisfying \eqref{eq:dual}; uniqueness modulo $\rowspan$ of the
+opposite sector follows since adding a stabiliser row changes
+$d_j\cdot e$ by $0$ for $e$ in the relevant kernel.
+\end{proof}
+
+\begin{remark}
+For BB72/BB144 the matrix $M$ is inverted by exact GF(2) Gauss--Jordan
+in the implementation and \eqref{eq:dual} is asserted
+($D\,R^{\mathsf T}=I$) at run time; Theorem~\ref{thm:dual} explains
+why this can never fail for a CSS code, independently of the instance.
+\end{remark}
+
+\section{Decoder pipeline}
+\label{sec:decoder}
+
+\begin{definition}[Noise, prior, posterior]
+\label{def:posterior}
+Per-sector bit-flip noise flips each physical bit independently with
+probability $p$. The prior of an error is
+$P(e)=\prod_i p^{e_i}(1-p)^{1-e_i}$, and since the syndrome is a
+deterministic function of the error, the posterior is
+\begin{equation}
+P(e\mid s)\propto P(e)\cdot[\![He=s]\!],
+\qquad
+P(c\mid s)=\sum_{e:\,He=s,\ \mathrm{logical}(e)=c} P(e),
+\label{eq:post}
+\end{equation}
+the coset (logical-class) posterior obtained by summing over all
+physical errors in the class --- degeneracy made quantitative.
+\end{definition}
+
+\begin{definition}[Normalised Min-Sum BP + GE fill]
+\label{def:bp}
+Syndrome BP passes log-likelihood messages on the Tanner graph of
+$P$ with channel LLR $L_0=\log\frac{1-p}{p}$, variable-to-check
+messages $L_{i\to a}=L_i+\sum_{a'\ne a}L_{a'\to i}$, and normalised
+Min-Sum check messages
+$L_{a\to i}=\alpha\cdot\mathrm{parity\_sign}\cdot
+(\prod_{i'\ne i}\mathrm{sgn}\,L_{i'\to a})\cdot
+\min_{i'\ne i}|L_{i'\to a}|$ with normalisation $\alpha$ and
+30 iterations (the sum-product tanh rule is the exact form this
+approximates). The hard decision $\hat e_i=[\![L_i<0]\!]$ is then
+projected to a syndrome-consistent candidate by GE fill
+(Theorem~\ref{thm:gefill}), giving Rule~A's candidate.
+\end{definition}
+
+\begin{theorem}[GE fill is syndrome-consistent]
+\label{thm:gefill}
+Let $R=EP$ be the reduced row echelon form of $P$ over $\F$, with $E$
+invertible (the accumulated elementary operations). Given a syndrome
+$s$ in the image of $P$, any assignment $X_0$ to the free variables,
+and pivot variables defined by
+$X_{\mathrm{piv}}=(Es)_{\mathrm{top}}+R_{\mathrm{free}}X_{0,\mathrm{free}}$,
+the completed vector $X$ satisfies $PX=s$.
+\end{theorem}
+
+\begin{proof}
+In RREF each pivot column is a unit vector in its own row, so
+choosing pivot entries as stated makes every (nonzero) row equation
+of $RX=Es$ hold by construction: row $t$ reads
+$X_{\mathrm{piv},t}+\sum_{f}R_{tf}X_f=(Es)_t$. The remaining rows of
+$R$ are zero, and the corresponding components of $Es$ vanish because
+$s=Pe$ for some $e$ (image assumption) gives
+$(EPe)_{\mathrm{bottom}}=0$. Hence $RX=Es$ in full. Since
+$R=EP$ and $E$ is invertible, $EPX=RX=Es$, and
+left-multiplication by $E^{-1}$ gives $PX=s$.
+\end{proof}
+
+\begin{definition}[Syndrome checker]
+\label{def:checker}
+The \emph{checker} is the predicate $\mathrm{verify}(H,e,s)\iff He=s$.
+Theorem~\ref{thm:gefill} says GE-fill outputs always pass it; the
+implementation asserts it on every shot
+(\texttt{assert (estA @ P.T) \% 2 == syn}).
+\end{definition}
+
+\section{The Hamming(7,4,3) code}
+
+Let $H\in\F^{3\times7}$ have as columns the seven non-zero 3-bit
+vectors, in the order
+$001,010,011,100,101,110,111$ (rows as written in
+\texttt{JasmineQEC.Hamming}):
+\begin{equation*}
+H=\begin{pmatrix}
+0&0&0&1&1&1&1\\ 0&1&1&0&0&1&1\\ 1&0&1&0&1&0&1
+\end{pmatrix}.
+\end{equation*}
+Let $G\in\F^{4\times7}$ be a generator matrix whose rows are a basis
+of $\ker H$ (computed exactly as in Lemma~\ref{lem:reps}'s nullspace
+step, used with $Q=0$).
+
+\begin{theorem}[Hamming parity--generator orthogonality]
+\label{thm:hammingGH}
+$HG^{\mathsf T}=0$.
+\end{theorem}
+
+\begin{proof}
+The $(i,j)$ entry of $HG^{\mathsf T}$ is the $\F$-dot product of row
+$i$ of $H$ with row $j$ of $G$. Each row of $G$ lies in $\ker H$ by
+construction (nullspace basis), so every such dot product --- which
+is exactly the $i$-th syndrome bit of that generator row --- is $0$.
+(Entrywise: each of the 12 overlaps has even cardinality; the
+verification is finite and hand-checkable from the displayed $H$ and
+the computed $G$.) Hence $HG^{\mathsf T}=0$.
+\end{proof}
+
+\begin{theorem}[Hamming single-error correction]
+\label{thm:hammingcorrect}
+Every codeword $c\in\rowspan G$ (16 words) combined with any error
+$e$ of weight $\le1$ (8 patterns) is decoded back to $c$ by
+$\mathrm{decode}(r)=r+\hat e(\mathrm{syndrome}(r))$, where
+$\hat e(s)$ is the unit vector at the position whose $H$-column
+equals $s$ (and $0$ for $s=0$).
+\end{theorem}
+
+\begin{proof}
+By Theorem~\ref{thm:syndrome}(i),
+$\mathrm{syndrome}(c+e)=Hc+He$. $Hc=0$ because
+$c$ is a combination of rows of $G$ and $HG^{\mathsf T}=0$
+(Theorem~\ref{thm:hammingGH}). If $\wt e=0$ then $s=0$ and
+$\hat e=0$. If $e$ is the unit vector at position $j$, then
+$s=He$ is column $j$ of $H$. The seven columns are precisely the
+seven non-zero vectors of $\F^3$, hence pairwise distinct and
+non-zero; so $\hat e(s)=e$ and $\mathrm{decode}(c+e)=c+e+e=c$ over
+$\F$. The 128 cases ($16\times8$) exhaust the statement.
+\end{proof}
+
+\begin{remark}
+Theorems~\ref{thm:hammingGH} and~\ref{thm:hammingcorrect} are the
+conventional proofs of the statements formalised in Lean as T2/T3
+(Chapter~\ref{chap:lean}); the Lean proofs discharge the same finite
+checks by kernel computation (\texttt{decide}), which is the
+mechanised form of ``check all cases'' used above.
+\end{remark}

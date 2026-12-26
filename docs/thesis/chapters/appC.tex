@@ -1,0 +1,41 @@
+\chapter{Lean Theorem Index}
+\label{app:leanindex}
+
+\begin{table}[ht]
+\centering
+\caption{Complete index of \texttt{JasmineQEC} declarations with
+proofs, mapped to thesis results. Definitions (no proof obligation)
+are listed for completeness.}
+\label{tab:leanindex}
+\resizebox{\textwidth}{!}{\begin{tabular}{lll}
+\toprule
+Module / declaration & Kind & Thesis counterpart\\
+\midrule
+\texttt{GF2.parity, rowDot, mulVec, transpose,} & defs & \S\ref{chap:foundations}\\
+\quad\texttt{mulMat, zeroMat, weight, xorVec} & &\\
+\texttt{Hamming.Hmat, Gmat, syndrome,} & defs & \S\ref{chap:foundations}\\
+\quad\texttt{errorForSyndrome, decode} & &\\
+\texttt{Hamming.HG\_transpose\_zero} & thm (decide) & Thm.~\ref{thm:hammingGH}\\
+\texttt{Hamming.hamming\_single\_error\_correct} & thm (decide) & Thm.~\ref{thm:hammingcorrect}\\
+\texttt{Checker.verifyCandidate} & def & Def. (checker)\\
+\texttt{Checker.verifyCandidate\_sound} & thm & Thm.~\ref{thm:checker}(i)\\
+\texttt{Checker.verifyCandidate\_complete} & thm & Thm.~\ref{thm:checker}(ii)\\
+\texttt{Checker.filtered\_output\_consistent} & thm & Cor.\ after Thm.~\ref{thm:checker}\\
+\texttt{CSSCode.BitAssignment} & abbrev & \S\ref{chap:lean} (inlined)\\
+\texttt{CSSCode.CSSCode} (structure, \texttt{orth}) & def & Def.~\ref{def:css}, \eqref{eq:orth}\\
+\texttt{CSSCode.CSSCode.syndromeX/Z} & defs & \eqref{eq:sector}\\
+\texttt{CSSCode.hammingParity} & def & \S\ref{chap:foundations}\\
+\texttt{CSSCode.steane} (\texttt{orth} by decide) & def & Prop.~\ref{prop:steane}\\
+\bottomrule
+\end{tabular}}
+\end{table}
+
+No other theorems are claimed. In particular there is no Lean
+statement of: BB parameters, ranks, $k$ for any CSS instance beyond
+the field values of \texttt{steane}, distances, existence of
+representatives/duals (Theorem~\ref{thm:dual} is conventional-only
+here), BP/OSD correctness beyond syndrome consistency of outputs,
+or any probabilistic statement. Axiom dependencies are listed in
+Chapter~\ref{chap:lean}; all are within
+$\{$propext, Classical.choice, Quot.sound$\}$, and
+\texttt{sorryAx} does not occur.

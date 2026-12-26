@@ -30,7 +30,7 @@
 - `code/` — all experiment scripts (NumPy/SciPy only; seeds fixed)
 - `lean/` — Lean 4 formal layer (`JasmineQEC`): GF(2) kernel, Hamming(7,4,3), proof-carrying syndrome checker, CSS/Steane over `ZMod 2` (see `lean/README.md` for scope)
 - `results/` — JSON results + figures (lift heatmaps, burst vs null, calibration, rule comparisons)
-- `docs/` — research proposal (md + pdf), simple & comprehensive blogs, study checklist (definitions/equations), consistency analysis vs the upstream Lean library
+- `docs/` — research proposal (md + pdf), simple & comprehensive blogs, study checklist (definitions/equations), consistency analysis vs the upstream Lean library, and `thesis/` (M.Tech dissertation manuscript: LaTeX source + compiled PDF, Vidyasagar University format)
 - `NEXT_PLAN.md` — prioritised next steps
 - `CITATION.cff`, `LICENSE` (Apache-2.0) — citation metadata for paper referral
 

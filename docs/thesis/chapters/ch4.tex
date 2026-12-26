@@ -1,0 +1,148 @@
+\chapter{Decision Rules A/B/C: Optimality and Empirical Comparison (RQ2)}
+\label{chap:rules}
+
+\section{Losses and rules}
+
+A decoder outputs a logical class $\hat c\in\F^k$ (equivalently a
+coset). Two losses matter. The \emph{block (0--1) loss}
+$L_{\mathrm{blk}}(\hat c,c)=[\![\hat c\ne c]\!]$ protects ``all
+logical correct''. The \emph{Hamming loss}
+$L_{\mathrm{Ham}}(\hat c,c)=\sum_j[\![\hat c_j\ne c_j]\!]$ protects
+``as many logical correct as possible'' (expected wrong, Ew). A
+third, physical loss $[\![\hat e\ne e]\!]$ on representatives is what
+classical decoders implicitly optimise, although degenerate
+representatives are acceptable --- a mismatch of objectives.
+
+\begin{definition}[Rules A, B, C]
+\label{def:rules}
+Given syndrome $s$ and posterior \eqref{eq:post}:
+\begin{itemize}
+\item \textbf{Rule A (physical candidate).} $\hat e_A$ =
+GE-filled BP hard decision; $\hat c_A=\mathrm{logical}(\hat e_A)$.
+This is the standard BP+GE/OSD output read off in logical coordinates.
+\item \textbf{Rule B (per-logical marginal).}
+$\hat c_{B,j}=1\iff P(c_j=1\mid s)>\tfrac12$, assembled coordinatewise.
+In the implementation the marginals are approximated from BP totals
+via the dual supports (Definition~\ref{def:reps}):
+$q_i=\sigma(L_i)$, $P(c_j{=}1\mid s)\approx
+\tfrac12\big(1-\prod_{i\in\supp d_j}(1-2q_i)\big)$.
+\item \textbf{Rule C (joint logical-class MAP).}
+$\hat c_C=\arg\max_c P(c\mid s)$, computed by summing candidate
+posteriors over a list (sampled candidates or OSD list) grouped by
+logical class; the marginal-of-list variant (C$_{\mathrm{marg}}$)
+applies Rule~B to the list-aggregated marginals.
+\end{itemize}
+\end{definition}
+
+\section{Conventional optimality theorems}
+
+\begin{theorem}[Rule B is Bayes-optimal for Hamming loss]
+\label{thm:ruleB}
+For any posterior $P(c\mid s)$, the decision minimising expected
+Hamming loss $\E[L_{\mathrm{Ham}}(\hat c,c)\mid s]$ is Rule~B
+(with arbitrary tie-breaking at $P(c_j=1\mid s)=\tfrac12$).
+\end{theorem}
+
+\begin{proof}
+Condition on $s$. Linearity of expectation over coordinates gives
+$\E[L_{\mathrm{Ham}}(\hat c,c)\mid s]
+=\sum_j\E[[\![\hat c_j\ne c_j]\!]\mid s]
+=\sum_j\big(\hat c_j(1-q_j)+(1-\hat c_j)q_j\big)$,
+where $q_j=P(c_j=1\mid s)$. The terms decouple over $j$, so each is
+minimised separately: term $j$ equals $q_j$ if $\hat c_j=0$ and
+$1-q_j$ if $\hat c_j=1$; the minimum is attained at $\hat c_j=1$ iff
+$q_j>\tfrac12$ (either choice if equal). This is Rule~B, and the
+assembled vector need not coincide with the joint mode.
+\end{proof}
+
+\begin{theorem}[Rule C is Bayes-optimal for block loss]
+\label{thm:ruleC}
+For any posterior $P(c\mid s)$, the decision minimising expected
+block loss $\E[L_{\mathrm{blk}}(\hat c,c)\mid s]$ is Rule~C,
+$\hat c=\arg\max_cP(c\mid s)$.
+\end{theorem}
+
+\begin{proof}
+$\E[L_{\mathrm{blk}}(\hat c,c)\mid s]
+=\Prob(c\ne\hat c\mid s)=1-P(\hat c\mid s)$, minimised by maximising
+$P(\hat c\mid s)$ over $\hat c$. \qedhere
+\end{proof}
+
+\begin{proposition}[Rule A need not equal Rule C: degeneracy]
+\label{prop:ruleAvsC}
+There exist syndrome/posterior instances where the physical-MAP
+candidate's logical class differs from the joint MAP class.
+\end{proposition}
+
+\begin{proof}
+Consider one logical ($k=1$), iid prior rate $p$, and a syndrome
+whose consistent errors split into class $0$ containing a single
+weight-1 error $e_a$, and class $1$ containing three weight-2 errors.
+Posterior masses are proportional to prior weights:
+$P(0\mid s)\propto p(1-p)^{n-1}$ (one error) and
+$P(1\mid s)\propto 3p^2(1-p)^{n-2}$ (three errors). Their ratio is
+$3p/(1-p)$, which exceeds $1$ for $p=0.3$ ($1.29$): the joint MAP
+class is $1$. But every individual error in class $1$ has smaller
+posterior than $e_a$ (weight 2 versus weight 1, $p<\tfrac12$), so
+physical MAP selects $e_a$, class $0$. Hence Rule A $\ne$ Rule C in
+general; summing over degeneracy (Rule C) can overturn the single
+best representative.
+\end{proof}
+
+\begin{remark}
+Theorems~\ref{thm:ruleB}--\ref{thm:ruleC} are exact decision theory
+for the \emph{exact} posterior \eqref{eq:post}. In practice Rules B
+and C are computed from BP/OSD-list approximations, so empirical
+comparisons below measure approximation quality as much as decision
+theory --- which is precisely why matched candidate budgets matter.
+\end{remark}
+
+\section{Empirical comparison}
+
+\begin{table}[ht]
+\centering
+\caption{Rule C subset study (1{,}800 shots, $p=0.05$). Block = block
+failure; Ew = expected wrong.}
+\label{tab:ruleC}
+\begin{tabular}{lllll}
+\toprule
+Code & Rule & Block & Ew & vs A\\
+\midrule
+BB72  & A        & 0.191 & 1.029 & ---\\
+      & B        & 0.191 & 1.154 & worse Ew\\
+      & C$_{\mathrm{joint}}$ & 0.182 & 1.010 & small gain\\
+      & C$_{\mathrm{marg}}$  & 0.182 & 1.017 & small gain\\
+BB144 & A        & 0.109 & 0.553 & ---\\
+      & B        & 0.106 & 0.552 & $\approx$ tie\\
+      & C$_{\mathrm{joint}}$ & 0.094 & 0.464 & gain\\
+      & C$_{\mathrm{marg}}$  & 0.094 & 0.461 & gain\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{finding}[Decision-rule comparison]
+(i) In the good regime ($p\le0.05$) Rule~B does \emph{not} beat
+Rule~A on expected wrong, despite Theorem~\ref{thm:ruleB}: the BP
+factorised marginal approximation, not the decision rule, is the
+binding constraint (Table~\ref{tab:main}: Ew B $\ge$ Ew A at every
+point except where they tie). (ii) Sampled/list Rule~C gives a small
+consistent block/Ew gain on BB144 at $p=0.05$ (0.109$\to$0.094,
+Table~\ref{tab:ruleC}), as Proposition~\ref{prop:ruleAvsC} leads one
+to expect from degeneracy. (iii) At larger scale with OSD-list
+aggregation (Rule C v2), the gain remains a trend but is
+underpowered: McNemar discordant pairs $b=5,c=1$ at $p=0.05$
+($p=0.219$) and $b=5,c=0$ at $p=0.07$ ($p=0.0625$); $p=0.03$ is
+count-starved ($p=1.0$). No claim of significant Rule-C superiority
+is made at current trial counts; the correctly scoped claim is
+``consistent direction, matched-budget, awaiting 10$\times$ trials''
+(Chapter~\ref{chap:conclusion}).
+\end{finding}
+
+\section{Answer to RQ2}
+
+Use the rule matching the loss: exact Rule~C for block success,
+exact Rule~B for expected-wrong. With BP-approximated posteriors at
+$p\le0.05$, Rule~A is as good as Rule~B and Rule~C's degeneracy gain
+is real but small and not yet statistically established. Reporting
+only block failure (Rule~A's native metric) hides exactly the Ew
+differences that distinguish B from A.

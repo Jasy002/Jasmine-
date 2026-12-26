@@ -1,0 +1,70 @@
+\chapter{Reproducibility}
+\label{app:repro}
+
+\section{Python experiments}
+
+All scripts live in \texttt{code/} (NumPy/SciPy/Matplotlib only),
+seeds fixed (\texttt{20261224} main; \texttt{777} holdout). From the
+repository root:
+
+\begin{verbatim}
+pip install numpy scipy matplotlib
+python3 code/bb_check.py                    # n,k,ranks,orth,weights
+python3 code/bb_joint_research.py           # main study (~3 min)
+python3 code/decomposition_basis_holdout.py
+python3 code/burst_fix_experiment.py
+python3 code/alpha_test.py                  # alpha sweep (stdout)
+python3 code/osd_subset.py
+python3 code/selective_routing.py
+python3 code/canonical_selective_ruleC.py
+python3 code/space_time_phenomenological.py
+\end{verbatim}
+
+Outputs are written to the top-level \texttt{results/} directory
+(JSON + figures). Verification performed for this thesis: every
+script was rerun end-to-end and its JSON compared leaf-by-leaf
+against the committed \texttt{results/*.json}; all scientific values
+matched \emph{exactly}, with differences confined to timing fields
+(\texttt{seconds}, \texttt{ms\_per\_call}) and figure rendering.
+\texttt{alpha\_test.py} writes no JSON; its stdout values are quoted
+in Chapter~\ref{chap:bursts}. One portability fix is recorded: the
+main script originally wrote to \texttt{code/results\_joint/}; it now
+writes to \texttt{results/} as the README states (other scripts
+inherit the path), and the decomposition rerun after the fix was
+verified exact.
+
+\section{Lean formalisation}
+
+From \texttt{lean/} (versions pinned in \texttt{lean-toolchain} and
+\texttt{lakefile.toml}; \texttt{lake-manifest.json} committed):
+
+\begin{verbatim}
+lake exe cache get
+lake build
+lake build --wfail
+lake env lean CheckAxioms.lean   # must print no sorryAx
+\end{verbatim}
+
+Local verification environment for this thesis: Lean 4.35.0
+(x86\_64 Windows), Mathlib cache for v4.35.0. Build note (Windows
+only): Mathlib's cache tool requires \texttt{curl} $\ge$7.84 as seen
+by native subprocesses; the inbox System32 curl (7.55) precedes
+\texttt{PATH} for native spawns, so Git for Windows' curl was seeded
+at the cache tool's \texttt{CURLBIN} path
+(\texttt{\textasciitilde/.cache/mathlib/curl-7.88.1}) for the local
+build. Linux CI is unaffected and uses the same three commands plus
+the axiom-audit step in \texttt{.github/workflows/qec-lean-ci.yml}
+(path-filtered to \texttt{lean/**}).
+
+\section{Provenance}
+
+Python studies: repository \texttt{sarfaraj8927/Jasmine-} (initial
+commit \texttt{8e4d8aa}). Lean layer: adapted from branch
+\texttt{qec-gf2-logical-decoding} of the fork
+\texttt{sarfaraj8927/formal-quantum-computation} (itself a fork of
+Google DeepMind's \texttt{formal-quantum-computation}), commits
+\texttt{e952029..9ffb43d} on top of upstream snapshot \texttt{489edc7};
+namespace renamed \texttt{QuantumComputation.QEC} $\to$
+\texttt{JasmineQEC}, \texttt{BitAssignment} inlined identically from
+upstream \texttt{QuantumComputation.Maths.Basis}. Licence Apache-2.0
+throughout (\texttt{LICENSE}, \texttt{CITATION.cff}).

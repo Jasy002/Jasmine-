@@ -1,0 +1,125 @@
+\chapter{Introduction}
+\label{chap:intro}
+
+\section{Motivation}
+
+Quantum error correction protects quantum information by encoding it
+redundantly across many physical qubits. Among the most promising
+modern code families are quantum low-density parity-check (qLDPC)
+codes, and in particular the \emph{bivariate bicycle} (BB) codes of
+Bravyi \emph{et al.}~\cite{bravyi2024}: CSS codes whose checks have
+weight six, whose Tanner graphs have thickness two, and which encode
+$k=12$ logical qubits into blocks of $n=72$ ([[72,12,6]], the ``gross''
+code) or $n=144$ ([[144,12,12]]) physical data qubits with high
+thresholds under circuit noise.
+
+A decoder observes a syndrome --- the parities reported by the checks
+--- and must produce a correction. Almost all decoder evaluations,
+including the threshold studies in the literature, compress the
+outcome of a shot into a single bit: \emph{block failed} or
+\emph{block succeeded}. Yet a block carries twelve logical qubits,
+and when decoding fails it may fail on one logical, on several, or on
+many at once. Whether those joint failures are accidental coincidences
+of independent per-logical events, or structured bursts with a common
+cause, matters for how such blocks should be used: for resource
+estimation, for routing additional decoding effort, for deciding how
+much to trust soft posterior output, and for choosing the very
+decision rule that turns a posterior into a correction. Those joint
+questions, rather than a single threshold number, are the subject of
+this dissertation.
+
+\section{Problem statement and research questions}
+
+We study joint logical decisions in BB blocks under phenomenological
+(per-sector bit-flip) noise, with an own reproducible implementation
+of normalised Min-Sum belief propagation (BP) followed by
+Gaussian-elimination (GE) fill, and reliability-ordered OSD-0 as a
+stronger fallback. Four research questions are addressed:
+
+\begin{description}[style=nextline,leftmargin=*]
+\item[RQ1 (bursts).] Do the twelve logical failures of a BB block
+occur in bursts beyond what independence of per-logical failures
+predicts, and if so, what is the mechanism?
+\item[RQ2 (decision rules).] Which final decision rule --- the
+physical candidate (Rule A), the per-logical marginal decision
+(Rule B), or the joint logical-class MAP decision (Rule C) --- should
+be used, and under which loss function is each optimal?
+\item[RQ3 (calibration and routing).] Are per-logical posteriors
+calibrated well enough to predict failure and to route extra
+decoding effort per shot or per logical?
+\item[RQ4 (repeated rounds).] Do the phenomena persist when syndrome
+measurement itself is noisy, i.e. with repeated rounds of data and
+measurement errors in a space--time (phenomenological) model?
+\end{description}
+
+\section{Contributions}
+
+\begin{enumerate}[label=\textbf{C\arabic*.},leftmargin=*]
+\item A complete, seed-fixed experimental pipeline for joint-logical
+analysis of BB72/BB144: batched normalised Min-Sum BP
+($\alpha=0.875$; \S\ref{sec:decoder}), GE fill, OSD-0, logical
+quotient coordinates via dual pairings, and lift / mutual-information
+/ burst statistics over 3{,}000 trials per sector per operating point
+(Chapter~\ref{chap:foundations}, Chapter~\ref{chap:bursts}).
+\item A decomposition result for failure bursts: almost all excess
+double-failure events come from shots where BP fails to converge ---
+bursts are mainly common-cause decoder failures, not code geometry
+(Chapter~\ref{chap:bursts}).
+\item A decision-theoretic treatment of Rules A/B/C with conventional
+proofs of Bayes optimality under their respective losses
+(Theorems~\ref{thm:ruleB} and~\ref{thm:ruleC}), and a matched-budget
+empirical comparison showing where each rule wins or loses
+(Chapter~\ref{chap:rules}).
+\item Calibration and selective-escalation policies at shot and
+logical level, including the finding that shot-level escalation on
+BP non-convergence recovers full OSD performance at a fraction of
+the escalations (Chapter~\ref{chap:routing}).
+\item A repeated-rounds space--time phenomenological study
+(Chapter~\ref{chap:spacetime}), explicitly scoped as a proxy for ---
+not a substitute for --- circuit-level noise.
+\item A formally verified GF(2) layer in Lean~4
+(Chapter~\ref{chap:lean}): Hamming(7,4,3) correction proved by kernel
+computation, a proof-carrying syndrome checker proved sound and
+complete for all inputs, and CSS codes over $\mathrm{ZMod}\,2$ with
+the Steane instance --- each mapped to its conventional proof in this
+text, with axiom audit (no \texttt{sorryAx}).
+\end{enumerate}
+
+\section{Scope and honesty of claims}
+
+Three claim types are kept strictly separate throughout, and labelled
+as such. \textbf{Theorems} are mathematical statements with complete
+conventional proofs in the text (Chapters~\ref{chap:foundations},
+\ref{chap:rules} and \S\ref{sec:lean}). \textbf{Computational
+propositions} (e.g.\ the ranks of the BB parity-check matrices) are
+exact finite verifications: the algorithm is specified, the
+certificate is reproducible integer arithmetic, and the code is
+included. \textbf{Empirical findings} (burst sizes, rescue rates,
+calibration curves) are statistical statements about the stated
+simulation model at the stated operating points; they are not
+theorems, and the Lean formalisation does not claim them. In
+particular, code distances $6$ and $12$ in [[72,12,6]] /
+[[144,12,12]] are inherited from Bravyi \emph{et al.}~\cite{bravyi2024};
+this dissertation verifies $n$, $k$, orthogonality, check weight and
+girth properties, but does not compute distances.
+
+The noise model is phenomenological throughout the Python studies:
+independent bit flips per sector (and, in
+Chapter~\ref{chap:spacetime}, per round with measurement flips).
+Circuit-level detector error models (Stim DEMs) are identified as the
+critical next step (Chapter~\ref{chap:conclusion}) and no
+circuit-level claim is made from phenomenological data.
+
+\section{Organisation of the thesis}
+
+Chapter~\ref{chap:foundations} develops the GF(2)/CSS algebra,
+BB construction, logical quotients and duals, the syndrome checker,
+Hamming correction, and the decoder pipeline, with proofs.
+Chapter~\ref{chap:bursts} answers RQ1. Chapter~\ref{chap:rules}
+answers RQ2. Chapter~\ref{chap:routing} answers RQ3.
+Chapter~\ref{chap:spacetime} answers RQ4 within its phenomenological
+scope. Chapter~\ref{chap:lean} presents the Lean formalisation and
+its exact relationship to the conventional proofs.
+Chapter~\ref{chap:conclusion} concludes and lays out the prioritised
+future programme. Appendices collect notation, reproducibility
+details, and the Lean theorem index.

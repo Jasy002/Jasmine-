@@ -1,0 +1,83 @@
+\chapter{Conclusions and Future Work}
+\label{chap:conclusion}
+
+\section{Summary of answers}
+
+\begin{table}[ht]
+\centering
+\caption{RQ answers, claim types, and where they are established.}
+\label{tab:answers}
+\resizebox{\textwidth}{!}{\begin{tabular}{llll}
+\toprule
+RQ & Answer (short) & Type & Chapter\\
+\midrule
+RQ1 & Bursts yes; caused by BP non-convergence (96.9\% of doubles) & Empirical & 3\\
+RQ2 & Exact C for block loss, exact B for Hamming loss (proved); & Thm + Empirical & 4\\
+    & BP-approximated B $\le$ A in practice; C gain underpowered & &\\
+RQ3 & Calibrated on BB144 (ECE $\le$0.004, AUC $\ge$0.97); shot-level & Empirical & 5\\
+    & escalation recovers full OSD at 1.8--10\% escalation & &\\
+RQ4 & Bursts persist under repeated noisy rounds (proxy only) & Empirical (scoped) & 6\\
+--- & GF(2)/Hamming/checker/CSS algebra machine-verified & Lean theorems & 7\\
+\bottomrule
+\end{tabular}}
+\end{table}
+
+The single most consequential finding is the decomposition in
+Chapter~\ref{chap:bursts}: in the low-error regime, multi-logical
+failure bursts are manufactured by the decoder on a small minority
+of shots. Consequently (i) independent per-logical resource models
+are unsafe, (ii) the cheapest large win is fixing or replacing
+non-converged shots, and (iii) decision-rule refinements (RQ2) are
+second-order until posterior quality on hard shots improves.
+
+\section{Limitations}
+
+Phenomenological noise only (no circuit-level DEMs yet); own
+BP+GE/OSD implementations rather than reference \texttt{ldpc}
+decoders with matched latency accounting; logical basis is a greedy
+weight-reduced basis pending Bravyi's canonical basis (per-logical
+magnitudes are basis-scoped, cf.\ Proposition~\ref{prop:basisinv});
+Rule~C v2 is underpowered at current counts; the logical-level
+solver is not yet local; BB distances are literature-cited, not
+computed; the Lean layer covers Hamming/Steane/checker algebra only
+(Chapter~\ref{chap:lean}).
+
+\section{Future work (prioritised)}
+
+\begin{enumerate}[label=\textbf{F\arabic*.},leftmargin=*]
+\item \textbf{Circuit-level validation (publication gate).} Stim DEM
+pipelines for BB144 memory circuits: rerun decomposition, lift/burst,
+and A/B/C headlines; attribute bursts to hook hyperedges (fault
+mechanisms flipping $\ge2$ logical observables).
+\item \textbf{Rule C at scale.} OSD-list joint aggregation at
+10$\times$ trials, multi-$p$, paired McNemar per point and pooled,
+at matched candidate budget; candidate-count vs.\ accuracy curves.
+\item \textbf{Canonical basis closure.} Rerun headline per-logical
+statistics in Bravyi's published [[144,12,12]] basis; converged-only
+correlation tables with raw counts ($\ge30$ converged double events
+or an explicit bound); overlap-predictor holdout transfer
+BB72$\leftrightarrow$BB144.
+\item \textbf{Local selective solver.} Region-growing (LSD-style)
+subproblems seeded by uncertain logicals, targeting $\le$40\%
+subproblem size at $\ge$90\% of OSD gain --- or an honest negative
+result.
+\item \textbf{Lean extension.} BB instances as \texttt{CSSCode}s
+with algebraic orthogonality and rank/$k$ theorems; the Bool$\leftrightarrow
+\mathrm{ZMod}\,2$ bridge lemma; logical representatives/duals in
+Lean mirroring \S\ref{chap:foundations}; an exact small-k decoding
+specification (Hamming/Steane scale) in the upstream Specs format.
+\item \textbf{Reference decoders.} \texttt{ldpc} BP+OSD-0/1 and
+BP+LSD at matched budgets with latency/op-count tables (desktop;
+no Termux/aarch64 builds exist for Stim/\texttt{ldpc}).
+\item \textbf{Paper assembly.} Draft from these chapters; dated
+novelty re-searches before submission; workshop/short-paper target
+after item~2, journal target only after items~1 and~6.
+\end{enumerate}
+
+If Rule~C's gain evaporates at scale, the thesis stands as a
+decomposition plus negative-result decision-rule study (publishable
+evaluation science); if circuit DEMs show no burst persistence, RQ4
+is answered negatively with confidence intervals and the
+phenomenological claims are scoped accordingly. Either outcome is a
+result --- which is the point of asking joint questions with
+mechanisms, rather than reporting a single threshold.

@@ -1,0 +1,124 @@
+\chapter{Calibration and Selective Escalation (RQ3)}
+\label{chap:routing}
+
+\section{Calibration definitions}
+
+Rule~B outputs per-logical probabilities
+$q_j\approx P(c_j=1\mid s)$. Calibration asks whether stated
+probabilities match empirical frequencies.
+
+\begin{definition}[ECE, Brier, AUC]
+\label{def:cal}
+Partition shots by predicted probability into bins $B_b$;
+$\mathrm{ECE}=\sum_b\frac{|B_b|}{N}\,
+\big|\mathrm{acc}(B_b)-\mathrm{conf}(B_b)\big|$ where
+$\mathrm{acc}$ is empirical frequency of the predicted class and
+$\mathrm{conf}$ the mean predicted probability. The Brier score is
+$\E[(q-y)^2]$ per logical. AUC is
+$\Prob(q_{\mathrm{failed}}>q_{\mathrm{successful}})$ for a random
+failed/successful logical pair (Mann--Whitney form): $0.5$ is
+uninformative, $1$ is perfect failure ranking.
+\end{definition}
+
+\begin{finding}[Posteriors are honest and failure-predictive]
+On BB144 at $p=0.03$: ECE $=0.002$, AUC $=0.993$. At $p=0.05$:
+ECE $=0.004$, AUC $=0.966$; at $p=0.07$: ECE $=0.009$, AUC $=0.900$.
+Calibration degrades gracefully with $p$ and is worse on BB72
+($p=0.03$: ECE $0.011$, AUC $0.795$), reported as-is rather than
+selected away. In the regime where routing would be used ($p\le0.05$
+on BB144), a predicted $90\%$ is wrong $\approx$10\% of the time,
+and failure ranking is near-perfect: per-logical posteriors carry
+actionable information (RQ3, first half).
+\end{finding}
+
+\section{The checker theorem}
+
+\begin{theorem}[Syndrome checker: soundness and completeness]
+\label{thm:checker}
+Let $V(H,e,s)=[\![He=s]\!]$ be the boolean syndrome test (the
+function \texttt{verifyCandidate} in Lean). Then for all $H,e,s$:
+(i) \emph{soundness:} $V(H,e,s)=\mathrm{true}\Rightarrow He=s$;
+(ii) \emph{completeness:} $He=s\Rightarrow V(H,e,s)=\mathrm{true}$.
+\end{theorem}
+
+\begin{proof}
+Both directions are the definition of the test: acceptance is
+defined as truth of the syndrome equation over $\F$, so each
+implication is immediate after unfolding
+$\mathrm{verifyCandidate}$. (The content is not depth but
+universality: \emph{every} output of an arbitrary heuristic search
+that passes the filter satisfies the equation, regardless of how it
+was produced.)
+\end{proof}
+
+\begin{corollary}[Filtered pipelines are syndrome-consistent]
+Any decoder pipeline that emits only candidates passing
+$\mathrm{verifyCandidate}$ never emits a syndrome-inconsistent
+candidate. In particular GE fill (Theorem~\ref{thm:gefill}) and OSD-0
+outputs, which solve the syndrome system by construction, pass the
+checker on every shot --- as asserted in the implementation on every
+Rule~A shot.
+\begin{proof}
+Let a pipeline emit only candidates with $V(H,e,s)=\mathrm{true}$.
+By Theorem~\ref{thm:checker}(i) each emitted candidate satisfies
+$He=s$, i.e.\ is syndrome-consistent, irrespective of the heuristic
+that proposed it. GE fill satisfies $PX=s$ by
+Theorem~\ref{thm:gefill} (resp.\ OSD-0, which re-solves the same
+syndrome system on a reliable basis), so its outputs pass $V$ by
+Theorem~\ref{thm:checker}(ii).
+\end{proof}
+\end{corollary}
+
+\section{OSD-0 and selective escalation policies}
+
+OSD-0 orders variable nodes by reliability ($|$LLR$|$ descending),
+Gaussian-eliminates in that order to a most-reliable basis, and
+re-solves; it is strictly stronger than fixed-pivot GE fill
+(e.g.\ BB144 subset at $p=0.05$: block $0.119\to0.077$) at
+$\sim$2.7\,ms/call in the Python implementation. Four policies are
+compared: \textbf{P0} GE fill always; \textbf{P1} OSD-0 always;
+\textbf{P2} escalate to OSD-0 only on BP-unconverged shots
+(\S\ref{chap:bursts} definition); \textbf{P3} escalate only
+logicals whose posterior is uncertain, re-solving a localised subset
+problem.
+
+\begin{table}[ht]
+\centering
+\caption{Selective escalation on BB144 (block / Ew). P2 matches P1
+where it matters, at a small escalation rate.}
+\label{tab:selective}
+\begin{tabular}{llllll}
+\toprule
+$p$ & P0 (GE) & P1 (OSD all) & P2 (sel.\ shot) & esc.\ rate & P3 (sel.\ logical)\\
+\midrule
+0.03 & 0.0156 / 0.084 & 0.0106 / 0.059 & 0.0106 / 0.059 & 0.018 & 0.0163 / 0.063\\
+0.05 & 0.0975 / 0.494 & 0.0575 / 0.333 & 0.0575 / 0.333 & 0.101 & 0.0737 / 0.371\\
+0.07 & 0.3319 / 1.796 & 0.2506 / 1.387 & 0.2506 / 1.387 & 0.331 & 0.2669 / 1.426\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{finding}[Shot-level routing works; logical-level needs care]
+Table~\ref{tab:selective}: P2 recovers \emph{all} of P1's gain at
+$p=0.03$ and $p=0.05$ while escalating only $1.8\%$/$10.1\%$ of
+shots --- exactly the unconverged minority identified in
+Chapter~\ref{chap:bursts}, so RQ1's mechanism and RQ3's remedy are
+the same object. The first logical-level (support-union cluster)
+solver underperforms P1; a subset-solver variant matches P1 on Ew at
+$p=0.05$ (0.307 vs.\ 0.333) but its subproblems average
+$\sim$95/144 variables --- barely local, an honest negative result
+for locality that motivates region-growing solvers
+(Chapter~\ref{chap:conclusion}). Burst-fix experiments bound the
+remedy: OSD on unconverged shots rescues 50.7\% ($p=0.03$) /
+33.8\% ($p=0.05$) of GE failures, and the doubles share from
+unconverged-origin shots stays 92--100\% --- escalation reduces
+damage, it does not abolish bursts.
+\end{finding}
+
+\section{Answer to RQ3}
+
+Yes for BB144 at $p\le0.05$: posteriors are calibrated (ECE
+$\le0.004$) and rank failures well (AUC $\ge0.97$). Shot-level
+escalation triggered by BP non-convergence is the robust policy;
+per-logical escalation is promising only with a genuinely local
+solver, which the current subset method is not.

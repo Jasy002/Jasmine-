@@ -1,0 +1,25 @@
+\chapter{Notation and Glossary}
+\label{app:notation}
+
+\begin{description}[style=nextline,leftmargin=*]
+\item[$\F_2$] Binary field; addition is XOR.
+\item[$H_X,H_Z$] X- and Z-sector parity-check matrices of a CSS code.
+\item[$P,Q$] In a sector: detecting matrix $P$, opposite matrix $Q$
+($\mathrm{secX}$: $P=H_Z,Q=H_X$; $\mathrm{secZ}$: swapped).
+\item[$s$] Syndrome, $s=He$ ($e$ = true error).
+\item[$r_j,d_j$] Logical representatives and dual vectors,
+$d_j\cdot r_i=\delta_{ji}$; $c_j=d_j\cdot e$ is logical bit $j$.
+\item[$F_j,M$] Per-logical failure indicator; $M=\sum_jF_j$ wrong
+logicals in a shot. Block failure $=\Prob(M\ge1)$; Ew $=\E[M]$.
+\item[lift$_{ij}$] $\Prob(F_i{=}F_j{=}1)/(p_ip_j)$; $1$ iff independent.
+\item[Rule A/B/C] Physical-candidate / per-logical marginal /
+joint logical-class MAP decisions (Definition~\ref{def:rules}).
+\item[BP, GE fill, OSD-0] Belief propagation; Gaussian-elimination
+syndrome completion; reliability-ordered statistics decoding
+(order 0). DEM = detector error model (circuit-level, future work).
+\item[ECE / AUC] Expected calibration error; area under the
+ROC curve in Mann--Whitney form (Definition~\ref{def:cal}).
+\item[BB72 / BB144] Bivariate bicycle codes [[72,12,6]] / [[144,12,12]].
+\item[CSS] Calderbank--Shor--Steane (sector-separated) code.
+\item[qLDPC] Quantum low-density parity-check (code/decoder).
+\end{description}

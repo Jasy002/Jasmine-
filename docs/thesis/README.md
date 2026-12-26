@@ -1,0 +1,60 @@
+# Thesis manuscript
+
+LaTeX source of the dissertation *Joint Logical Decisions in Bivariate
+Bicycle Blocks* (Sarfaraj Khan), prepared for submission to
+Vidyasagar University.
+
+## Format reconciliation
+
+- **Vidyasagar University order/structure:** title page, supervisor
+  certificate, author declaration, acknowledgements, abstract,
+  contents/lists of figures and tables, numbered chapters,
+  appendices, bibliography. A4, 12pt, one-and-a-half spacing,
+  1.5in spine margin.
+- **MIT-standard elements adopted within that order:** abstract that
+  states problem/method/results/limits in one page, explicit research
+  questions and contribution list in Chapter 1, theorem/proof
+  discipline (every numbered Theorem, Lemma, Proposition and
+  Corollary carries a conventional mathematical proof in the text),
+  and a reproducibility appendix.
+
+## Placeholders to complete before submission
+
+These are marked in `main.tex` and must be replaced with the official
+wording/details from the department (do not submit with brackets):
+
+- Department / School name on the title page
+- Supervisor name, designation, and department (Certificate page)
+- Head of Department name/designation (Certificate page)
+- Supervisor name in Acknowledgements
+- Any university-prescribed certificate/declaration wording that
+  supersedes the generic text used here (obtain the current template
+  from the department / Controller of Examinations)
+
+## Build
+
+Requires a TeX installation (developed with MiKTeX `pdflatex`):
+
+```bash
+cd docs/thesis
+pdflatex -interaction=nonstopmode main.tex
+bibtex main
+pdflatex -interaction=nonstopmode main.tex
+pdflatex -interaction=nonstopmode main.tex
+# or, where Perl is available: latexmk -pdf main.tex
+```
+
+Output: `main.pdf` (44 pages, included in this repository).
+Front matter is roman-numbered; chapters arabic. Intermediate
+build files are git-ignored in this directory.
+
+## How Lean is treated
+
+Chapter 7 (`chapters/ch7.tex`) is the contract: every Lean theorem is
+first proved conventionally in Chapters 2–5, then mapped to its Lean
+statement (`JasmineQEC.*`), proof method (`decide` = finite exhaustive
+check, stated as such), and axiom audit result. Empirical findings
+(RQ1–RQ4 statistics) are explicitly *not* claimed as Lean theorems.
+No bibliographic entry or administrative detail has been invented:
+the Bravyi et al. reference was verified against the publisher/arXiv
+record (Nature 627, 778–782, 2024; arXiv:2308.07915).

@@ -1,0 +1,170 @@
+\chapter{Joint Failure Structure: Do Logical Failures Burst? (RQ1)}
+\label{chap:bursts}
+
+\section{Definitions}
+
+Fix a sector and operating point $p$. For shot $t$ and logical $j$ let
+$F_{tj}\in\{0,1\}$ indicate that decoded logical $j$ differs from the
+true logical class. Write $p_j=\Prob(F_j=1)$ (per-logical failure
+rate), $\mathbf{F}_t=(F_{t1},\dots,F_{t12})$, and
+$M_t=\sum_jF_{tj}$ for the number of wrong logicals in the shot.
+\textit{Block failure} is $\Prob(M\ge1)$; \textit{expected wrong} is
+$\E[M]$. For a pair $(i,j)$ define
+\begin{equation}
+\mathrm{lift}_{ij}=\frac{\Prob(F_i=1,F_j=1)}{p_ip_j},\qquad
+\mathrm{Cov}(F_i,F_j)=\E[F_iF_j]-p_ip_j,
+\label{eq:lift}
+\end{equation}
+and mutual information $I(F_i;F_j)$ in the usual way. A \emph{burst}
+is an excess of shots with $M\ge2$ over the independence prediction.
+
+\begin{proposition}[Independence null]
+\label{prop:null}
+If $F_1,\dots,F_k$ are independent with rates $p_j$, then
+$\mathrm{lift}_{ij}=1$ for all $i\ne j$, and the distribution of
+$M=\sum_jF_j$ is Poisson-binomial:
+$\Prob(M=m)$ is the coefficient of $z^m$ in
+$\prod_j\big((1-p_j)+p_jz\big)$.
+\end{proposition}
+
+\begin{proof}
+Independence gives $\Prob(F_i=1,F_j=1)=p_ip_j$ by definition of
+independence of the pair, hence lift $1$ by \eqref{eq:lift}. For the
+count, induction on $k$: $\Prob(M_k=m)=\Prob(M_{k-1}=m)(1-p_k)+
+\Prob(M_{k-1}=m-1)p_k$, which is exactly multiplication of the
+generating polynomial by $((1-p_k)+p_kz)$; the base case $k=1$ is
+immediate. The implementation evaluates this convolution directly
+(\texttt{poisson\_binomial\_pmf}).
+\end{proof}
+
+\begin{definition}[BP convergence]
+A shot is \emph{BP-converged} if the BP hard decision
+$\hat e^{\mathrm{hard}}$ is already syndrome-consistent,
+$P\hat e^{\mathrm{hard}}=s$, before GE fill; otherwise
+\emph{unconverged}. GE fill (Theorem~\ref{thm:gefill}) always
+produces a consistent candidate, converged or not.
+\end{definition}
+
+\section{Methodology}
+
+Experiments use the pipeline of Definition~\ref{def:bp} with
+$\alpha=0.875$, 30 BP iterations, per-sector bit-flip noise at
+$p\in\{0.03,0.05,0.07,0.09\}$, BB72 and BB144 from \eqref{eq:bb},
+3{,}000 trials per sector per point for the main study (fixed seed
+20261224), and 2{,}500 trials per sector for the decomposition study.
+Logical labels use the greedy weight-reduced representatives of
+Lemma~\ref{lem:reps}; basis sensitivity is tested explicitly in
+\S\ref{sec:basis}.
+
+\begin{table}[ht]
+\centering
+\caption{Main study (Rule A/B, 3{,}000 trials/sector/point). Block =
+block-failure probability; Ew = expected number of wrong logicals.}
+\label{tab:main}
+\begin{tabular}{lllllll}
+\toprule
+Code & $p$ & Block A & Block B & Ew A & Ew B & lift-max\\
+\midrule
+BB72  & 0.03 & 0.0455 & 0.0445 & 0.230 & 0.256 & 32.2\\
+      & 0.05 & 0.1840 & 0.1847 & 1.009 & 1.085 & 6.9\\
+BB144 & 0.03 & 0.0145 & 0.0153 & 0.069 & 0.079 & 110.3\\
+      & 0.05 & 0.0995 & 0.0987 & 0.489 & 0.516 & 13.1\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{Failures burst}
+
+\begin{finding}[Bursts exist at all operating points]
+For BB144 at $p=0.03$ the mean lift is $78.6$ and
+$\Prob(M\ge2)=1.28\%$ against $0.21\%$ under the independence null of
+Proposition~\ref{prop:null} --- a six-fold excess. A failed BB144
+sector at this point averages $\approx4.6$ wrong logicals, not one.
+Lift-max exceeds $110$ (Table~\ref{tab:main}). Bursts persist at
+$p=0.05$ and in both codes, shrinking in relative terms as $p$ grows
+because per-logical rates themselves become large.
+\end{finding}
+
+\section{Decomposition: bursts are decoder failures}
+
+\begin{table}[ht]
+\centering
+\caption{Converged/unconverged decomposition (2{,}500 trials/sector).
+Share = fraction of shots with $M\ge2$ that are BP-unconverged.}
+\label{tab:decomp}
+\begin{tabular}{llll}
+\toprule
+Code / $p$ & frac.\ unconverged & Block A & Share of doubles from unconverged\\
+\midrule
+BB144, 0.03 & 0.019 & 0.0142 & 0.969\\
+BB144, 0.05 & 0.104 & 0.0984 & 0.952\\
+BB72,  0.03 & 0.027 & 0.0466 & 0.560\\
+BB72,  0.05 & 0.090 & 0.1776 & 0.485\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{finding}[Common-cause decomposition]
+96.9\% of BB144 double-failure events at $p=0.03$ come from the 1.9\%
+of shots where BP does not converge (Table~\ref{tab:decomp}); at
+$p=0.05$ the share is 95.2\%. Failed unconverged shots average
+$\approx4.6$--$5.1$ wrong logicals. We conclude that bursts in this
+regime are predominantly \emph{common-cause decoder failures}: when
+BP fails to converge, the GE-filled candidate is far from the true
+error in many coordinates at once, flipping several logicals
+simultaneously. Code-geometry predictors are weak by comparison:
+the correlation between lift and logical-support overlap is only
+$r\approx0.2$ on BB144.
+\end{finding}
+
+Two corroborations. First, applying OSD-0/OSD-list rescue
+\emph{only} to unconverged shots rescues 50.7\% ($p=0.03$) and 33.8\%
+($p=0.05$) of GE-failed unconverged shots, yet the share of doubles
+originating from unconverged-origin shots remains 92--100\%:
+improving hard shots halves their damage but does not remove the
+burst mechanism (Chapter~\ref{chap:routing}). Second, the
+normalisation $\alpha$ is not a cosmetic knob: at $p=0.03$ on BB144,
+unnormalised BP ($\alpha=1$) fails to converge on 22.5\% of shots
+(block failure 0.225 after GE fill) versus 0.7\% at $\alpha=0.875$ ---
+a $\sim$32$\times$ difference that would have been misread as a code
+property. All headline numbers in this thesis use $\alpha=0.875$.
+
+\section{Basis sensitivity and seed holdout}
+\label{sec:basis}
+
+Per-logical labels depend on the choice of representatives
+(Definition~\ref{def:reps}); block-level quantities must not.
+
+\begin{proposition}[Block failure is basis-invariant]
+\label{prop:basisinv}
+Let $M\in\mathrm{GL}(12,\F)$ mix logical labels,
+$\mathbf{F}\mapsto M\mathbf{F}$. Then block failure
+$\Prob(\mathbf{F}\ne0)$ is unchanged.
+\end{proposition}
+
+\begin{proof}
+$M$ invertible implies $M\mathbf{F}=0\iff\mathbf{F}=0$, so the event
+$\{\mathbf{F}\ne0\}$ defining block failure is identical before and
+after mixing.
+\end{proof}
+
+\begin{finding}[Burst existence is basis-robust; magnitudes are not]
+Under random $\mathrm{GL}(12,\F)$ label mixing, BB144 at $p=0.03$
+changes from mean lift $78.6$, $\Prob(M\ge2)=1.28\%$ to $71.4$,
+$1.40\%$: the burst conclusion survives, while per-logical rates and
+expected-wrong (which count coordinates) move as they must under
+mixing. A held-out seed (777) reproduces BB144 at $p=0.05$:
+block A $0.104$ versus $0.0995$ on the main seed. Per-logical claims
+in this thesis are therefore scoped to the greedy reduced basis used;
+block failure, burst existence and share-of-doubles are reported as
+basis-robust headlines, per Proposition~\ref{prop:basisinv}.
+\end{finding}
+
+\section{Answer to RQ1}
+
+Yes --- failures burst, strongly, at every operating point studied.
+The mechanism is identified: non-convergence of BP on a small
+minority of shots manufactures multi-logical failures. Any resource
+model that multiplies per-logical rates as if independent will
+underestimate multi-logical failure probabilities by up to an
+order of magnitude in the low-$p$ regime.

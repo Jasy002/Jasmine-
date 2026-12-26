@@ -1,0 +1,86 @@
+\chapter{Repeated Rounds: Space--Time Phenomenology (RQ4)}
+\label{chap:spacetime}
+
+\section{Model}
+
+RQ4 asks whether the joint phenomena survive when measurements are
+faulty. Circuit-level detector error models (Stim DEMs) are the
+faithful model and are deferred (Chapter~\ref{chap:conclusion}); here
+a space--time \emph{phenomenological} proxy is used, and labelled as
+such wherever its numbers appear.
+
+\begin{definition}[Space--time phenomenological model]
+\label{def:spacetime}
+Fix a sector parity matrix $P\in\F^{m\times n}$ and $R$ rounds. In
+round $r$ a fresh data error (rate $p_d$ per bit) is added to the
+accumulated error, and the syndrome measurement outcome is flipped
+with probability $p_m$ per check. Detectors are
+$d_0=\mathrm{meas}_0$, $d_r=\mathrm{meas}_r\oplus\mathrm{meas}_{r-1}$
+($r\ge1$). The space--time parity matrix $S_t$ ($Rm\times(Rn+Rm)$)
+has block-diagonal $P$ (one block per round) in the data-fault
+columns and, for a measurement fault at $(r,a)$, ones in detector
+rows $(r,a)$ and $(r{+}1,a)$ (only $(r,a)$ in the last round):
+a persistent data fault appears in every subsequent measurement, so
+only its onset detector flips. Decoding is normalised Min-Sum BP
+($\alpha=0.875$) + GE fill on $S_t$; logical failure is judged on the
+accumulated (XOR-over-rounds) data error.
+\end{definition}
+
+\begin{proposition}[Detector construction is consistent]
+\label{prop:detectors}
+Under Definition~\ref{def:spacetime}, the detector syndrome of the
+fault pattern equals $S_t$ times the fault vector.
+\end{proposition}
+
+\begin{proof}
+A data fault first occurring in round $r$ at position $k$ is present
+in measurements $r,r+1,\dots$, hence appears in $d_r$ (onset) and
+cancels in $d_{r+1},d_{r+2},\dots$ (present in both consecutive
+measurements); its detector pattern is column $k$ of the $r$-th
+block of $P$, as in $S_t$. A measurement fault at round $r$, check
+$a$ flips $\mathrm{meas}_r$ at $a$ only, hence flips $d_r$ and
+$d_{r+1}$ (except at the last round, where only $d_r$ exists) ---
+the stated column. Linearity (Theorem~\ref{thm:syndrome}) extends
+the claim to all fault combinations.
+\end{proof}
+
+\section{Findings}
+
+\begin{table}[ht]
+\centering
+\caption{Space--time phenomenological results ($p_d=p_m$). Block =
+accumulated-error block failure at the final round.}
+\label{tab:spacetime}
+\begin{tabular}{lllll}
+\toprule
+Code & $p_d=p_m$ & BP converged & Block & Ew\\
+\midrule
+BB72 ($R=6$)  & 0.01 & 0.954 & 0.0437 & 0.241\\
+              & 0.02 & 0.821 & 0.1956 & 1.047\\
+BB144 ($R=4$) & 0.01 & 0.917 & 0.0775 & 0.410\\
+              & 0.02 & 0.720 & 0.2683 & 1.471\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{finding}[Repeated rounds hurt; bursts persist]
+Table~\ref{tab:spacetime}: introducing measurement errors over
+$R=4$--$6$ rounds raises block failure sharply relative to the
+code-capacity (single-round) numbers at comparable rates
+(e.g.\ BB144: $0.0775$ at $p_d=p_m=0.01$ versus $0.0145$ at
+$p=0.03$ single-round --- different models, cited only to show the
+direction and scale of the measurement-error penalty), BP
+convergence falls to $0.72$--$0.92$, and lift remains substantially
+above 1 (mean lift $13.8$ for BB144 at $0.01$). The burst structure
+of Chapter~\ref{chap:bursts} is not an artefact of perfect
+measurements.
+\end{finding}
+
+\section{Answer to RQ4 (scoped)}
+
+Within the phenomenological proxy: yes, burst structure persists
+under repeated noisy rounds, and performance degrades as expected.
+This is \emph{not} a circuit-level result: hook errors, correlated
+fault mechanisms and DEM hyperedges can change both rates and
+mechanisms, and are the subject of the Phase~C programme in
+Chapter~\ref{chap:conclusion}. No circuit-level claim is made here.

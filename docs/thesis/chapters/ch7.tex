@@ -1,0 +1,131 @@
+\chapter{Formal Verification in Lean 4: The JasmineQEC Layer}
+\label{chap:lean}
+
+\section{Design contract: how Lean is treated in this thesis}
+
+The Lean library \texttt{lean/} (module root \texttt{JasmineQEC},
+Lean/Mathlib v4.35.0) is a \emph{companion formalisation of the
+algebra}, not a formalisation of the experiments. Its contract is
+stated in its own source and adopted here verbatim in substance:
+
+\begin{quote}
+\itshape Any decoder heuristic (belief propagation, OSD, clustering)
+may be unverified; its output is accepted only if the verified
+checker confirms $He=s$. The heuristic search itself remains
+unverified.
+\end{quote}
+
+Concretely, this thesis assigns Lean three roles and no more.
+\textbf{(1) Specification:} CSS codes, syndromes and the checker are
+given machine-checked definitions identical in content to
+Chapter~\ref{chap:foundations}.
+\textbf{(2) Finite kernel proofs:} Hamming correction and Steane
+orthogonality are proved for all cases by kernel computation
+(\texttt{decide}), the mechanised form of the conventional ``check
+all cases'' proofs given in this text.
+\textbf{(3) Audit:} an axiom audit (\texttt{\#print axioms}) certifies
+that no proof depends on \texttt{sorryAx}. Empirical findings of
+Chapters~\ref{chap:bursts}--\ref{chap:spacetime} are \emph{not} Lean
+theorems and are never presented as such.
+
+\section{Steane orthogonality (conventional proof)}
+
+\begin{proposition}[Steane code is CSS]
+\label{prop:steane}
+Let $H$ be the Hamming parity matrix of \S\ref{chap:foundations}
+(rows written there). Then $HH^{\mathsf T}=0$ over $\F$; hence
+$H_X=H_Z=H$ defines a CSS code (the Steane $[[7,1,3]]$ code).
+\end{proposition}
+
+\begin{proof}
+$(HH^{\mathsf T})_{ij}$ is the $\F$-dot product of rows $i,j$ of $H$,
+i.e.\ the parity of $| \mathrm{supp}(\mathrm{row}_i)\cap
+\mathrm{supp}(\mathrm{row}_j)|$. Each row has weight $4$ (even), so
+diagonal entries vanish. Distinct rows are
+$\{4,5,6,7\},\{2,3,6,7\},\{1,3,5,7\}$ (1-indexed positions), with
+pairwise intersections $\{6,7\},\{5,7\},\{3,7\}$ of size $2$ (even),
+so off-diagonal entries vanish. Hence $HH^{\mathsf T}=0$.
+\end{proof}
+
+\begin{remark}
+Proposition~\ref{prop:steane} proves orthogonality only. That the
+instance encodes $k=1$ logical qubit at distance $d=3$ is its
+standard name from the literature; $k$ and $d$ are not theorems in
+the Lean file (see \S\ref{sec:leanlimits}), exactly as [[72,12,6]]
+distances are literature-cited in Chapter~\ref{chap:bursts}.
+\end{remark}
+
+\section{Correspondence: conventional proof $\leftrightarrow$ Lean}
+\label{sec:lean}
+
+\begin{table}[ht]
+\centering
+\caption{Every Lean headline result and its conventional counterpart
+proved in this thesis. ``decide'' = kernel-checked finite exhaustive
+verification, the same case analysis as the conventional proof.}
+\label{tab:leancorr}
+\resizebox{\textwidth}{!}{\begin{tabular}{lll}
+\toprule
+Thesis result & Lean statement & Lean proof / axioms\\
+\midrule
+Thm.~\ref{thm:checker} (soundness) & \texttt{Checker.verifyCandidate\_sound} & definition unfold; no axioms\\
+Thm.~\ref{thm:checker} (completeness) & \texttt{Checker.verifyCandidate\_complete} & \texttt{simp}; propext\\
+Cor.\ (filtered pipelines) & \texttt{Checker.filtered\_output\_consistent} & Thm above; no axioms\\
+Thm.~\ref{thm:hammingGH} & \texttt{Hamming.HG\_transpose\_zero} & \texttt{decide}; propext\\
+Thm.~\ref{thm:hammingcorrect} & \texttt{Hamming.hamming\_single\_error\_correct} & \texttt{decide} (128 cases); propext\\
+Prop.~\ref{prop:steane} & \texttt{steane.orth} (field of \texttt{steane}) & \texttt{decide}; standard 3 axioms\\
+\bottomrule
+\end{tabular}}
+\end{table}
+
+The library has four modules. \texttt{JasmineQEC.GF2} is a
+Mathlib-free Bool kernel ($\F_2$ parity, row dot products, matrix
+multiplication, transpose) on which the Hamming and checker proofs
+compute. \texttt{JasmineQEC.Hamming} and
+\texttt{JasmineQEC.Checker} import only it.
+\texttt{JasmineQEC.CSSCode} is the scalable Mathlib formulation:
+a \texttt{CSSCode} structure $\{n,m_X,m_Z,H_X,H_Z,\mathrm{orth}\}$
+over $\mathrm{ZMod}\,2$ with sector syndromes, following the
+conventions of the upstream Google DeepMind Lean library
+\cite{fengying2021,shirobokov2026} (binary assignments
+$\mathrm{Fin}\,n\to\mathrm{ZMod}\,2$, inlined identically).
+Provenance and the namespace adaptation from the upstream fork are
+recorded in \texttt{lean/README.md}; Appendix~\ref{app:leanindex}
+indexes every declaration.
+
+\section{Axiom audit}
+
+The audit file \texttt{lean/CheckAxioms.lean} prints, for each
+headline declaration, the axioms it depends on. Locally verified
+output (Lean v4.35.0):
+{\footnotesize\begin{verbatim}
+'JasmineQEC.Hamming.HG_transpose_zero' depends on axioms: [propext]
+'JasmineQEC.Hamming.hamming_single_error_correct' depends on axioms: [propext]
+'JasmineQEC.Checker.verifyCandidate_sound' does not depend on any axioms
+'JasmineQEC.Checker.verifyCandidate_complete' depends on axioms: [propext]
+'JasmineQEC.Checker.filtered_output_consistent' does not depend on any axioms
+'JasmineQEC.steane' depends on axioms: [propext, Classical.choice, Quot.sound]
+\end{verbatim}}
+No \texttt{sorryAx} (and no \texttt{native\_decide} axiom) appears;
+\texttt{grep} finds no \texttt{sorry}/\texttt{admit} in the library.
+CI builds with warnings as errors (\texttt{lake build --wfail}) and
+fails the audit step if \texttt{sorryAx} appears
+(Appendix~\ref{app:repro}).
+
+\section[Limits of the formalisation]{Limits of the formalisation}
+\label{sec:leanlimits}
+
+The following are \emph{not} formalised, and no claim in
+Chapters~\ref{chap:bursts}--\ref{chap:spacetime} depends on Lean:
+(i) BB72/BB144 instances (no circulant construction, no rank/$k$
+theorems in Lean); (ii) the logical quotient layer
+(representatives/duals of \S\ref{chap:foundations} exist only as
+Python constructions with conventional proofs here);
+(iii) code distances (Steane $d=3$ and BB $d=6,12$ alike);
+(iv) a bridge between the Bool-list kernel and $\mathrm{ZMod}\,2$
+matrices --- the two agree entrywise on Hamming/Steane but no general
+bridge lemma is proved (documented future work in the source);
+(v) decoders, noise models, posteriors, and all statistics.
+Kernel \texttt{decide} is also scale-limited by design: it certifies
+the Hamming/Steane instances, and is not the vehicle for BB144-scale
+verification, where the $\mathrm{ZMod}\,2$ formulation would be used.
