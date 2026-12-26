@@ -4,7 +4,8 @@
 \section{Model}
 
 RQ4 asks whether the joint phenomena survive when measurements are
-faulty. Circuit-level detector error models (Stim DEMs) are the
+faulty. Circuit-level detector error models (Stim DEMs
+\cite{gidney2021,higgott2022}) are the
 faithful model and are deferred (Chapter~\ref{chap:conclusion}); here
 a space--time \emph{phenomenological} proxy is used, and labelled as
 such wherever its numbers appear.
@@ -44,6 +45,27 @@ the stated column. Linearity (Theorem~\ref{thm:syndrome}) extends
 the claim to all fault combinations.
 \end{proof}
 
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[scale=0.9]
+  \foreach \y in {0,1.1,2.2} {\draw[gray] (0,\y) -- (7,\y);}
+  \foreach \x in {1.5,3.0,4.5,6.0} {\draw[gray] (\x,0) -- (\x,2.2);}
+  \foreach \y in {0,1.1,2.2} {\node[left] at (-0.15,\y) {$d_{\y}$};}
+  \fill (3.0,1.1) circle (3pt);
+  \fill (4.5,2.2) circle (3pt); \fill (4.5,1.1) circle (3pt);
+  \draw[thick] (3.0,1.1) -- (3.0,2.2);
+  \node[align=left] at (3.0,2.75) {data fault in round 1:\\one detector flips};
+  \node[align=left] at (5.6,0.45) {measurement fault:\\adjacent detector pair};
+  \node[align=left] at (5.6,-0.55) {space--time detectors};
+\end{tikzpicture}
+\caption{Space--time detector ladder (schematic, three rounds).
+Vertical lines are persistent data qubits across rounds; horizontal
+lines are measurement rounds. A data fault flips only its onset
+detector; a measurement fault flips the adjacent detector pair
+(Proposition~\ref{prop:detectors}).}
+\label{fig:ladder}
+\end{figure}
+
 \section{Findings}
 
 \begin{table}[ht]
@@ -62,6 +84,16 @@ BB144 ($R=4$) & 0.01 & 0.917 & 0.0775 & 0.410\\
 \bottomrule
 \end{tabular}
 \end{table}
+
+\begin{figure}[ht]
+\centering
+\includegraphics[width=0.82\textwidth]{figs/fig_spacetime.pdf}
+\caption{Space--time phenomenological results (Table~\ref{tab:spacetime}):
+accumulated block failure (lines) and BP convergence fraction ($\times$)
+versus $p_d=p_m$. Only two rates per code are studied; curves connect
+the measured points and carry no extrapolation claim.}
+\label{fig:spacetime}
+\end{figure}
 
 \begin{finding}[Repeated rounds hurt; bursts persist]
 Table~\ref{tab:spacetime}: introducing measurement errors over

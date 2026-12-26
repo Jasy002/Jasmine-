@@ -14,10 +14,11 @@ $\mathrm{ECE}=\sum_b\frac{|B_b|}{N}\,
 \big|\mathrm{acc}(B_b)-\mathrm{conf}(B_b)\big|$ where
 $\mathrm{acc}$ is empirical frequency of the predicted class and
 $\mathrm{conf}$ the mean predicted probability. The Brier score is
-$\E[(q-y)^2]$ per logical. AUC is
+$\E[(q-y)^2]$ per logical \cite{brier1950,gneiting2007}. AUC is
 $\Prob(q_{\mathrm{failed}}>q_{\mathrm{successful}})$ for a random
 failed/successful logical pair (Mann--Whitney form): $0.5$ is
-uninformative, $1$ is perfect failure ranking.
+uninformative, $1$ is perfect failure ranking
+\cite{hanleymcneil1982,delong1988}.
 \end{definition}
 
 \begin{finding}[Posteriors are honest and failure-predictive]
@@ -30,6 +31,17 @@ on BB144), a predicted $90\%$ is wrong $\approx$10\% of the time,
 and failure ranking is near-perfect: per-logical posteriors carry
 actionable information (RQ3, first half).
 \end{finding}
+
+\begin{figure}[ht]
+\centering
+\includegraphics[width=0.72\textwidth]{figs/fig_calibration.pdf}
+\caption{Reliability diagram for Rule~B per-logical posteriors on BB144
+(bins from \texttt{results\_joint.json}; marker size $\propto\sqrt{n}$).
+The dominant low-confidence bin sits on the diagonal; sparse
+high-confidence bins scatter as expected from their small counts.
+ECE $=0.002$ ($p=0.03$) and $0.004$ ($p=0.05$).}
+\label{fig:calibration}
+\end{figure}
 
 \section{The checker theorem}
 
@@ -73,7 +85,7 @@ Theorem~\ref{thm:checker}(ii).
 
 OSD-0 orders variable nodes by reliability ($|$LLR$|$ descending),
 Gaussian-eliminates in that order to a most-reliable basis, and
-re-solves; it is strictly stronger than fixed-pivot GE fill
+re-solves \cite{fossorierlin1995,pattison2021}; it is strictly stronger than fixed-pivot GE fill
 (e.g.\ BB144 subset at $p=0.05$: block $0.119\to0.077$) at
 $\sim$2.7\,ms/call in the Python implementation. Four policies are
 compared: \textbf{P0} GE fill always; \textbf{P1} OSD-0 always;

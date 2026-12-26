@@ -54,7 +54,9 @@ $p\in\{0.03,0.05,0.07,0.09\}$, BB72 and BB144 from \eqref{eq:bb},
 20261224), and 2{,}500 trials per sector for the decomposition study.
 Logical labels use the greedy weight-reduced representatives of
 Lemma~\ref{lem:reps}; basis sensitivity is tested explicitly in
-\S\ref{sec:basis}.
+\S\ref{sec:basis}. Uncertainty quantification uses Wilson intervals,
+bootstrap resampling, and Bonferroni/Holm multiple-comparison control
+where applicable \cite{wilson1927,efron1993,benjamini1995,holm1979}.
 
 \begin{table}[ht]
 \centering
@@ -85,6 +87,28 @@ $p=0.05$ and in both codes, shrinking in relative terms as $p$ grows
 because per-logical rates themselves become large.
 \end{finding}
 
+\begin{figure}[ht]
+\centering
+\includegraphics[width=0.92\textwidth]{figs/fig_burst_null.pdf}
+\caption{BB144 at $p=0.03$: observed distribution of the number of wrong
+logicals $M$ per shot (6000 sector-shots) versus the independence
+(Poisson-binomial) null of Proposition~\ref{prop:null} from the same
+per-logical rates. The null predicts $M=1$ typically and essentially
+never $M\ge3$; the observed tail ($M$ up to 9) is the burst phenomenon.}
+\label{fig:burstnull}
+\end{figure}
+
+\begin{figure}[ht]
+\centering
+\includegraphics[width=0.62\textwidth]{figs/fig_lift_heatmap.pdf}
+\caption{BB144 at $p=0.03$: $\log_{10}$ of the lift matrix
+\eqref{eq:lift} over logical pairs (diagonal masked). Values near 2
+correspond to lift $\approx100$: joint failures are two orders of
+magnitude more frequent than independence predicts, across most pairs
+rather than a few special ones.}
+\label{fig:lift}
+\end{figure}
+
 \section{Decomposition: bursts are decoder failures}
 
 \begin{table}[ht]
@@ -103,6 +127,17 @@ BB72,  0.05 & 0.090 & 0.1776 & 0.485\\
 \bottomrule
 \end{tabular}
 \end{table}
+
+\begin{figure}[ht]
+\centering
+\includegraphics[width=0.92\textwidth]{figs/fig_decomp.pdf}
+\caption{Share of double-failure events originating from BP-unconverged
+shots (bars labelled with raw converged double-event counts from the
+adaptive A2 runs of \S\ref{sec:basis} and the decomposition study).
+BB144 bursts are overwhelmingly unconverged-origin at all rates;
+BB72 retains a substantial converged component.}
+\label{fig:decomp}
+\end{figure}
 
 \begin{finding}[Common-cause decomposition]
 96.9\% of BB144 double-failure events at $p=0.03$ come from the 1.9\%
