@@ -45,13 +45,13 @@ Key methodology note: **normalised Min-Sum α=0.875 is essential** — unnormali
 
 ## Formal layer (Lean 4)
 
-`lean/` (library `JasmineQEC`, Lean/Mathlib v4.35.0 pinned) contains the verified GF(2) algebra beneath the Python decoders: Bool-list GF(2) kernel, Hamming(7,4,3) with kernel-checked single-error correction (T2/T3), a proof-carrying syndrome checker (`verifyCandidate`, sound + complete, T4) that any BP/OSD/clustering heuristic can be wrapped by, and CSS codes over `ZMod 2` with the Steane [[7,1,3]] instance (orthogonality proved) plus the BB72 instance itself (`JasmineQEC.BB`: algebraic orthogonality via convolution commutation, entrywise parity with the Python `build_bb` specification, row weights 6). Build and audit:
+`lean/` (library `JasmineQEC`, Lean/Mathlib v4.35.0 pinned) contains the verified GF(2) algebra beneath the Python decoders: Bool-list GF(2) kernel, Hamming(7,4,3) with kernel-checked single-error correction (T2/T3), a proof-carrying syndrome checker (`verifyCandidate`, sound + complete, T4) that any BP/OSD/clustering heuristic can be wrapped by, and CSS codes over `ZMod 2` with the Steane [[7,1,3]] instance (orthogonality proved) plus the BB72/BB144 instances themselves (`JasmineQEC.BB`: algebraic orthogonality via convolution commutation, entrywise parity with the Python `build_bb` specification for BB72, row weights 6) and the Bool↔`ZMod 2` `mulVec` bridge theorem (`JasmineQEC.Bridge`). Build and audit:
 
 ```bash
 cd lean && lake exe cache get && lake build && lake env lean CheckAxioms.lean
 ```
 
-Scope limits are stated in `lean/README.md`: BB144, ranks/`k`, the logical quotient layer, decoders, noise, and all statistical findings are **not** formalized there — the Lean results are algebraic/checker properties only, and code distances `[[72,12,6]]`/`[[144,12,12]]` are literature-cited (Bravyi et al.), not computed or proved in either codebase. Consistency with the upstream `google-deepmind/formal-quantum-computation` library is analysed in `docs/Consistency_vs_formal-quantum-computation.md`.
+Scope limits are stated in `lean/README.md`: ranks/`k`, the logical quotient layer, decoders, noise, and all statistical findings are **not** formalized there — the Lean results are algebraic/checker properties only, and code distances `[[72,12,6]]`/`[[144,12,12]]` are literature-cited (Bravyi et al.), not computed or proved in either codebase. Consistency with the upstream `google-deepmind/formal-quantum-computation` library is analysed in `docs/Consistency_vs_formal-quantum-computation.md`.
 
 ## Status & limitations
 Phenomenological noise only so far; own BP+GE/OSD-0 implementations (not yet `ldpc` reference decoders); logical basis is a greedy weight-reduced basis (Bravyi canonical basis pending). Circuit-level Stim DEMs are the next step — see `NEXT_PLAN.md`. The Python tables above are empirical (fixed seeds; rerun-exact against committed `results/`), not theorems — the Lean layer proves only the GF(2)/checker/CSS properties listed under `lean/`.

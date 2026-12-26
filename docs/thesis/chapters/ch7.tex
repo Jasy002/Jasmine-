@@ -75,13 +75,15 @@ Thm.~\ref{thm:hammingGH} & \texttt{Hamming.HG\_transpose\_zero} & \texttt{decide
 Thm.~\ref{thm:hammingcorrect} & \texttt{Hamming.hamming\_single\_error\_correct} & \texttt{decide} (128 cases); propext\\
 Prop.~\ref{prop:steane} & \texttt{steane.orth} (field of \texttt{steane}) & \texttt{decide}; standard 3 axioms\\
 Thm.~\ref{thm:bborth} (BB72) & \texttt{BB.bb72}, \texttt{BB.orth72} & algebraic convolution commutation; standard 3 axioms\\
+Thm.~\ref{thm:bborth} (BB144) & \texttt{BB.bb144}, \texttt{BB.orth144} & same algebraic proof; standard 3 axioms\\
+Bool$\leftrightarrow$\texttt{ZMod2} mulVec & \texttt{Bridge.mulVec\_bridge} (+CSS corollaries) & parity-as-sum entry lemma; standard 3 axioms\\
 Entrywise Python parity & \texttt{BB.hx72\_eq\_spec}, \texttt{hz72\_eq\_spec} & fin\_cases (2592 entries); standard 3 axioms\\
 Row weights $=6$ & \texttt{BB.hx72\_row\_weight} (+HZ) & fin\_cases per row; standard 3 axioms\\
 \bottomrule
 \end{tabular}}
 \end{table}
 
-The library has five modules. \texttt{JasmineQEC.GF2} is a
+The library has six modules. \texttt{JasmineQEC.GF2} is a
 Mathlib-free Bool kernel ($\F_2$ parity, row dot products, matrix
 multiplication, transpose) on which the Hamming and checker proofs
 compute. \texttt{JasmineQEC.Hamming} and
@@ -92,11 +94,16 @@ over $\mathrm{ZMod}\,2$ with sector syndromes, following the
 conventions of the upstream Google DeepMind Lean library
 \cite{fengying2021,shirobokov2026} (binary assignments
 $\mathrm{Fin}\,n\to\mathrm{ZMod}\,2$, inlined identically).
-\texttt{JasmineQEC.BB} adds the BB72 instance itself: convolution
-matrices on the torus group commute (proved for a general finite
-additive commutative group), giving \texttt{orth72} algebraically
---- no \texttt{decide} at $n=72$ --- and entrywise equality with the
-specification formula that Python \texttt{build\_bb} implements.
+\texttt{JasmineQEC.BB} adds the BB instances themselves (BB72 and
+BB144): convolution matrices on the torus group commute (proved for
+a general finite additive commutative group), giving \texttt{orth72}
+and \texttt{orth144} algebraically --- no \texttt{decide} at
+$n=72$/$144$ --- and, for BB72, entrywise equality with the
+specification formula that Python \texttt{build\_bb} implements
+(BB144's 10{,}368-entry spec theorem is omitted for compile time).
+\texttt{JasmineQEC.Bridge} proves the Bool kernel and the
+$\mathrm{ZMod}\,2$ formulation compute the same syndrome for all
+matrices and vectors (\texttt{mulVec\_bridge}).
 Provenance and the namespace adaptation from the upstream fork are
 recorded in \texttt{lean/README.md}; Appendix~\ref{app:leanindex}
 indexes every declaration.
@@ -115,6 +122,8 @@ output (Lean v4.35.0):
 'JasmineQEC.steane' depends on axioms: [propext, Classical.choice, Quot.sound]
 'JasmineQEC.BB.bb72' depends on axioms: [propext, Classical.choice, Quot.sound]
 'JasmineQEC.BB.hx72_eq_spec' depends on axioms: [propext, Classical.choice, Quot.sound]
+'JasmineQEC.Bridge.mulVec_bridge' depends on axioms: [propext, Classical.choice, Quot.sound]
+'JasmineQEC.BB.bb144' depends on axioms: [propext, Classical.choice, Quot.sound]
 \end{verbatim}}
 (The HZ-spec and row-weight declarations audit identically.)
 No \texttt{sorryAx} (and no \texttt{native\_decide} axiom) appears;
@@ -128,17 +137,19 @@ fails the audit step if \texttt{sorryAx} appears
 
 The following are \emph{not} formalised, and no claim in
 Chapters~\ref{chap:bursts}--\ref{chap:spacetime} depends on Lean:
-(i) the BB144 instance and rank/$k$ theorems (BB72 \emph{is}
-formalised: \texttt{BB.bb72} with algebraic orthogonality, entrywise
-Python-spec parity and row weights; $k=12$ and distances remain
-names, not Lean theorems, for BB72 as for Steane); (ii) the logical quotient layer
+(i) rank/$k$ theorems and distances (BB72 and BB144 \emph{are}
+formalised as instances: algebraic orthogonality and row weights for
+both, entrywise Python-spec parity for BB72; $k=12$ and distances
+remain names, not Lean theorems, as for Steane); (ii) the logical quotient layer
 (representatives/duals of \S\ref{chap:foundations} exist only as
 Python constructions with conventional proofs here);
 (iii) code distances (Steane $d=3$ and BB $d=6,12$ alike);
-(iv) a bridge between the Bool-list kernel and $\mathrm{ZMod}\,2$
-matrices --- the two agree entrywise on Hamming/Steane but no general
-bridge lemma is proved (documented future work in the source);
+(iv) matrix--matrix products are not separately bridged (they
+reduce to \texttt{mulVec} on basis vectors; \texttt{mulVec\_bridge}
+covers all matrices and vectors);
 (v) decoders, noise models, posteriors, and all statistics.
 Kernel \texttt{decide} is also scale-limited by design: it certifies
 the Hamming/Steane instances, and is not the vehicle for BB144-scale
-verification, where the $\mathrm{ZMod}\,2$ formulation would be used.
+verification, where the algebraic $\mathrm{ZMod}\,2$ proof above is
+used instead (with entrywise \texttt{fin\_cases} checks only where
+they remain feasible, BB72).

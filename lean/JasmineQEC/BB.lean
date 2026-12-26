@@ -226,4 +226,101 @@ def bb72 : JasmineQEC.CSSCode where
   HZ := HZ72
   orth := orth72
 
+/-- Cells of the BB144 torus (`ZMod 12 × ZMod 6`). -/
+abbrev Cell144 := ZMod 12 × ZMod 6
+
+/-- Polynomial `A = x³ + y + y²` on the BB144 torus. -/
+def fA144 : Cell144 → ZMod 2 := fun t =>
+  if t = (3, 0) ∨ t = (0, 1) ∨ t = (0, 2) then 1 else 0
+
+/-- Polynomial `B = y³ + x + x²` on the BB144 torus. -/
+def fB144 : Cell144 → ZMod 2 := fun t =>
+  if t = (0, 3) ∨ t = (1, 0) ∨ t = (2, 0) then 1 else 0
+
+/-- Circulant matrix of A on the BB144 torus. -/
+def A144 : Matrix Cell144 Cell144 (ZMod 2) := matf fA144
+
+/-- Circulant matrix of B on the BB144 torus. -/
+def B144 : Matrix Cell144 Cell144 (ZMod 2) := matf fB144
+
+/-- BB144 X-sector matrix `[A | B]` over torus-indexed columns. -/
+def HXG144 : Matrix Cell144 (Cell144 ⊕ Cell144) (ZMod 2) :=
+  Matrix.of fun i c => match c with | .inl k => A144 i k | .inr k => B144 i k
+
+/-- BB144 Z-sector matrix `[Bᵀ | Aᵀ]` over torus-indexed columns. -/
+def HZG144 : Matrix Cell144 (Cell144 ⊕ Cell144) (ZMod 2) :=
+  Matrix.of fun i c => match c with | .inl k => B144ᵀ i k | .inr k => A144ᵀ i k
+
+/-- Orthogonality of BB144 before transport (same proof as BB72). -/
+lemma orthG144 : HXG144 * HZG144ᵀ = 0 := by
+  ext i j
+  simp only [Matrix.mul_apply, Matrix.zero_apply]
+  rw [Fintype.sum_sum_type]
+  have h1 : (∑ k, HXG144 i (Sum.inl k) * HZG144ᵀ (Sum.inl k) j) = (A144 * B144) i j := by
+    rw [Matrix.mul_apply]
+    apply Finset.sum_congr rfl
+    intro k _
+    simp [HXG144, HZG144]
+  have h2 : (∑ k, HXG144 i (Sum.inr k) * HZG144ᵀ (Sum.inr k) j) = (B144 * A144) i j := by
+    rw [Matrix.mul_apply]
+    apply Finset.sum_congr rfl
+    intro k _
+    simp [HXG144, HZG144]
+  rw [h1, h2, show B144 * A144 = A144 * B144 from matf_comm fB144 fA144]
+  exact CharTwo.add_self_eq_zero _
+
+/-- Torus cells as `Fin 72` indices (row-major, 12×6). -/
+def e144 : Cell144 ≃ Fin 72 :=
+  (Equiv.prodCongr (ZMod.finEquiv 12).symm (ZMod.finEquiv 6).symm).trans
+    (finProdFinEquiv (m := 12) (n := 6))
+
+/-- Columns `(Cell144 ⊕ Cell144)` as `Fin 144` indices. -/
+def eCol144 : (Cell144 ⊕ Cell144) ≃ Fin 144 :=
+  (Equiv.sumCongr e144 e144).trans finSumFinEquiv
+
+/-- BB144 X-sector parity-check matrix `[A | B]`, 72×144 over `ZMod 2`. -/
+def HX144 : Matrix (Fin 72) (Fin 144) (ZMod 2) := HXG144.reindex e144 eCol144
+
+/-- BB144 Z-sector parity-check matrix `[Bᵀ | Aᵀ]`, 72×144 over `ZMod 2`. -/
+def HZ144 : Matrix (Fin 72) (Fin 144) (ZMod 2) := HZG144.reindex e144 eCol144
+
+/-- BB144 orthogonality after transport: `HX144 * HZ144ᵀ = 0`. -/
+lemma orth144 : HX144 * HZ144ᵀ = 0 := by
+  ext i j
+  have h := congr_fun (congr_fun orthG144 (e144.symm i)) (e144.symm j)
+  simp only [Matrix.zero_apply] at h ⊢
+  rw [Matrix.mul_apply] at h ⊢
+  rw [← h]
+  exact (Fintype.sum_equiv eCol144
+    (fun c => HXG144 (e144.symm i) c * HZG144ᵀ c (e144.symm j))
+    (fun k => HX144 i k * HZ144ᵀ k j)
+    (fun c => by simp [HX144, HZ144, Matrix.reindex_apply])).symm
+
+set_option maxHeartbeats 0 in
+-- fin_cases over 72 rows; each row filter/card computation by kernel rfl
+/-- Every row of `HX144` has weight 6. (The 10368-entry spec-parity
+theorem of BB72 is not repeated at this size; the transport
+construction is identical, see `lean/README.md` limits.) -/
+theorem hx144_row_weight : ∀ i, (Finset.univ.filter (fun k => HX144 i k ≠ 0)).card = 6 := by
+  intro i
+  fin_cases i <;> rfl
+
+set_option maxHeartbeats 0 in
+-- fin_cases over 72 rows; each row filter/card computation by kernel rfl
+/-- Every row of `HZ144` has weight 6. -/
+theorem hz144_row_weight : ∀ i, (Finset.univ.filter (fun k => HZ144 i k ≠ 0)).card = 6 := by
+  intro i
+  fin_cases i <;> rfl
+
+/-- The BB144 [[144,12,12]] code as a `CSSCode` (orthogonality proved;
+`k = 12` and distance 12 are the standard parameter names, not
+theorems of this file). -/
+def bb144 : JasmineQEC.CSSCode where
+  n := 144
+  mX := 72
+  mZ := 72
+  HX := HX144
+  HZ := HZ144
+  orth := orth144
+
 end JasmineQEC.BB

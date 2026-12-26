@@ -36,3 +36,6 @@ CI fails if `sorryAx` appears in the output.
 #print axioms JasmineQEC.BB.hx72_eq_spec
 #print axioms JasmineQEC.BB.hz72_eq_spec
 #print axioms JasmineQEC.BB.hx72_row_weight
+#print axioms JasmineQEC.Bridge.mulVec_bridge
+#print axioms JasmineQEC.BB.bb144
+#print axioms JasmineQEC.BB.hx144_row_weight

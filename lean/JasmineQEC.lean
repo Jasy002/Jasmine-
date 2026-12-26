@@ -16,6 +16,7 @@ limitations under the License.
 module
 
 public import JasmineQEC.BB
+public import JasmineQEC.Bridge
 public import JasmineQEC.CSSCode
 public import JasmineQEC.Checker
 public import JasmineQEC.GF2
