@@ -55,45 +55,47 @@ scale = load("results_rulec_scale.json")
 conv = load("results_converged_overlap.json")["A2_converged_counts"]
 spacetime = load("results_spacetime.json")
 
-# --- Burst distribution: BB144 p=0.03, observed vs independence null ---
+# --- RQ1 combined: burst distribution + unconverged-origin share ---
 pp = joint["codes"]["BB144"]["per_p"][0]
 obs = np.array(pp["burst_obs"])[:10]
 null = np.array(pp["burst_null_indep"])[:10]
 m = np.arange(10)
-fig, ax = plt.subplots(figsize=(6.2, 2.55))
+keys = ["BB144_p0.03", "BB144_p0.04", "BB144_p0.05", "BB72_p0.03", "BB72_p0.05"]
+shares = 100 * np.array([conv[k]["share_doubleplus_from_unconverged"] for k in keys])
+colors = [BLUE, BLUE, BLUE, LIGHT, LIGHT]
+
+
+fig, axes = plt.subplots(1, 2, figsize=(8.2, 2.45),
+                         gridspec_kw={"width_ratios": [1.15, 1.0]})
+
+ax = axes[0]
 w = 0.38
 ax.bar(m - w / 2, obs, width=w, color=BLUE, label="observed")
 ax.bar(m + w / 2, null, width=w, color=LIGHT, edgecolor=GRAY, linewidth=0.5,
        label="independence null")
 ax.set_yscale("log")
 ax.set_ylim(1e-5, 3)
-ax.set_xlabel("number of wrong logicals $M$ per shot")
+ax.set_xlabel("wrong logicals $M$ per shot")
 ax.set_ylabel("probability (log scale)")
 ax.set_xticks(m)
-ax.legend(loc="upper right", frameon=False)
-ax.set_title("BB144 · $p=0.03$ · 6,000 sector-shots")
-fig.savefig(os.path.join(OUT, "talk_burst.pdf"))
-plt.close(fig)
+ax.legend(loc="upper right", frameon=False, fontsize=9.8)
+ax.set_title("(a) BB144 · $p=0.03$", fontsize=12.5)
 
-# --- Decomposition: share of double-failure events from BP-unconverged shots ---
-xlabels = ["BB144\n$p=.03$\n32 conv.", "BB144\n$p=.04$\n35 conv.",
-           "BB144\n$p=.05$\n40 conv.", "BB72\n$p=.03$\n95 conv.",
-           "BB72\n$p=.05$\n440 conv."]
-keys = ["BB144_p0.03", "BB144_p0.04", "BB144_p0.05", "BB72_p0.03", "BB72_p0.05"]
-shares = 100 * np.array([conv[k]["share_doubleplus_from_unconverged"] for k in keys])
-dblc = [conv[k]["n_doubleplus_converged"] for k in keys]
-fig, ax = plt.subplots(figsize=(6.2, 2.65))
-colors = [BLUE, BLUE, BLUE, LIGHT, LIGHT]
-bars = ax.bar(xlabels, shares, color=colors, width=0.62,
+ax = axes[1]
+xlabels2 = ["144\n.03", "144\n.04", "144\n.05", "72\n.03", "72\n.05"]
+bars = ax.bar(xlabels2, shares, color=colors, width=0.64,
               edgecolor=[BLUE, BLUE, BLUE, GRAY, GRAY], linewidth=0.6)
 for b, s in zip(bars, shares):
     ax.text(b.get_x() + b.get_width() / 2, s + 2.5, f"{s:.1f}%",
-            ha="center", va="bottom", fontsize=11, color=BLUE, fontweight="bold")
-ax.set_ylim(0, 108)
-ax.tick_params(axis="x", labelsize=9.6)
-ax.set_ylabel("unconverged-origin share (%)")
-ax.set_title("Where double failures originate")
-fig.savefig(os.path.join(OUT, "talk_decomp.pdf"))
+            ha="center", va="bottom", fontsize=9.4, color=BLUE,
+            fontweight="bold")
+ax.set_ylim(0, 112)
+ax.tick_params(axis="x", labelsize=10.0)
+ax.set_ylabel("share (%)")
+ax.set_title("(b) Double-failure origin", fontsize=12.5)
+
+fig.tight_layout(w_pad=1.4)
+fig.savefig(os.path.join(OUT, "talk_rq1.pdf"))
 plt.close(fig)
 
 # --- Rule C at 10x scale: block failure and candidate-budget curve ---
@@ -125,8 +127,8 @@ fig.savefig(os.path.join(OUT, "talk_rulec.pdf"))
 plt.close(fig)
 
 # --- Calibration reliability diagram (BB144) ---
-fig, ax = plt.subplots(figsize=(4.7, 3.4))
-ax.plot([0, 1], [0, 1], "k--", lw=1.0, alpha=0.7, label="perfect calibration")
+fig, ax = plt.subplots(figsize=(4.0, 2.7))
+ax.plot([0, 1], [0, 1], "k--", lw=1.0, alpha=0.7, label="perfect")
 for idx, lab, col, mk in [(0, "$p=0.03$", BLUE, "o"),
                           (1, "$p=0.05$", GOLD, "s")]:
     bins = joint["codes"]["BB144"]["per_p"][idx]["calibration_bins_conf_acc_n"]
@@ -136,12 +138,13 @@ for idx, lab, col, mk in [(0, "$p=0.03$", BLUE, "o"),
     size = 22 + 28 * np.sqrt(n / n.max())
     ax.scatter(conf, acc, s=size * 2.2, alpha=0.75, color=col, marker=mk,
                edgecolor="white", linewidth=0.6, label=lab)
-ax.set_xlabel("mean predicted probability")
-ax.set_ylabel("empirical accuracy")
+ax.set_xlabel("mean predicted probability", fontsize=12.5)
+ax.set_ylabel("empirical accuracy", fontsize=12.5)
+ax.tick_params(labelsize=11.0)
 ax.set_xlim(-0.02, 1.02)
 ax.set_ylim(-0.02, 1.02)
-ax.legend(loc="upper left", frameon=False, fontsize=11.5)
-ax.set_title("BB144 reliability diagram")
+ax.legend(loc="upper left", frameon=False, fontsize=10.2)
+fig.tight_layout()
 fig.savefig(os.path.join(OUT, "talk_calibration.pdf"))
 plt.close(fig)
 

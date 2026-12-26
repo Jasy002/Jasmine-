@@ -39,14 +39,15 @@
 \setbeamercolor{enumerate item}{fg=vublue}
 \setbeamercolor{keycard}{fg=vudark,bg=vulight}
 \setbeamercolor{statbox}{fg=vudark,bg=vulight}
+\setbeamercolor{thankbox}{fg=white,bg=vublue}
 \setbeamercolor{block title}{fg=white,bg=vublue}
 \setbeamercolor{block body}{fg=vudark,bg=vulight}
 
-\setbeamerfont{frametitle}{size=\fontsize{14}{16.5}\selectfont,series=\bfseries}
-\setbeamerfont{framesubtitle}{size=\fontsize{8.8}{10.4}\selectfont,series=\mdseries}
+\setbeamerfont{frametitle}{size=\fontsize{13.2}{15.4}\selectfont,series=\bfseries}
+\setbeamerfont{framesubtitle}{size=\fontsize{8.7}{10.3}\selectfont,series=\mdseries}
 \setbeamerfont{footline}{size=\fontsize{7.1}{8.4}\selectfont}
-\setbeamerfont{keycard title}{size=\fontsize{9.9}{11.6}\selectfont,series=\bfseries}
-\setbeamerfont{keycard body}{size=\fontsize{8.7}{10.4}\selectfont}
+\setbeamerfont{keycard title}{size=\fontsize{9.6}{11.2}\selectfont,series=\bfseries}
+\setbeamerfont{keycard body}{size=\fontsize{8.6}{10.0}\selectfont}
 
 \setbeamertemplate{navigation symbols}{}
 \setbeamertemplate{itemize items}[circle]
@@ -88,18 +89,18 @@
 % ---- reusable elements ----
 \newenvironment{keycard}[1]{%
   \par\noindent
-  \begin{beamercolorbox}[wd=\linewidth,sep=3.5pt,leftskip=2pt,rightskip=2pt]{keycard}%
-    {\usebeamerfont{keycard title}\color{vublue}#1}\par\vspace{1.6pt}%
-    \usebeamerfont{keycard body}%
+  \begin{beamercolorbox}[wd=\linewidth,sep=3pt,leftskip=2pt,rightskip=2pt]{keycard}%
+    {\usebeamerfont{keycard title}\color{vublue}#1}\par\vspace{1.2pt}%
+    \usebeamerfont{keycard body}\raggedright%
 }{%
   \end{beamercolorbox}\par
 }
 
 \newcommand{\statbox}[2]{%
   \begin{beamercolorbox}[wd=\linewidth,sep=3pt,center]{statbox}
-    {\fontsize{13.2}{15.2}\selectfont\bfseries\color{vublue}#1}\\[0.4pt]
-    {\fontsize{7.7}{9.0}\selectfont\color{vugray}#2}
-  \end{beamercolorbox}%
+    {\fontsize{13.0}{15.0}\selectfont\bfseries\color{vublue}#1}\\[0.4pt]
+    {\fontsize{7.6}{8.9}\selectfont\color{vugray}#2}
+  \end{beamercolorbox}\par
 }
 
 \newcommand{\pill}[2]{%
@@ -124,6 +125,11 @@
     {\bfseries\color{vublue}#2}\par\vspace{-1pt}%
     {\small #3}
   \end{minipage}\par\vspace{1.5pt}%
+}
+
+\newcommand{\refitem}[2]{%
+  \noindent\hangindent=1.75em\hangafter=1
+  \makebox[1.75em][l]{\textcolor{vublue}{[#1]}}#2\par\vspace{1.2pt}%
 }
 
 \title[Joint Logical Decisions in BB Blocks]{Joint Logical Decisions in Bivariate Bicycle Blocks}
@@ -153,14 +159,14 @@
 \end{minipage}%
 \hfill
 \begin{minipage}[c]{0.33\textwidth}\raggedleft
-  {\color{vugold}\bfseries\fontsize{8.2}{10}\selectfont M.TECH DISSERTATION}\\[1pt]
+  {\color{vugold}\bfseries\fontsize{8.2}{10}\selectfont M.TECH DISSERTATION DEFENSE}\\[1pt]
   {\color{vugray}\fontsize{8.4}{10}\selectfont December 2026}
 \end{minipage}
 
 \vspace{0.68cm}
 \begin{center}
   {\color{vugold}\bfseries\fontsize{8.0}{9.6}\selectfont
-   FAILURE BURSTS \,\textperiodcentered\, DECISION RULES \,\textperiodcentered\, CALIBRATION \,\textperiodcentered\, LEAN 4}\\[6pt]
+   QUANTUM ERROR CORRECTION \,\textperiodcentered\, JOINT LOGICAL DECISIONS \,\textperiodcentered\, LEAN 4}\\[6pt]
   {\color{vublue}\bfseries\fontsize{24.5}{28.5}\selectfont
    Joint Logical Decisions in\\[1pt] Bivariate Bicycle Blocks}\\[7pt]
   {\color{vugray}\fontsize{11.4}{14.2}\selectfont
@@ -186,16 +192,16 @@
 \end{frame}
 
 % =====================================================================
-% 2. WHY JOINT LOGICAL DECISIONS?
+% 2. INTRODUCTION TO THE PROBLEM
 % =====================================================================
-\begin{frame}[t]{Why joint logical decisions?}
-\framesubtitle{One block carries 12 logical qubits; a single pass/fail bit hides how they fail together.}
+\begin{frame}[t]{I. Introduction to the Problem}
+\framesubtitle{A block encodes 12 logical qubits, but conventional evaluation reduces each shot to one pass/fail bit.}
 
 \begin{columns}[T,onlytextwidth]
 \column{0.355\textwidth}
   \begin{center}
-    {\color{vugray}\bfseries\fontsize{8.0}{9.6}\selectfont ONE BB BLOCK \,\textperiodcentered\, 12 LOGICALS}\par\vspace{4pt}
-    \begin{tikzpicture}[x=0.78cm,y=0.78cm]
+    {\color{vugray}\bfseries\fontsize{7.8}{9.4}\selectfont ONE BB BLOCK \,\textperiodcentered\, 12 LOGICAL QUBITS}\par\vspace{4pt}
+    \begin{tikzpicture}[x=0.74cm,y=0.68cm]
       \foreach \r/\c/\n/\st in {
         2/0/1/0,2/1/2/0,2/2/3/1,2/3/4/0,
         1/0/5/0,1/1/6/0,1/2/7/0,1/3/8/1,
@@ -208,29 +214,120 @@
                 inner sep=0pt,text=vublue,font=\scriptsize\bfseries] at (\c,\r) {\n};
         \fi
       }
-    \end{tikzpicture}\\[3pt]
-    {\fontsize{8.2}{10}\selectfont\color{vugray}Illustrative failed shot: $M=4$ wrong logicals}\\[5pt]
-    \begin{minipage}{0.93\linewidth}
+    \end{tikzpicture}\\[2pt]
+    {\fontsize{8.0}{9.8}\selectfont\color{vugray}Illustrative failed shot: $M=4$ wrong logicals}\\[3pt]
+    \begin{minipage}{0.94\linewidth}
       \centering
       {\small\color{vudark}$\text{block failure}=[M\ge1]$ \quad (1 bit)}\\[2pt]
-      {\small\color{vublue}Joint structure to recover:}\\[1pt]
+      {\small\color{vublue}Joint structure hidden by the bit:}\\[1pt]
       {\small $M,\ \{F_j\},\ \mathrm{lift}_{ij}=\dfrac{\Pr(F_i{=}F_j{=}1)}{p_ip_j}$}
     \end{minipage}
   \end{center}
 
 \column{0.605\textwidth}
+  \begin{keycard}{Operational setting}
+    BB72 $[[72,12,6]]$ and BB144 $[[144,12,12]]$ encode $k=12$ logical
+    qubits with weight-6 checks; leading qLDPC memory candidates [1].
+  \end{keycard}
+  \vspace{0.5pt}
+  \begin{keycard}{Evaluation blind spot}
+    A shot is recorded only as \emph{block pass/fail}. One bit cannot reveal
+    whether failures occur singly, jointly, or in bursts.
+  \end{keycard}
+  \vspace{0.5pt}
+  \begin{keycard}{Why joint structure matters}
+    Correlated failures alter reliability estimates, posterior trust,
+    decoder design, and where expensive decoding effort is spent.
+  \end{keycard}
+\end{columns}
+
+\begin{beamercolorbox}[wd=\linewidth,sep=2.5pt,leftskip=5pt,rightskip=5pt]{statbox}
+  {\fontsize{8.2}{9.8}\selectfont
+   {\bfseries\color{vugold}Research problem.} How do the 12 logical failures of a BB block co-occur,
+   why do they occur, and how should a decoder turn syndrome evidence into a joint logical decision?}
+\end{beamercolorbox}
+\end{frame}
+
+% =====================================================================
+% 3. LITERATURE REVIEW AND RESEARCH GAP
+% =====================================================================
+\begin{frame}[t]{II. Literature Review and Research Gap}
+\framesubtitle{Prior work establishes BB codes and practical decoders; joint logical-level evaluation and decision analysis remain open.}
+
+\begin{columns}[T,onlytextwidth]
+\column{0.318\textwidth}
+  \begin{keycard}{Quantum LDPC \& BB codes}
+    Bravyi \emph{et al.} [1]: BB72/BB144 with high thresholds and
+    low overhead. Panteleev--Kalachev [2]: asymptotically good qLDPC
+    constructions.\\[2pt]
+    {\color{vugray}\scriptsize Established: sparse qLDPC codes and BB
+    code parameters.}
+  \end{keycard}
+
+\column{0.318\textwidth}
+  \begin{keycard}{Practical qLDPC decoders}
+    BP with ordered-statistics decoding [3]; soft-information decoding
+    [4]; the \texttt{ldpc} toolkit [5]; localized statistics decoding [6];
+    Stim simulation [7].\\[2pt]
+    {\color{vugray}\scriptsize Established: BP/OSD/LSD scale to qLDPC
+    and exploit soft information.}
+  \end{keycard}
+
+\column{0.318\textwidth}
+  \begin{keycard}{Calibration \& verification}
+    Probabilistic calibration analysis [8]; Lean~4 [9] and Mathlib [10]
+    for machine-checked algebra.\\[2pt]
+    {\color{vugray}\scriptsize Established: posteriors require calibration;
+    proof assistants certify finite algebraic layers.}
+  \end{keycard}
+\end{columns}
+
+\vspace{1.5pt}
+\begin{beamercolorbox}[wd=\linewidth,sep=4pt,leftskip=5pt,rightskip=5pt]{statbox}
+  {\fontsize{8.2}{9.8}\selectfont\raggedright
+  {\bfseries\color{vugold}Research gap addressed in this dissertation}\par\vspace{1.2pt}
+  \textbf{G1 (RQ1):} block pass/fail hides joint failure structure.\par
+  \textbf{G2 (RQ2):} no loss-specific comparison of physical, marginal, and joint-MAP rules.\par
+  \textbf{G3 (RQ3):} calibration of per-logical posteriors for selective routing is untested.\par
+  \textbf{G4 (RQ4, Lean):} repeated-round persistence and a machine-checked checker layer are missing.}
+\end{beamercolorbox}
+\end{frame}
+
+% =====================================================================
+% 4. MOTIVATION AND RESEARCH QUESTIONS
+% =====================================================================
+\begin{frame}[t]{III. Motivation and Research Questions}
+\framesubtitle{If logical failures are correlated, independent models are unsafe and the final decision rule must match the loss.}
+
+\begin{columns}[T,onlytextwidth]
+\column{0.35\textwidth}
+  \begin{keycard}{Why these questions matter}
+    \begin{itemize}\setlength{\itemsep}{2.2pt}
+      \item {\bfseries Reliability:} models assuming independent logical failures may understate block-level risk.
+      \item {\bfseries Decision quality:} block loss and expected wrong logicals demand different rules.
+      \item {\bfseries Efficiency:} calibrated posteriors could route expensive OSD-0 to hard shots.
+    \end{itemize}
+  \end{keycard}
+  \vspace{1pt}
+  \begin{beamercolorbox}[wd=\linewidth,sep=3.5pt,leftskip=3pt,rightskip=3pt]{statbox}
+    {\fontsize{7.8}{9.4}\selectfont
+     {\bfseries\color{vugold}Scope.} BB72/BB144; per-sector bit-flip noise
+     $p\in\{0.03,0.05,0.07,0.09\}$; fixed-seed reproducible pipeline.}
+  \end{beamercolorbox}
+
+\column{0.615\textwidth}
   \rqitem{RQ1}{Failure bursts}{Do the 12 logical failures co-occur beyond independence, and what is the mechanism?}
   \rqitem{RQ2}{Decision rules}{Which final rule --- physical candidate A, marginal B, or joint class MAP C --- is optimal, under which loss?}
-  \rqitem{RQ3}{Calibration \& routing}{Are per-logical posteriors calibrated enough to route decoding effort selectively?}
+  \rqitem{RQ3}{Calibration and routing}{Are per-logical posteriors calibrated enough to predict failure and route decoding effort selectively?}
   \rqitem{RQ4}{Repeated rounds}{Does the joint failure structure survive repeated syndrome rounds with measurement errors?}
 \end{columns}
 \end{frame}
 
 % =====================================================================
-% 3. SYSTEM, DECODER, EVIDENCE STANDARD
+% 5. PROPOSED FRAMEWORK
 % =====================================================================
-\begin{frame}[t]{System, decoder, and evidence standard}
-\framesubtitle{Reproducible pipeline on BB72/BB144; theorems, exact computations, and empirical findings are kept separate.}
+\begin{frame}[t]{IV. Proposed Framework for Solving the Questions}
+\framesubtitle{A reproducible BB pipeline separates conventional theorems, exact computation, and empirical findings.}
 
 \begin{columns}[T,onlytextwidth]
 \column{0.485\textwidth}
@@ -238,7 +335,7 @@
     \pill{vublue}{BB72 [[72,12,6]]}\quad\pill{vugold}{BB144 [[144,12,12]]}\\[4pt]
     Twelve logical qubits per block. Phenomenological per-sector bit-flip noise,
     $p\in\{0.03,0.05,0.07,0.09\}$; X and Z sectors decoded independently.
-    {\color{vugray}\scriptsize (BB codes: Bravyi \emph{et al.}, Nature 627, 2024.)}
+    {\color{vugray}\scriptsize (BB codes: Bravyi \emph{et al.} [1].)}
   \end{keycard}
   \vspace{1pt}
   \begin{keycard}{Decoder pipeline}
@@ -261,57 +358,17 @@
   \vspace{2pt}
   \begin{keycard}{Scale and reproducibility}
     Main: 3{,}000 trials/sector/point; decomposition 2{,}500; converged-only 75{,}000 shots;
-    Rule C (10$\times$): 6{,}000 shots/point, 21-candidate OSD. Seeds 20261224 (main), 777 (holdout);
+    Rule C ($10\times$): 6{,}000 shots/point, 21-candidate OSD. Seeds 20261224 (main), 777 (holdout);
     Lean/Mathlib v4.35.0, \texttt{JasmineQEC}.
   \end{keycard}
 \end{columns}
 \end{frame}
 
 % =====================================================================
-% 4. RQ1 -- BURSTS EXIST
+% 6. THEORETICAL RESULTS AND ANALYSIS
 % =====================================================================
-\begin{frame}[t]{RQ1 \textperiodcentered\ Logical failures burst strongly}
-\framesubtitle{BB144 at $p=0.03$: joint failures are about $6\times$ more frequent than independence predicts.}
-
-\begin{columns}[T,onlytextwidth]
-\column{0.31\textwidth}
-  \statbox{78.6}{mean pairwise lift}\vspace{2.5pt}
-  \statbox{1.28\% vs 0.21\%}{$\Pr(M\ge2)$: observed vs null}\vspace{2.5pt}
-  \statbox{$\approx$4.6}{wrong logicals / failed sector}
-\column{0.655\textwidth}
-  {\centering
-    \includegraphics[width=9.5cm]{talk_burst.pdf}\\[3pt]
-    {\fontsize{7.9}{9.4}\selectfont\color{vugray}
-    Persists at $p=0.05$ and in both codes; robust to random $\mathrm{GL}(12,\mathbb F)$ label mixing
-    (lift 71.4, $\Pr(M\ge2)=1.40\%$) and a held-out seed; observed tail reaches $M=9$.}\par}
-\end{columns}
-\end{frame}
-
-% =====================================================================
-% 5. RQ1 -- MECHANISM
-% =====================================================================
-\begin{frame}[t]{RQ1 \textperiodcentered\ Mechanism: BP non-convergence manufactures bursts}
-\framesubtitle{96.9\% of BB144 double failures at $p=0.03$ come from the 1.9\% of shots where BP fails to converge.}
-
-\begin{columns}[T,onlytextwidth]
-\column{0.31\textwidth}
-  \statbox{96.9\%}{doubles from unconverged shots}\vspace{2.5pt}
-  \statbox{75{,}000}{confirming 96.7\%; 32/35 converged failures multi-logical}\vspace{2.5pt}
-  \statbox{50.7\% / 33.8\%}{GE failures rescued: $p=0.03$ / $0.05$}
-\column{0.655\textwidth}
-  {\centering
-    \includegraphics[width=9.1cm]{talk_decomp.pdf}\\[3pt]
-    {\fontsize{7.9}{9.4}\selectfont\color{vugray}
-    OSD rescue halves damage, but 92--100\% of doubles remain unconverged-origin. Geometry predictor
-    failed held-out transfer ($R^2=-16.6$ and $-70.6$) and was dropped.}\par}
-\end{columns}
-\end{frame}
-
-% =====================================================================
-% 6. RQ2 -- RULES A/B/C
-% =====================================================================
-\begin{frame}[t]{RQ2 \textperiodcentered\ Three decision rules, three losses}
-\framesubtitle{Optimality is loss-specific: Rule B for expected wrong, Rule C for block loss; Rule A can differ.}
+\begin{frame}[t]{V. Theoretical Results and Analysis: Decision-Rule Optimality}
+\framesubtitle{Optimality is loss-specific: Rule B for expected wrong, Rule C for block loss; Rule A can differ through degeneracy.}
 
 \begin{columns}[T,onlytextwidth]
 \column{0.32\textwidth}
@@ -342,127 +399,123 @@
 \vspace{0.10cm}
 \begin{columns}[T,onlytextwidth]
 \column{0.485\textwidth}
-  \begin{beamercolorbox}[wd=\linewidth,sep=4.5pt,leftskip=2pt,rightskip=2pt]{statbox}
+  \begin{beamercolorbox}[wd=\linewidth,sep=3.5pt,leftskip=2pt,rightskip=2pt]{statbox}
     {\bfseries\color{vugold}\small Degeneracy gap: Rule A $\ne$ Rule C}\\[1pt]
-    {\fontsize{8.1}{10}\selectfont
-     At $k=1$, $p=0.3$: class 0 has one weight-1 error, class 1 has three weight-2 errors. Joint class MAP picks 1 ($3p/(1-p)>1$); physical MAP picks the single weight-1 error, class 0.}
+    {\fontsize{8.0}{9.6}\selectfont\raggedright
+     At $k=1$, $p=0.3$: class 0 has one weight-1 error, class 1 has three weight-2 errors.
+     Joint class MAP picks 1 ($3p/(1-p)>1$); physical MAP picks the single weight-1 error, class 0.}
   \end{beamercolorbox}
 \column{0.485\textwidth}
-  \begin{beamercolorbox}[wd=\linewidth,sep=4.5pt,leftskip=2pt,rightskip=2pt]{statbox}
-    {\bfseries\color{vugold}\small Exact posterior vs implementation}\\[1pt]
-    {\fontsize{8.1}{10}\selectfont
-     The optimality theorems assume the exact posterior $\Pr(c\mid s)$. With BP approximations, approximation quality may bind --- so empirical comparisons must use matched candidate budgets.}
+  \begin{beamercolorbox}[wd=\linewidth,sep=3.5pt,leftskip=2pt,rightskip=2pt]{statbox}
+    {\bfseries\color{vugold}\small Exact theory and verified scope}\\[1pt]
+    {\fontsize{8.0}{9.6}\selectfont\raggedright
+     Exact-posterior theorems; empirical rules use BP/OSD approximations. Lean~4 library
+     \texttt{JasmineQEC} checks GF(2), Hamming(7,4,3), sound/complete checker, CSS/Steane and
+     BB orthogonality; no \texttt{sorryAx}. Noise, posteriors, statistics, ranks and distances excluded.}
   \end{beamercolorbox}
 \end{columns}
 \end{frame}
 
 % =====================================================================
-% 7. RQ2 -- EMPIRICAL RULE C
+% 7. EXPERIMENTAL RESULTS I -- RQ1
 % =====================================================================
-\begin{frame}[t]{RQ2 \textperiodcentered\ Rule C: small but statistically established gain}
-\framesubtitle{At $10\times$ scale (6,000 shots/point) block failure falls at every point; 1-candidate point reproduces Rule A.}
+\begin{frame}[t]{V-A. Experimental Results and Analysis: Failure Bursts}
+\framesubtitle{BB144, $p=0.03$: $6\times$ excess joint failures; 96.9\% of doubles are unconverged-origin.}
+
+\begin{columns}[T,onlytextwidth]
+\column{0.32\textwidth}
+  \statbox{78.6}{mean pairwise lift}
+\column{0.32\textwidth}
+  \statbox{1.28\% vs 0.21\%}{$\Pr(M\ge2)$: observed vs independence null}
+\column{0.32\textwidth}
+  \statbox{96.9\%}{doubles from 1.9\% unconverged shots}
+\end{columns}
+{\centering
+  \includegraphics[width=11.0cm]{talk_rq1.pdf}\par}
+\vspace{1pt}
+{\centering
+  {\fontsize{7.3}{8.8}\selectfont\color{vugray}
+  Also robust to $\mathrm{GL}(12,\mathbb F)$ mixing (lift 71.4), held-out seed, and 75{,}000-shot count (96.7\%).
+  OSD rescue 50.7\% / 33.8\% ($p=0.03$ / $0.05$), yet 92--100\% of doubles remain unconverged-origin;
+  overlap predictor failed transfer ($R^2=-16.6$, $-70.6$).}\par}
+\end{frame}
+
+% =====================================================================
+% 8. EXPERIMENTAL RESULTS II -- RQ2
+% =====================================================================
+\begin{frame}[t]{V-B. Experimental Results and Analysis: Rule C Evaluation}
+\framesubtitle{At $10\times$ scale (6,000 shots/point) block failure falls at every point; the 1-candidate point reproduces Rule A exactly.}
 
 {\centering
   \includegraphics[width=11.8cm]{talk_rulec.pdf}\par}
-\vspace{0.06cm}
+\vspace{2pt}
 \begin{columns}[T,onlytextwidth]
-\column{0.32\textwidth}\statbox{$p\le1.5\times10^{-5}$}{McNemar test at every point}
-\column{0.32\textwidth}\statbox{21 candidates}{budget curve at $p=0.05$}
-\column{0.32\textwidth}\statbox{Small gain}{absolute drop modest}
+\column{0.32\textwidth}
+  \statbox{$p\le1.5\times10^{-5}$}{McNemar test at every point}
+\column{0.32\textwidth}
+  \statbox{21 candidates}{budget curve at $p=0.05$}
+\column{0.32\textwidth}
+  \statbox{Small absolute gain}{largest lever remains hard-shot posteriors}
 \end{columns}
-\vspace{0.06cm}
+\vspace{2pt}
 {\centering
-  {\fontsize{7.9}{9.4}\selectfont\color{vugray}
+  {\fontsize{7.5}{9.0}\selectfont\color{vugray}
   BB144 block A$\to$C$_{\mathrm{joint}}$: $p=0.03$ $0.0165\to0.0137$; $p=0.05$ $0.0990\to0.0877$; $p=0.07$ $0.3462\to0.3332$.
   Pooled McNemar $b=169$, $c=6$, $p\approx1.6\times10^{-42}$; Rule B's BP-marginal approximation, not Theorem B, is binding.}\par}
 \end{frame}
 
 % =====================================================================
-% 8. RQ3 -- CALIBRATION
+% 9. EXPERIMENTAL RESULTS III -- RQ3
 % =====================================================================
-\begin{frame}[t]{RQ3 \textperiodcentered\ Posteriors are calibrated and failure-predictive}
-\framesubtitle{BB144 in the routing regime ($p\le0.05$): ECE $\le0.004$ and AUC $\ge0.97$.}
+\begin{frame}[t]{V-C. Experimental Results and Analysis: Calibration and Escalation}
+\framesubtitle{BB144: ECE $\le0.004$ and AUC $\ge0.97$; OSD escalation only on 1.8--10.1\% of shots.}
 
 \begin{columns}[T,onlytextwidth]
-\column{0.52\textwidth}
+\column{0.47\textwidth}
+  {\footnotesize\color{vugray}Rule B per-logical posteriors, BB144}\par\vspace{1pt}
   {\centering
-    \includegraphics[width=6.6cm]{talk_calibration.pdf}\\[3pt]
-    {\fontsize{7.9}{9.4}\selectfont\color{vugray}
-    Calibration degrades with $p$; BB72 ($p=0.03$) reported as-is.}\par}
-\column{0.445\textwidth}
-  {\footnotesize\color{vugray}Rule B per-logical posteriors, BB144 (and BB72 contrast)}\par\vspace{3pt}
-  \renewcommand{\arraystretch}{1.16}
-  {\small
-  \begin{tabular}{@{}lcc@{}}
+    \includegraphics[width=5.35cm]{talk_calibration.pdf}\par}
+  \vspace{1pt}
+  {\fontsize{7.7}{9.3}\selectfont\color{vudark}
+   ECE / AUC: $p{=}0.03$ $0.002/0.993$; $p{=}0.05$ $0.004/0.966$; $p{=}0.07$ $0.009/0.900$.
+   In the routing regime a predicted 90\% is wrong $\approx$10\% of the time.
+   BB72 ($p{=}0.03$): $0.011/0.795$, reported as-is.}\par
+
+\column{0.49\textwidth}
+  {\footnotesize\color{vugray}BB144 policies: block failure / expected wrong (Ew)}\par\vspace{1pt}
+  {\fontsize{7.5}{9.0}\selectfont
+  \renewcommand{\arraystretch}{1.0}
+  \begin{tabular}{@{}lccc@{}}
     \toprule
-    Setting & ECE & AUC\\
+    $p$ & P0: GE & P1 = P2: OSD & esc.\ rate\\
     \midrule
-    BB144, $p=0.03$ & 0.002 & 0.993\\
-    BB144, $p=0.05$ & 0.004 & 0.966\\
-    BB144, $p=0.07$ & 0.009 & 0.900\\
-    \midrule
-    BB72, $p=0.03$ & 0.011 & 0.795\\
+    0.03 & 0.0156 / 0.084 & 0.0106 / 0.059 & 1.8\%\\
+    0.05 & 0.0975 / 0.494 & 0.0575 / 0.333 & 10.1\%\\
+    0.07 & 0.3319 / 1.796 & 0.2506 / 1.387 & 33.1\%\\
     \bottomrule
   \end{tabular}}
-  \vspace{5pt}
-
-  \begin{keycard}{What the numbers mean}
-    \begin{itemize}\setlength{\itemsep}{0.5pt}
-      \item A predicted 90\% is wrong about 10\% of the time (routing regime).
-      \item Ranking on BB144 is near-perfect.
-      \item BB72 ($p=0.03$) is reported as-is.
-    \end{itemize}
-  \end{keycard}
-\end{columns}
-\end{frame}
-
-% =====================================================================
-% 9. RQ3 -- SELECTIVE ESCALATION
-% =====================================================================
-\begin{frame}[t]{RQ3 \textperiodcentered\ Selective escalation captures the OSD gain cheaply}
-\framesubtitle{Escalating to OSD-0 only on BP-unconverged shots matches always-OSD at 1.8--10.1\% of shots.}
-
-\begin{columns}[T,onlytextwidth]
-\column{0.54\textwidth}
-  {\footnotesize\color{vugray}BB144 policies: block failure / expected wrong (Ew)}\par\vspace{3pt}
-  {\footnotesize\setlength{\tabcolsep}{5pt}
-  \renewcommand{\arraystretch}{1.18}
-  \begin{tabular}{@{}lcccc@{}}
-    \toprule
-    $p$ & P0: GE & P1: OSD all & P2: selective & esc.\ rate\\
-    \midrule
-    0.03 & 0.0156 / 0.084 & 0.0106 / 0.059 & \textbf{0.0106 / 0.059} & 1.8\%\\
-    0.05 & 0.0975 / 0.494 & 0.0575 / 0.333 & \textbf{0.0575 / 0.333} & 10.1\%\\
-    0.07 & 0.3319 / 1.796 & 0.2506 / 1.387 & \textbf{0.2506 / 1.387} & 33.1\%\\
-    \bottomrule
-  \end{tabular}}
-  \vspace{6pt}
+  \vspace{2.5pt}
 
   \begin{keycard}{Policy P2: trigger on BP non-convergence}
-    \begin{itemize}\setlength{\itemsep}{0.5pt}
-      \item Escalation targets exactly the unconverged minority isolated in RQ1.
-      \item P2 matches P1 on both block failure and Ew at every operating point.
-      \item P3 (logical subset): matches Ew at $p=0.05$ (0.307 vs 0.333); subproblems $\sim$95/144 variables --- not yet local.
+    \begin{itemize}\setlength{\itemsep}{0.6pt}
+      \item Triggered only on BP-unconverged shots; matches always-OSD (P1) on block failure and Ew at every point.
+      \item P3 subset matches Ew at $p=0.05$ (0.307 vs 0.333) but averages $\sim$95/144 variables --- not yet local.
     \end{itemize}
   \end{keycard}
 
-\column{0.42\textwidth}
-  \begin{keycard}{Soundness guarantee for any heuristic}
-    \textbf{Theorem (checker).} For all $H,e,s$, the test $V(H,e,s)=[He=s]$ is sound and complete: $V(H,e,s)=\mathrm{true}\iff He=s$.
-    Accepted only if the verified checker confirms $He=s$; the search may stay unverified. GE fill and OSD-0 pass by construction.
-  \end{keycard}
-  \vspace{2pt}
-  \begin{beamercolorbox}[wd=\linewidth,sep=4.5pt,leftskip=3pt,rightskip=3pt]{statbox}
-    {\fontsize{8.4}{10.2}\selectfont
-     {\bfseries\color{vugold}Bound on the remedy.} OSD rescue recovers 50.7\% / 33.8\% of GE failures at $p=0.03$ / $0.05$, but 92--100\% of doubles remain unconverged-origin: escalation reduces damage, it does not abolish bursts.}
+  \begin{beamercolorbox}[wd=\linewidth,sep=3.5pt,leftskip=3pt,rightskip=3pt]{statbox}
+    {\fontsize{7.6}{9.2}\selectfont
+     {\bfseries\color{vugold}Remedy bound.} OSD rescues 50.7\% / 33.8\% of GE failures at
+     $p=0.03$ / $0.05$, yet 92--100\% of doubles remain unconverged-origin:
+     escalation reduces damage, it does not abolish bursts.}
   \end{beamercolorbox}
 \end{columns}
 \end{frame}
 
 % =====================================================================
-% 10. RQ4 -- REPEATED ROUNDS
+% 10. EXPERIMENTAL RESULTS IV -- RQ4
 % =====================================================================
-\begin{frame}[t]{RQ4 \textperiodcentered\ Bursts persist with repeated noisy rounds}
+\begin{frame}[t]{V-D. Experimental Results and Analysis: Repeated Rounds}
 \framesubtitle{Space--time phenomenological proxy ($R=4$--$6$): block failure rises and BP convergence falls; burst structure remains.}
 
 \begin{columns}[T,onlytextwidth]
@@ -473,71 +526,31 @@
 \column{0.655\textwidth}
   {\centering
     \includegraphics[width=9.6cm]{talk_spacetime.pdf}\\[3pt]
-    {\fontsize{7.9}{9.4}\selectfont\color{vugray}
+    {\fontsize{7.8}{9.3}\selectfont\color{vugray}
     BB72 ($R=6$): block failure 0.0437 $\to$ 0.1956, BP convergence 0.954 $\to$ 0.821.
     Explicitly a proxy, not a circuit-level result: Stim DEMs with hook errors/correlated faults are future work.}\par}
 \end{columns}
 \end{frame}
 
 % =====================================================================
-% 11. LEAN 4 LAYER
+% 11. CONCLUSION
 % =====================================================================
-\begin{frame}[t]{Formal layer \textperiodcentered\ Lean 4 library \texttt{JasmineQEC}}
-\framesubtitle{Machine-checked GF(2)/Hamming/checker/CSS algebra with clean axiom audit; noise and statistics are not formalised.}
-
-\begin{beamercolorbox}[wd=\linewidth,sep=4pt,leftskip=4pt,rightskip=4pt]{statbox}
-  {\footnotesize\itshape Contract: heuristics may be unverified; output is accepted only if the verified checker confirms $He=s$.}
-\end{beamercolorbox}
-\vspace{3pt}
-
-\begin{columns}[T,onlytextwidth]
-\column{0.54\textwidth}
-  {\footnotesize\color{vugray}Verified modules (Lean/Mathlib v4.35.0)}\par\vspace{3pt}
-  {\fontsize{8.2}{10.2}\selectfont
-  \renewcommand{\arraystretch}{1.12}
-  \begin{tabular}{@{}p{1.28cm}p{6.18cm}@{}}
-    \textbf{\color{vublue}GF2} & Mathlib-free Bool kernel: parity, rows, matrices.\\
-    \textbf{\color{vublue}Hamming} & Hamming(7,4,3): 128-case \texttt{decide} correction.\\
-    \textbf{\color{vublue}Checker} & \texttt{verifyCandidate} sound \& complete;\newline filtered outputs consistent.\\
-    \textbf{\color{vublue}CSSCode} & $\mathrm{ZMod}\,2$ CSS; Steane orthogonality by \texttt{decide}.\\
-    \textbf{\color{vublue}BB} & BB72/BB144 algebraic orthogonality; row weights 6; BB72 spec parity.\\
-    \textbf{\color{vublue}Bridge} & Bool $\leftrightarrow$ $\mathrm{ZMod}\,2$ \texttt{mulVec} bridge theorem.\\
-  \end{tabular}}
-
-\column{0.42\textwidth}
-  \begin{keycard}{Axiom audit}
-    \begin{itemize}\setlength{\itemsep}{0.5pt}
-      \item No \texttt{sorryAx} and no \texttt{native\_decide}.
-      \item Axioms: \texttt{propext}, \texttt{Classical.choice}, \texttt{Quot.sound}; \texttt{verifyCandidate\_sound} uses none.
-      \item CI: \texttt{lake build --wfail} fails on \texttt{sorryAx}.
-    \end{itemize}
-  \end{keycard}
-  \vspace{2pt}
-  \begin{keycard}{Explicit limits}
-    Not formalised: BB decoders, noise, posteriors, statistics; ranks/$k$, distances ($k=12$, $d=6,12$ literature-cited); logical quotient layer (duals/representatives) is conventional + Python.
-  \end{keycard}
-\end{columns}
-\end{frame}
-
-% =====================================================================
-% 12. CONCLUSIONS AND NEXT STEPS
-% =====================================================================
-\begin{frame}[t]{Conclusions and next steps}
+\begin{frame}[t]{VI. Conclusion and Future Work}
 \framesubtitle{Evaluate BB decoders on joint logical statistics, match the rule to the loss, and escalate on BP non-convergence.}
 
 \begin{columns}[T,onlytextwidth]
 \column{0.54\textwidth}
   {\footnotesize\color{vugray}What the thesis establishes}\par\vspace{4pt}
   {\small
-  \begin{itemize}\setlength{\itemsep}{3pt}
+  \begin{itemize}\setlength{\itemsep}{2.2pt}
     \item {\bfseries\color{vublue}RQ1 --- Bursts are real and decoder-made.} 96.9\% of BB144 doubles ($p=0.03$) come from the 1.9\% unconverged shots; independent models are unsafe.
     \item {\bfseries\color{vublue}RQ2 --- Rules are loss-specific.} B is Bayes-optimal for Ew; C for block loss (pooled $p\approx1.6\times10^{-42}$ at $10\times$ scale) --- gain is small.
     \item {\bfseries\color{vublue}RQ3 --- Calibration supports cheap routing.} Shot-level OSD escalation on BP non-convergence matches always-OSD at 1.8--10.1\%.
-    \item {\bfseries\color{vublue}RQ4 \& formal layer.} Bursts persist in the noisy-round proxy; \texttt{JasmineQEC} verifies the GF(2)/checker/CSS algebra with no \texttt{sorryAx}.
+    \item {\bfseries\color{vublue}RQ4 \& Lean.} Bursts persist in the noisy-round proxy; \texttt{JasmineQEC} checks GF(2)/Hamming/checker/CSS/BB algebra with no \texttt{sorryAx} (noise, ranks, distances excluded).
   \end{itemize}}
 
 \column{0.42\textwidth}
-  {\footnotesize\color{vugray}Priorities}\hfill{\bfseries\color{vugold}Thank you \,\textbullet\, Questions?}\par\vspace{3pt}
+  {\footnotesize\color{vugray}Priorities}\par\vspace{4pt}
   \begin{keycard}{Next steps}
     \begin{itemize}\setlength{\itemsep}{1.2pt}
       \item {\bfseries Circuit-level validation:} Stim DEMs for BB memory circuits; hook errors, correlated faults.
@@ -547,6 +560,44 @@
     \end{itemize}
   \end{keycard}
 \end{columns}
+\end{frame}
+
+% =====================================================================
+% 12. REFERENCES AND ACKNOWLEDGEMENTS
+% =====================================================================
+\begin{frame}[t]{References and Acknowledgements}
+\framesubtitle{Selected references; the complete bibliography appears in the dissertation.}
+
+{\fontsize{6.95}{8.45}\selectfont\sloppy
+\begin{columns}[T,onlytextwidth]
+\column{0.49\textwidth}\raggedright
+  \refitem{1}{S. Bravyi, A. W. Cross, J. M. Gambetta, D. Maslov, P. Rall, and T. J. Yoder, ``High-threshold and low-overhead fault-tolerant quantum memory,'' \emph{Nature}, vol. 627, pp. 778--782, 2024.}
+  \refitem{2}{P. Panteleev and G. Kalachev, ``Asymptotically good quantum and locally testable classical LDPC codes,'' in \emph{Proc. 54th ACM SIGACT Symp. Theory Comput. (STOC)}, 2022.}
+  \refitem{3}{M. P. C. Fossorier and S. Lin, ``Soft-decision decoding of linear block codes based on ordered statistics,'' \emph{IEEE Trans. Inf. Theory}, 1995.}
+  \refitem{4}{C. A. Pattison, M. E. Beverland, M. P. da Silva, and N. Delfosse, ``Improved quantum error correction using soft information,'' arXiv:2107.13589, 2021.}
+  \refitem{5}{J. Roffe, ``LDPC: Python tools for low density parity check codes,'' 2022. [Online]. Available: \texttt{pypi.org/project/ldpc}}
+
+\column{0.49\textwidth}\raggedright
+  \refitem{6}{T. Hillmann, L. Berent, A. O. Quintavalle, J. Eisert, R. Wille, and J. Roffe, ``Localized statistics decoding for quantum low-density parity-check codes,'' \emph{Nature Commun.}, 2025.}
+  \refitem{7}{C. Gidney, ``Stim: A fast stabilizer circuit simulator,'' \emph{Quantum}, vol. 5, p. 497, 2021.}
+  \refitem{8}{C. Guo, G. Pleiss, Y. Sun, and K. Q. Weinberger, ``On calibration of modern neural networks,'' in \emph{Proc. 34th Int. Conf. Mach. Learn. (ICML)}, 2017.}
+  \refitem{9}{L. de Moura and S. Ullrich, ``The Lean 4 theorem prover and programming language,'' in \emph{Automated Deduction -- CADE 28}. Springer, 2021.}
+  \refitem{10}{The Mathlib Community, ``The Lean mathematical library,'' 2020.}
+\end{columns}}
+
+\vspace{2.5pt}
+\begin{beamercolorbox}[wd=\linewidth,sep=4pt,leftskip=7pt,rightskip=7pt]{thankbox}
+  \begin{minipage}[c]{0.51\linewidth}
+    {\fontsize{14.5}{16.5}\selectfont\bfseries Thank You}\\[0.5pt]
+    {\fontsize{8.2}{9.8}\selectfont Questions and Discussion}
+  \end{minipage}%
+  \begin{minipage}[c]{0.43\linewidth}\raggedleft
+    {\fontsize{8.4}{10.0}\selectfont\bfseries Jasmine Sultana}\\[0.8pt]
+    {\fontsize{6.8}{8.0}\selectfont Department of Computer Science}\\
+    {\fontsize{6.8}{8.0}\selectfont Vidyasagar University}\\[0.8pt]
+    {\fontsize{7.2}{8.8}\selectfont Supervisor: Dr.\ Soamdeep Singha}
+  \end{minipage}
+\end{beamercolorbox}
 \end{frame}
 
 \end{document}
