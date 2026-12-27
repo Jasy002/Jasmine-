@@ -9,6 +9,9 @@ conclusion, references and closing thanks, with VU palette and logo.
 
 - `main.tex` — slide source (exactly 12 frames, 16:9, VU palette + logo).
 - `main.pdf` — compiled deck (12 pages).
+- `main.pptx` — PowerPoint version of the same 12-slide deck (16:9). Each slide is a 400-DPI
+  render of `main.pdf` for exact visual fidelity, with the slide text included in the speaker
+  notes. Edit `main.tex` and rebuild the PDF first if the content changes.
 - `slide_blog.tex` / `slide_blog.pdf` — slide-by-slide technical
   companion for reading and presenting the deck (5-page A4 PDF, built
   from the LaTeX source).
