@@ -1,7 +1,7 @@
 # Is Jasmine consistent with `formal-quantum-computation` (Lean)?
 
 *Analysis date: 2026-12-25. Repos compared:*
-- *Jasmine (Python): `sarfaraj8927/Jasmine-`, `main` @ `8e4d8aa` — bivariate-bicycle (BB) joint-logical decoding study.*
+- *Jasmine (Python): `Jasy002/Jasmine-`, `main` @ `8e4d8aa` — bivariate-bicycle (BB) joint-logical decoding study.*
 - *Google DeepMind Lean library: `sarfaraj8927/formal-quantum-computation` fork (upstream `google-deepmind/formal-quantum-computation`), `main` @ `489edc7` ("Publish the QuantumComputation library and specs"), Lean/Mathlib/Physlib **v4.35.0**.*
 - *Your Lean additions: branch `qec-gf2-logical-decoding` @ `9ffb43d` (6 commits: `QuantumComputation/QEC/{GF2,Hamming,Checker,CSSCode}.lean` only, +399 lines, + dedicated CI workflow).*
 
