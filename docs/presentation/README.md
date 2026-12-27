@@ -9,6 +9,8 @@ conclusion, references and closing thanks, with VU palette and logo.
 
 - `main.tex` — slide source (exactly 12 frames, 16:9, VU palette + logo).
 - `main.pdf` — compiled deck (12 pages).
+- `slide_blog.md` — slide-by-slide technical companion for reading and
+  presenting the deck.
 - `make_talk_figs.py` — regenerates the presentation-optimised figures from
   the committed `results/*.json`.
 - `figs/` — generated vector PDFs used in the slides: `talk_rq1`,
