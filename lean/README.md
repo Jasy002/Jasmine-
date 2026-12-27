@@ -64,7 +64,7 @@ in this library (warnings are errors under `lake build --wfail`).
 ## Provenance
 
 Adapted from the `qec-gf2-logical-decoding` branch of
-[`sarfaraj8927/formal-quantum-computation`](https://github.com/sarfaraj8927/formal-quantum-computation)
+[`Jasy002/formal-quantum-computation`](https://github.com/Jasy002/formal-quantum-computation)
 (a fork of `google-deepmind/formal-quantum-computation`), where the
 same four modules lived as `QuantumComputation.QEC.*` integrated into
 Google's Lean library. Changes for this standalone subproject:

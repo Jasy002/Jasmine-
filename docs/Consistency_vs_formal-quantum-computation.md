@@ -2,7 +2,7 @@
 
 *Analysis date: 2026-12-25. Repos compared:*
 - *Jasmine (Python): `Jasy002/Jasmine-`, `main` @ `8e4d8aa` — bivariate-bicycle (BB) joint-logical decoding study.*
-- *Google DeepMind Lean library: `sarfaraj8927/formal-quantum-computation` fork (upstream `google-deepmind/formal-quantum-computation`), `main` @ `489edc7` ("Publish the QuantumComputation library and specs"), Lean/Mathlib/Physlib **v4.35.0**.*
+- *Google DeepMind Lean library: `Jasy002/formal-quantum-computation` fork (upstream `google-deepmind/formal-quantum-computation`), `main` @ `489edc7` ("Publish the QuantumComputation library and specs"), Lean/Mathlib/Physlib **v4.35.0**.*
 - *Your Lean additions: branch `qec-gf2-logical-decoding` @ `9ffb43d` (6 commits: `QuantumComputation/QEC/{GF2,Hamming,Checker,CSSCode}.lean` only, +399 lines, + dedicated CI workflow).*
 
 *Method: read both codebases, cross-grep, compare definitions equation-by-equation. Jasmine scripts were rerun and reproduce committed `results/*.json` exactly (timing fields aside). The Lean build was **not** rerun for this analysis (elan toolchain v4.35.0 check passed; no `lake build`), so Lean theorem statements are assessed as written, not as freshly compiled.*
