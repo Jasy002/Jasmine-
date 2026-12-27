@@ -9,8 +9,9 @@ conclusion, references and closing thanks, with VU palette and logo.
 
 - `main.tex` — slide source (exactly 12 frames, 16:9, VU palette + logo).
 - `main.pdf` — compiled deck (12 pages).
-- `slide_blog.md` — slide-by-slide technical companion for reading and
-  presenting the deck.
+- `slide_blog.tex` / `slide_blog.pdf` — slide-by-slide technical
+  companion for reading and presenting the deck (5-page A4 PDF, built
+  from the LaTeX source).
 - `make_talk_figs.py` — regenerates the presentation-optimised figures from
   the committed `results/*.json`.
 - `figs/` — generated vector PDFs used in the slides: `talk_rq1`,
@@ -21,6 +22,7 @@ conclusion, references and closing thanks, with VU palette and logo.
 ```sh
 cd docs/presentation
 tectonic main.tex
+tectonic slide_blog.tex
 ```
 
 Regenerate the figures from the repository root:
