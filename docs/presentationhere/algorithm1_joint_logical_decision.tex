@@ -1,0 +1,93 @@
+\documentclass[10pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[margin=0.48in]{geometry}
+\usepackage{amsmath,amssymb}
+\usepackage{algorithm}
+\usepackage{algpseudocode}
+\usepackage{float}
+\usepackage{caption}
+\usepackage{microtype}
+\usepackage[hidelinks]{hyperref}
+
+\captionsetup[algorithm]{labelsep=colon}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4pt}
+\newcommand{\F}{\mathbb{F}_2}
+\algrenewcommand\algorithmicrequire{\textbf{Input:}}
+\algrenewcommand\algorithmicensure{\textbf{Output:}}
+\algrenewcommand\algorithmiccomment[1]{\hfill\(\triangleright\) #1}
+
+\begin{document}
+
+\begin{algorithm}[H]
+\caption{End-to-End Joint Logical Decision and Evaluation Pipeline}
+\label{alg:joint-pipeline}
+\fontsize{7.8}{9.1}\selectfont
+\begin{algorithmic}[1]
+\Require BB instance $(\ell,m)\in\{(6,6),(12,6)\}$ with $A=x^3+y+y^2$, $B=y^3+x+x^2$, $H_X=[A\mid B]$, $H_Z=[B^\top\mid A^\top]$, $n=2\ell m\in\{72,144\}$, $k=12$; rates $\mathcal P$ (main grid $\{0.03,0.05,0.07,0.09\}$); $N$ shots/sector/rate (main $3000$); seed; sectors $\Sigma=\{X,Z\}$
+\Require BP: $I=30$ iterations, normalised Min-Sum $\alpha=0.875$, channel LLR $L_0=\log\frac{1-p}{p}$; Rule B: clip $C=30$, threshold $\tau=\tfrac12$; Rule C v2: $L_1=10$ single-flip variables, $L_2=5$ pair variables, $\lvert\mathcal L_t\rvert=1+L_1+\binom{L_2}{2}=21$ (legacy sampled variant: $S=48$); calibration bins $B_{\mathrm{cal}}=10$; uncertainty interval $(\tau_{\mathrm{lo}},\tau_{\mathrm{hi}})=(0.1,0.9)$
+\Ensure Per-code, per-rate summaries: logical labels/failures; block failure and expected wrong $\mathrm{Ew}$; lift and mutual-information matrices; observed burst PMF and independence null; ECE and AUC; paired McNemar tests and candidate-budget curves; escalation fractions and timings
+\Statex
+\Statex \textbf{Stage 1: code, sector matrices, and logical coordinates}
+\For{each BB instance $(\ell,m)$}
+  \State Build $H_X,H_Z$ over $\F$ with $H_XH_Z^\top=0$; verify $k=n-\operatorname{rank}H_X-\operatorname{rank}H_Z=12$, row weight $6$, and four-cycle count $0$ (finite checks; distances are not computed)
+  \For{$\sigma\in\{X,Z\}$}
+    \State $P_\sigma\gets H_{\bar\sigma}$, $Q_\sigma\gets H_\sigma$ (so $P_X=H_Z$, $P_Z=H_X$); $R_\sigma\gets$ greedy representatives in $\ker P_\sigma$ modulo $\operatorname{rowspan}Q_\sigma$; $D_\sigma\gets$ dual with $R_\sigma D_\sigma^\top=I_k$, hence $c(e)=eD_\sigma^\top\in\F^k$
+    \State \textbf{optional reduced basis:} $\tilde R_\sigma\gets\textsc{ReduceReps}(R_\sigma,\operatorname{rows}Q_\sigma)$ and paired duals $\tilde D_\sigma$; tag every per-logical result with the chosen basis
+  \EndFor
+  \For{each $p\in\mathcal P$}
+    \State Initialise empty pooled collections $\mathcal F^r,\mathcal P^B,\mathcal C$ for rules $r\in\{A,B,C_{\mathrm{joint}},C_{\mathrm{marg}},\ldots\}$
+    \For{$\sigma\in\Sigma$}
+      \For{$t=1,\ldots,N$}
+        \State $e_t\sim\mathrm{Bernoulli}(p)^{\otimes n}$; \quad $s_t\gets P_\sigma e_t\bmod 2$; \quad $c_t\gets e_tD_\sigma^\top$ \Comment{physical error, syndrome, true logical class}
+        \State $(h_t,T_t)\gets\textsc{BP}(P_\sigma,s_t,p;I,\alpha)$; \quad $conv_t\gets\mathbf{1}[P_\sigma h_t=s_t]$ \Comment{hard decision and total LLRs; convergence = syndrome consistency, not message convergence}
+        \State $\hat e^A_t\gets\textsc{GE-Fill}(P_\sigma,s_t,h_t)$; \quad $c^A_t\gets\hat e^A_tD_\sigma^\top$ \Comment{RREF completion with free bits from $h_t$; always syndrome-consistent}
+        \State $q_t\gets\operatorname{sigmoid}(\operatorname{clip}(T_t,-C,C))$; \quad $v_t\gets1-2q_t$ \Comment{vector operations per shot}
+        \For{$j=1,\ldots,k$}
+          \State $p^B_{t,j}\gets\tfrac12\bigl(1-\prod_{i\in\operatorname{supp}d_{\sigma,j}}v_{t,i}\bigr)$; \quad $c^B_{t,j}\gets\mathbf{1}[p^B_{t,j}>\tau]$ \Comment{Rule B: approximate marginal; $d_{\sigma,j}$ is row $j$ of $D_\sigma$}
+        \EndFor
+        \If{OSD-0 or an escalation/burst-rescue policy is enabled}
+          \State $\hat e^{OSD}_t\gets\textsc{OSD0}(P_\sigma,s_t,h_t,T_t)$; \quad $c^{OSD}_t\gets\hat e^{OSD}_tD_\sigma^\top$; \quad $c^{P2}_t\gets c^{OSD}_t$ if $\neg conv_t$, else $c^A_t$ \Comment{greedy independent pivots in ascending $\lvert T_t\rvert$; non-pivots $=h_t$; P1 uses $c^{OSD}_t$ always}
+        \EndIf
+        \If{Rule C v2 is enabled (BB144, reduced basis)}
+          \State $o_t\gets\textsc{ArgsortAscending}(\lvert T_t\rvert)$; \quad $\mathcal L_t\gets\{h_t\}\cup\{h_t\oplus e_i:i\in o_t[1{:}L_1]\}\cup\{h_t\oplus e_i\oplus e_j:1\le i<j\le L_2\}$ \Comment{least-reliable variables first; $h_t$ is the unprojected base; $\lvert\mathcal L_t\rvert=21$}
+          \For{each $u\in\mathcal L_t$}
+            \State $\hat u\gets\textsc{GE-Fill}(P_\sigma,s_t,u)$; \quad $\ell_t(u)\gets\hat uD_\sigma^\top$; \quad $\omega_t(u)\gets\lvert\hat u\rvert\log\frac{p}{1-p}$
+            \State $w_t(u)\gets\exp\bigl(\omega_t(u)-\max_{u'\in\mathcal L_t}\omega_t(u')\bigr)$ \Comment{max-shifted weight of the projected candidate}
+          \EndFor
+          \State $W_t(c)\gets\sum_{u\in\mathcal L_t:\,\ell_t(u)=c}w_t(u)$; \quad $c^{C_{\mathrm{joint}}}_t\gets\arg\max_c W_t(c)$ \Comment{joint class aggregation over the finite list}
+          \State $(c^{C_{\mathrm{marg}}}_t)_j\gets\mathbf{1}\bigl[\sum_{u\in\mathcal L_t}w_t(u)\ell_t(u)_j>\tau\sum_{u\in\mathcal L_t}w_t(u)\bigr]$, $j=1,\ldots,k$ \Comment{weighted marginal majority}
+        \ElsIf{legacy sampled Rule C is enabled (main study, $p=0.05$)}
+          \State Draw $S=48$ candidates $u^{(s)}\sim\mathrm{Bernoulli}(q_t)$, GE-project and label each; apply the same max-shifted weights and $C_{\mathrm{joint}}$/$C_{\mathrm{marg}}$ aggregation \Comment{sampled finite-list approximation}
+        \EndIf
+        \If{P3 bit-hybrid diagnostic is enabled}
+          \State $(c^{P3}_t)_j\gets(c^{OSD}_t)_j$ if $\tau_{\mathrm{lo}}<p^B_{t,j}<\tau_{\mathrm{hi}}$, else $(c^A_t)_j$ \Comment{global OSD bits; not a local re-solve; no syndrome check on hybrid}
+        \EndIf
+        \State For each computed rule $r$: $f^r_t\gets\mathbf{1}[c^r_t\ne c_t]\in\{0,1\}^k$; append $f^r_t$ to $\mathcal F^r$ and $(p^B_t,c_t)$ to $(\mathcal P^B,\mathcal C)$ \Comment{logical failure vector; never assume its coordinates are independent}
+      \EndFor
+    \EndFor
+    \State Pool $X,Z$ records: $F^r\in\{0,1\}^{N_{\mathrm{tot}}\times k}$, $P^B\in[0,1]^{N_{\mathrm{tot}}\times k}$, truths $C$; for full runs $N_{\mathrm{tot}}=2N$
+    \Statex \textbf{Stage 2: failure, dependence, calibration, and decision statistics}
+    \For{each computed rule $r$}
+      \State $\hat p_j\gets\frac{1}{N_{\mathrm{tot}}}\sum_t F^r_{t,j}$; \quad $\widehat L_{\mathrm{blk}}\gets\frac{1}{N_{\mathrm{tot}}}\sum_t\mathbf{1}[\exists j:F^r_{t,j}=1]$; \quad $\widehat{\mathrm{Ew}}\gets\frac{1}{N_{\mathrm{tot}}}\sum_t\sum_j F^r_{t,j}$
+    \EndFor
+    \State For Rule A failure vectors: $J_{ij}\gets\frac{1}{N_{\mathrm{tot}}}\sum_t F^A_{t,i}F^A_{t,j}$; \quad $\lambda_{ij}\gets J_{ij}/(\hat p^A_i\hat p^A_j)$ for $i\ne j$; \quad $I_{ij}\gets\sum_{a,b\in\{0,1\}}\hat P_{ij}(a,b)\log_2\frac{\hat P_{ij}(a,b)}{\hat P_i(a)\hat P_j(b)}$ \Comment{off-diagonal lift; empirical MI in bits}
+    \State For Rule A failures: $M_t\gets\sum_j F^A_{t,j}$; \quad $\hat P_{\mathrm{obs}}(m)\gets\frac{1}{N_{\mathrm{tot}}}\sum_t\mathbf{1}[M_t=m]$; \quad $\hat P_{\mathrm{null}}\gets\textsc{PoissonBinomial}(\hat p^A_1,\ldots,\hat p^A_k)$ \Comment{independence baseline only}
+    \State Bin pooled Rule B probabilities $P^B_{t,j}$ and truths into $B_{\mathrm{cal}}=10$ equal-width bins $\mathcal B_b$ on $[0,1]$ (last closed); compute $\mathrm{acc}_b=\operatorname{mean}_{(t,j)\in\mathcal B_b} C_{t,j}$, $\mathrm{conf}_b=\operatorname{mean}_{(t,j)\in\mathcal B_b} P^B_{t,j}$
+    \State $\mathrm{ECE}\gets\sum_b\frac{\lvert\mathcal B_b\rvert}{N_{\mathrm{tot}}k}\lvert\mathrm{acc}_b-\mathrm{conf}_b\rvert$; \quad $s_{t,j}\gets-\lvert P^B_{t,j}-\tau\rvert$; \quad $y_{t,j}\gets\mathbf{1}[(P^B_{t,j}>\tau)\ne C_{t,j}]$; \quad $\mathrm{AUC}\gets$ Mann--Whitney AUC of $s$ against $y=1$ (ties $\tfrac12$) \Comment{Rule-B failure; not a generic posterior-failure AUC}
+    \For{each comparator $r\in\{B,C_{\mathrm{joint}},C_{\mathrm{marg}}\}$}
+      \State $b_r\gets\#\{t:\text{block}_A(t)=1,\text{block}_r(t)=0\}$; \quad $c_r\gets\#\{t:\text{block}_A(t)=0,\text{block}_r(t)=1\}$; \quad $p^{\mathrm{McN}}_r\gets$ two-sided exact McNemar/binomial $p$-value on the $b_r+c_r$ discordant shots \Comment{Rule C v2 budget curves reuse nested prefixes: 1, 4, 6, 11, 21 candidates}
+    \EndFor
+    \State $\mathrm{esc}_{\mathrm{shot}}\gets\frac{1}{N_{\mathrm{tot}}}\sum_t\mathbf{1}[\neg conv_t]$; \quad $\mathrm{esc}_{\mathrm{logical}}\gets\frac{1}{N_{\mathrm{tot}}k}\sum_{t,j}\mathbf{1}[\tau_{\mathrm{lo}}<P^B_{t,j}<\tau_{\mathrm{hi}}]$
+    \State Emit the JSON record for this code and $p$ with all rules, per-logical rates, matrices, burst PMFs, calibration, tests, escalation fractions, and timing
+  \EndFor
+\EndFor
+\end{algorithmic}
+\end{algorithm}
+
+\vspace{-2pt}
+{\footnotesize\textbf{Scope and implementation notes.}
+(1) Rule B and Rule C are approximations to the exact posterior rules: the Bayes-optimality statements for Rule B (expected Hamming loss) and Rule C (block loss) require the exact coset posterior and are not attained by the finite-list/BP-LLR implementation. Rule C v2 aggregates only the 21 projected candidates in the selected reduced basis. The legacy main-study Rule C instead samples $S=48$ candidates from $\mathrm{Bernoulli}(q_t)$, GE-projects them, and applies the same max-shifted weighting; it is evaluated only at $p=0.05$ in 1,800 pooled shots (with no McNemar test or multi-rate evaluation).
+(2) $n=72$ and $n=144$ are data qubits per code block, not total hardware qubit counts; distances $6$ and $12$ are literature-cited and are not computed here. (3) ``Converged'' means the BP hard decision is syndrome-consistent, not that messages have converged. (4) $F^r_t$ has 12 logical coordinates; it is neither a physical-error nor a syndrome vector, and the analysis never assumes the 12 coordinates are independent. The Poisson-binomial law is a null baseline. (5) OSD-0 is an optional/fallback component, not part of every Rule A/B run; P2 escalates only when $\neg conv_t$; P3 is a global-bit hybrid and is not a localized, syndrome-checked solve. (6) Brier score is specified in the thesis prose but is not computed in the audited code; Wilson/bootstrap/Bonferroni/Holm methods are likewise absent. (7) This algorithm is a phenomenological, per-sector bit-flip specification; it makes no circuit-level DEM or reference-decoder claim.}
+\end{document}
