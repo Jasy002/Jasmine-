@@ -15,6 +15,9 @@ conclusion, references and closing thanks, with VU palette and logo.
 - `slide_blog.tex` / `slide_blog.pdf` — slide-by-slide technical
   companion for reading and presenting the deck (5-page A4 PDF, built
   from the LaTeX source).
+- `speaker_script.md` — full word-for-word speaking script for all 12
+  slides (about 16–18 minutes), with timing cues, stage directions and
+  the key numbers checked against the committed results.
 - `make_talk_figs.py` — regenerates the presentation-optimised figures from
   the committed `results/*.json`.
 - `figs/` — generated vector PDFs used in the slides: `talk_rq1`,
