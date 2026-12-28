@@ -18,6 +18,8 @@ conclusion, references and closing thanks, with VU palette and logo.
 - `speaker_script.md` — full word-for-word speaking script for all 12
   slides (about 16–18 minutes), with timing cues, stage directions and
   the key numbers checked against the committed results.
+- `speaker_script_bn.md` — slide-by-slide Bengali speaking script and
+  key takeaways for the same 12 slides.
 - `make_talk_figs.py` — regenerates the presentation-optimised figures from
   the committed `results/*.json`.
 - `figs/` — generated vector PDFs used in the slides: `talk_rq1`,
